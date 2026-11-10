@@ -1074,8 +1074,8 @@
 
         .giveaway-card {
             width: 100%;
-            max-width: 700px;
-            max-height: 90vh;
+            max-width: 950px;
+            max-height: 92vh;
             overflow-y: auto;
             background: rgba(15, 14, 18, 0.98);
             border: 2px solid var(--gold-primary);
@@ -1087,6 +1087,19 @@
             flex-direction: column;
             gap: 18px;
             position: relative;
+        }
+
+        .giveaway-grid-layout {
+            display: grid;
+            grid-template-columns: 1fr 360px;
+            gap: 20px;
+            align-items: start;
+        }
+
+        @media(max-width: 850px) {
+            .giveaway-grid-layout {
+                grid-template-columns: 1fr;
+            }
         }
 
         .close-modal-btn {
@@ -1105,6 +1118,7 @@
             justify-content: center;
             font-size: 1rem;
             transition: all 0.2s ease;
+            z-index: 10;
         }
 
         .close-modal-btn:hover {
@@ -1345,6 +1359,69 @@
             background: rgba(212, 159, 23, 0.2);
             border-color: var(--gold-primary);
             color: var(--gold-primary);
+        }
+
+        /* ÇARK ALANI CSS */
+        .wheel-section-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: rgba(10, 10, 14, 0.9);
+            border: 2px solid var(--gold-secondary);
+            border-radius: 14px;
+            padding: 16px;
+            position: relative;
+            box-shadow: inset 0 0 15px rgba(0,0,0,0.8);
+        }
+
+        .wheel-container {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            margin: 10px 0;
+        }
+
+        .wheel-canvas {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            box-shadow: 0 0 20px rgba(212, 159, 23, 0.4);
+            border: 4px solid var(--gold-primary);
+        }
+
+        .wheel-pointer {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 12px solid transparent;
+            border-right: 12px solid transparent;
+            border-top: 24px solid #ef4444;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.8));
+            z-index: 20;
+        }
+
+        .wheel-center-knob {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 50px;
+            height: 50px;
+            background: radial-gradient(circle, #f5d77f 0%, #d49f17 100%);
+            border: 3px solid #fff;
+            border-radius: 50%;
+            z-index: 10;
+            box-shadow: 0 0 10px rgba(0,0,0,0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Cinzel', serif;
+            font-weight: 800;
+            font-size: 0.75rem;
+            color: #1a0f00;
         }
     </style>
 </head>
@@ -1702,7 +1779,7 @@
         </div>
 
         <button onclick="openGiveawayModal()" class="open-giveaway-trigger-btn">
-            <i class="fa-solid fa-gift" style="font-size: 1.4rem;"></i> YOUTUBE ÇEKİLİŞ ALANINI AÇ
+            <i class="fa-solid fa-gift" style="font-size: 1.4rem;"></i> YOUTUBE ÇEKİLİŞ VE ÇARK ALANINI AÇ
         </button>
     </div>
 
@@ -1711,8 +1788,8 @@
             <button onclick="closeGiveawayModal()" class="close-modal-btn"><i class="fa-solid fa-xmark"></i></button>
 
             <div class="giveaway-header">
-                <h2><i class="fa-brands fa-youtube" style="color: var(--youtube-color);"></i> CANLI ÇEKİLİŞ ALANI</h2>
-                <p>YouTube video linkini girin veya Twitch yardımlaşma listesiyle çekiliş yapın!</p>
+                <h2><i class="fa-solid fa-dharmachakra" style="color: var(--gold-primary);"></i> CANLI ÇEKİLİŞ & ŞANS ÇARKI ALANI</h2>
+                <p>YouTube video yorumlarını çekin veya Twitch listesiyle çarkı çevirin!</p>
             </div>
 
             <div class="tab-toggle-box">
@@ -1720,71 +1797,84 @@
                     <i class="fa-brands fa-youtube" style="color: var(--youtube-color);"></i> YouTube Çekilişi
                 </button>
                 <button onclick="switchGiveawayMethod('manual')" id="btnMethodManual" class="tab-toggle-btn">
-                    <i class="fa-brands fa-twitch" style="color: var(--twitch-color);"></i> Twitch Yardımlaşma
+                    <i class="fa-brands fa-twitch" style="color: var(--twitch-color);"></i> Twitch Çarkı
                 </button>
             </div>
 
-            <div id="methodLinkBox">
-                <div class="form-group">
-                    <label style="font-size:0.85rem; color:var(--gold-primary);"><i class="fa-brands fa-youtube"></i> YouTube Video Linki:</label>
-                    <div class="giveaway-input-group">
-                        <input type="text" id="ytVideoUrl" class="form-control" placeholder="https://www.youtube.com/watch?v=XXXXXX">
-                        <button onclick="fetchYoutubeComments()" id="btnFetchComments" class="btn-gold" style="max-width: 160px; padding: 8px 12px; font-size: 0.85rem;">
-                            <i class="fa-solid fa-comments"></i> Yorumları Çek
-                        </button>
+            <div class="giveaway-grid-layout">
+                <div>
+                    <div id="methodLinkBox">
+                        <div class="form-group">
+                            <label style="font-size:0.85rem; color:var(--gold-primary);"><i class="fa-brands fa-youtube"></i> YouTube Video Linki:</label>
+                            <div class="giveaway-input-group">
+                                <input type="text" id="ytVideoUrl" class="form-control" placeholder="https://www.youtube.com/watch?v=XXXXXX">
+                                <button onclick="fetchYoutubeComments()" id="btnFetchComments" class="btn-gold" style="max-width: 150px; padding: 8px 12px; font-size: 0.85rem;">
+                                    <i class="fa-solid fa-comments"></i> Yorum Çek
+                                </button>
+                            </div>
+                        </div>
                     </div>
-                </div>
-            </div>
 
-            <div id="methodManualBox" style="display: none;">
-                <div class="form-group">
-                    <label style="font-size:0.85rem; color:var(--gold-primary);"><i class="fa-brands fa-twitch" style="color: var(--twitch-color);"></i> Twitch Yardımlaşma Katılımcı Listesi (Her Satıra Bir İsim):</label>
-                    <textarea id="manualCommentsText" class="form-control" style="height: 100px; resize: vertical;" placeholder="İzleyici1&#10;İzleyici2&#10;Moderatör&#10;Abone3"></textarea>
-                    
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 8px; flex-wrap: wrap; gap: 8px;">
-                        <label class="giveaway-checkbox-label" style="color: #f87171;">
-                            <input type="checkbox" id="eliminationModeCheck">
-                            <span>🔥 Eleme Usulü (Çıkan Kişi Listeden Düşsün - Son Kalan Kazanır)</span>
+                    <div id="methodManualBox" style="display: none;">
+                        <div class="form-group">
+                            <label style="font-size:0.85rem; color:var(--gold-primary);"><i class="fa-brands fa-twitch" style="color: var(--twitch-color);"></i> Katılımcı Listesi (Her Satıra Bir İsim):</label>
+                            <textarea id="manualCommentsText" class="form-control" style="height: 120px; resize: vertical;" placeholder="İzleyici1&#10;İzleyici2&#10;Moderatör&#10;Abone3"></textarea>
+                            
+                            <div style="display: flex; gap: 8px; margin-top: 8px;">
+                                <button onclick="loadManualComments()" class="btn-gold" style="flex: 1; padding: 8px 12px; font-size: 0.85rem;">
+                                    <i class="fa-solid fa-list-check"></i> Listeyi Yükle & Çarka Aktar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="giveaway-options">
+                        <label class="giveaway-checkbox-label">
+                            <input type="checkbox" id="uniqueUserCheck" checked onchange="processParticipantsList()">
+                            <span>Herkesi 1 defa al</span>
                         </label>
 
-                        <button onclick="loadManualComments()" class="btn-gold" style="max-width: 180px; padding: 8px 12px; font-size: 0.85rem;">
-                            <i class="fa-solid fa-list-check"></i> Listeyi Yükle
+                        <div class="giveaway-numbers">
+                            <div class="giveaway-number-input">
+                                <label for="drawDurationSec" style="color:var(--gold-primary);">Süre (sn):</label>
+                                <input type="number" id="drawDurationSec" class="form-control" value="4" min="1" max="60" style="width: 55px;">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="giveawayStatus" class="giveaway-status-msg" style="margin-top: 10px;">
+                        Henüz katılımcı yüklenmedi.
+                    </div>
+
+                    <div id="participantsContainer" class="participants-box" style="display: none; margin-top: 10px;"></div>
+
+                    <div style="display: flex; gap: 10px; margin-top: 15px;">
+                        <button onclick="startGiveawayDraw()" id="btnStartDraw" class="btn-gold" style="flex: 1; font-size: 1rem; padding: 12px;" disabled>
+                            <i class="fa-solid fa-trophy"></i> LİSTEDEN ÇEKİLİŞ YAP
                         </button>
                     </div>
                 </div>
-            </div>
 
-            <div class="giveaway-options">
-                <label class="giveaway-checkbox-label">
-                    <input type="checkbox" id="uniqueUserCheck" checked onchange="processParticipantsList()">
-                    <span>Herkesi 1 defa al (Tek hak)</span>
-                </label>
+                <!-- SAĞ TARAF: ÇARK BÖLÜMÜ -->
+                <div class="wheel-section-box">
+                    <div style="font-family: 'Cinzel', serif; font-weight: 700; color: var(--gold-primary); font-size: 0.95rem; margin-bottom: 5px;">
+                        <i class="fa-solid fa-dharmachakra"></i> CANLI ŞANS ÇARKI
+                    </div>
+                    
+                    <div class="wheel-container">
+                        <div class="wheel-pointer"></div>
+                        <canvas id="luckyWheelCanvas" class="wheel-canvas" width="300" height="300"></canvas>
+                        <div class="wheel-center-knob" onclick="spinTheWheel()">ÇEVİR</div>
+                    </div>
 
-                <div class="giveaway-numbers">
-                    <div class="giveaway-number-input">
-                        <label for="winnerCount" id="winnerCountLabel">Kazanan:</label>
-                        <input type="number" id="winnerCount" class="form-control" value="1" min="1" max="50">
+                    <div style="display: flex; gap: 8px; width: 100%; margin-top: 10px;">
+                        <button onclick="spinTheWheel()" id="btnSpinWheel" class="btn-gold" style="flex: 1; padding: 10px; font-size: 0.85rem;">
+                            <i class="fa-solid fa-play"></i> ÇARKI ÇEVİR
+                        </button>
                     </div>
-                    <div class="giveaway-number-input" id="backupInputGroup">
-                        <label for="backupCount">Yedek:</label>
-                        <input type="number" id="backupCount" class="form-control" value="1" min="0" max="50">
-                    </div>
-                    <div class="giveaway-number-input">
-                        <label for="drawDurationSec" style="color:var(--gold-primary);">Süre (sn):</label>
-                        <input type="number" id="drawDurationSec" class="form-control" value="3" min="1" max="60" style="width: 55px;">
-                    </div>
+                    <div id="wheelWinnerDisplay" style="margin-top: 8px; font-size: 0.85rem; font-weight: 700; color: #25d366; text-align: center; min-height: 20px;"></div>
                 </div>
             </div>
-
-            <div id="giveawayStatus" class="giveaway-status-msg">
-                Henüz yorum/katılımcı yüklenmedi.
-            </div>
-
-            <div id="participantsContainer" class="participants-box" style="display: none;"></div>
-
-            <button onclick="startGiveawayDraw()" id="btnStartDraw" class="btn-gold" style="max-width: 100%; font-size: 1.1rem; padding: 14px; margin-top: 5px;" disabled>
-                <i class="fa-solid fa-trophy"></i> ÇEKİLİŞİ BAŞLAT
-            </button>
 
             <div id="winnerDisplayBox" class="winner-display-box">
                 <div class="winner-title" id="winnerDisplayTitle"><i class="fa-solid fa-crown"></i> ÇEKİLİŞ SONUÇLARI</div>
@@ -1828,6 +1918,155 @@
         let finalParticipantsPool = [];
         let currentGiveawayMethod = 'link';
 
+        // ÇARK DEĞİŞKENLERİ
+        let wheelCanvas, wheelCtx;
+        let wheelSlices = [];
+        let currentAngle = 0;
+        let isSpinning = false;
+
+        window.addEventListener('DOMContentLoaded', () => {
+            loadSettings();
+            loadDataFromFirebase();
+            loadStreamers();
+            incrementAndGetVisitorStats();
+            initWheelCanvas();
+
+            setInterval(() => {
+                if (!document.hidden) {
+                    loadStreamers();
+                }
+            }, 300000);
+        });
+
+        function initWheelCanvas() {
+            wheelCanvas = document.getElementById('luckyWheelCanvas');
+            if (wheelCanvas) {
+                wheelCtx = wheelCanvas.getContext('2d');
+                drawWheel(wheelSlices);
+            }
+        }
+
+        function drawWheel(slices) {
+            if (!wheelCtx) return;
+            const width = wheelCanvas.width;
+            const height = wheelCanvas.height;
+            const centerX = width / 2;
+            const centerY = height / 2;
+            const radius = width / 2 - 5;
+
+            wheelCtx.clearRect(0, 0, width, height);
+
+            if (!slices || slices.length === 0) {
+                wheelCtx.beginPath();
+                wheelCtx.arc(centerX, centerY, radius, 0, 2 * Math.PI);
+                wheelCtx.fillStyle = '#121016';
+                wheelCtx.fill();
+                wheelCtx.lineWidth = 4;
+                wheelCtx.strokeStyle = '#d49f17';
+                wheelCtx.stroke();
+
+                wheelCtx.fillStyle = '#94a3b8';
+                wheelCtx.font = 'bold 13px Rajdhani';
+                wheelCtx.textAlign = 'center';
+                wheelCtx.fillText("Liste Boş", centerX, centerY);
+                return;
+            }
+
+            const sliceAngle = (2 * Math.PI) / slices.length;
+            const colors = ['#f3c344', '#9146ff', '#25d366', '#ff0000', '#3b82f6', '#eab308', '#ec4899', '#8b5cf6'];
+
+            slices.forEach((slice, i) => {
+                const startAngle = currentAngle + i * sliceAngle;
+                const endAngle = startAngle + sliceAngle;
+
+                wheelCtx.beginPath();
+                wheelCtx.moveTo(centerX, centerY);
+                wheelCtx.arc(centerX, centerY, radius, startAngle, endAngle);
+                wheelCtx.closePath();
+
+                wheelCtx.fillStyle = colors[i % colors.length];
+                wheelCtx.fill();
+                wheelCtx.lineWidth = 2;
+                wheelCtx.strokeStyle = '#08080a';
+                wheelCtx.stroke();
+
+                wheelCtx.save();
+                wheelCtx.translate(centerX, centerY);
+                wheelCtx.rotate(startAngle + sliceAngle / 2);
+                wheelCtx.textAlign = 'right';
+                wheelCtx.fillStyle = '#ffffff';
+                wheelCtx.font = 'bold 11px Rajdhani';
+                wheelCtx.shadowColor = "rgba(0,0,0,0.8)";
+                wheelCtx.shadowBlur = 4;
+                wheelCtx.fillText(slice.length > 12 ? slice.substring(0, 10) + '...' : slice, radius - 15, 4);
+                wheelCtx.restore();
+            });
+        }
+
+        function updateWheelData(namesArray) {
+            wheelSlices = namesArray.map(p => typeof p === 'object' ? p.author : p);
+            drawWheel(wheelSlices);
+        }
+
+        function spinTheWheel() {
+            if (isSpinning) return;
+            if (!wheelSlices || wheelSlices.length === 0) {
+                showCustomAlert("Çarkta çevrilecek isim bulunmuyor! Önce liste yükleyin.", "UYARI");
+                return;
+            }
+
+            const durationSec = parseInt(document.getElementById('drawDurationSec').value) || 4;
+            isSpinning = true;
+            document.getElementById('wheelWinnerDisplay').innerText = "Çark dönüyor...";
+            document.getElementById('btnSpinWheel').disabled = true;
+
+            const totalSlices = wheelSlices.length;
+            const sliceAngle = (2 * Math.PI) / totalSlices;
+            
+            // Rastgele kazanan dilim seç
+            const winningIndex = Math.floor(Math.random() * totalSlices);
+            
+            // Hedef açı hesabı (İbre üstte yani 270 derece / -Math.PI/2 konumunda)
+            const targetSliceCenterAngle = winningIndex * sliceAngle + sliceAngle / 2;
+            const extraSpins = 5 + Math.floor(Math.random() * 3); // 5-7 tur atar
+            const finalAngle = (2 * Math.PI * extraSpins) + ((3 * Math.PI / 2) - targetSliceCenterAngle);
+
+            const startAngle = currentAngle;
+            const distance = finalAngle - startAngle;
+            const startTime = performance.now();
+
+            function animateSpin(currentTime) {
+                const elapsed = (currentTime - startTime) / 1000;
+                if (elapsed < durationSec) {
+                    // Ease-out cubic animation
+                    const progress = elapsed / durationSec;
+                    const easeProgress = 1 - Math.pow(1 - progress, 3);
+                    currentAngle = startAngle + distance * easeProgress;
+                    drawWheel(wheelSlices);
+                    requestAnimationFrame(animateSpin);
+                } else {
+                    currentAngle = finalAngle;
+                    drawWheel(wheelSlices);
+                    isSpinning = false;
+                    document.getElementById('btnSpinWheel').disabled = false;
+
+                    const winnerName = wheelSlices[winningIndex];
+                    document.getElementById('wheelWinnerDisplay').innerHTML = `🎉 KAZANAN: <span style="color:var(--gold-primary); font-size:1.1rem;">${escapeHtml(winnerName)}</span>`;
+
+                    // Eleme usulü için kazananı havuzdan ve çarktan düşür
+                    finalParticipantsPool = finalParticipantsPool.filter(p => p.author !== winnerName);
+                    updateWheelData(finalParticipantsPool);
+                    
+                    if (currentGiveawayMethod === 'manual') {
+                        document.getElementById('manualCommentsText').value = finalParticipantsPool.map(p => p.author).join('\n');
+                    }
+                    processParticipantsList();
+                }
+            }
+
+            requestAnimationFrame(animateSpin);
+        }
+
         function escapeHtml(str) {
             if (!str) return '';
             return String(str)
@@ -1859,6 +2098,7 @@
 
         function openGiveawayModal() {
             document.getElementById('giveawayModalOverlay').style.display = 'flex';
+            setTimeout(() => { initWheelCanvas(); }, 100);
         }
 
         function closeGiveawayModal() {
@@ -1956,19 +2196,6 @@
                 loadDataFromFirebase();
                 loadStreamers();
             }
-        });
-
-        window.addEventListener('DOMContentLoaded', () => {
-            loadSettings();
-            loadDataFromFirebase();
-            loadStreamers();
-            incrementAndGetVisitorStats();
-
-            setInterval(() => {
-                if (!document.hidden) {
-                    loadStreamers();
-                }
-            }, 300000);
         });
 
         function incrementAndGetVisitorStats() {
@@ -2720,14 +2947,12 @@
 
             btnFetch.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Çekiliyor...';
             btnFetch.disabled = true;
-            statusMsg.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Yorumlar toplanıyor, lütfen bekleyin...';
+            statusMsg.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Yorumlar toplanıyor...';
 
             rawCommentsList = [];
 
             try {
-                // GÜNCELLENEN CLOUDFLARE WORKER BAĞLANTISI
                 const workerUrl = `https://youtube-yorum-calisani.musaruzgar04.workers.dev/?videoId=${videoId}`;
-                
                 const res = await fetch(workerUrl);
                 if (!res.ok) throw new Error("Yorum servisine erişilemedi.");
                 
@@ -2745,19 +2970,14 @@
                     throw new Error("Yorum bulunamadı veya video yoruma kapalı.");
                 }
 
-                if (rawCommentsList.length === 0) {
-                    statusMsg.innerHTML = "❌ Bu videoda hiç yorum bulunamadı.";
-                    document.getElementById('btnStartDraw').disabled = true;
-                } else {
-                    processParticipantsList();
-                }
+                processParticipantsList();
 
             } catch (err) {
                 console.error(err);
                 statusMsg.innerHTML = `<span style="color:#ef4444;">❌ Hata: ${escapeHtml(err.message)}</span>`;
-                showCustomAlert("Yorumlar çekilemedi. Lütfen geçerli bir video linki girdiğinizden emin olun.", "BİLGİ");
+                showCustomAlert("Yorumlar çekilemedi.", "BİLGİ");
             } finally {
-                btnFetch.innerHTML = '<i class="fa-solid fa-comments"></i> Yorumları Çek';
+                btnFetch.innerHTML = '<i class="fa-solid fa-comments"></i> Yorum Çek';
                 btnFetch.disabled = false;
             }
         }
@@ -2773,10 +2993,11 @@
             const lines = text.split('\n').map(l => l.trim()).filter(l => l.length > 0);
             rawCommentsList = lines.map(line => ({
                 author: line,
-                text: "Twitch Yardımlaşma Katılımcısı"
+                text: "Manuel Liste Katılımcısı"
             }));
 
             processParticipantsList();
+            showCustomAlert("Liste yüklendi ve çarka aktarıldı!", "BAŞARILI");
         }
 
         function processParticipantsList() {
@@ -2813,26 +3034,19 @@
                 `;
             });
             container.innerHTML = listHtml;
-            
-            if (currentGiveawayMethod === 'link') {
-                container.style.display = 'flex';
-            } else {
-                container.style.display = 'none';
-            }
+            container.style.display = 'flex';
 
             btnDraw.disabled = false;
+
+            // ÇARKI GÜNCELLE
+            updateWheelData(finalParticipantsPool);
         }
 
         function startGiveawayDraw() {
-            const isElimination = currentGiveawayMethod === 'manual' && document.getElementById('eliminationModeCheck').checked;
-            const winnerNum = parseInt(document.getElementById('winnerCount').value) || 1;
-            const backupNum = isElimination ? 0 : (parseInt(document.getElementById('backupCount').value) || 0);
-            const durationSec = parseInt(document.getElementById('drawDurationSec').value) || 3;
-
+            const durationSec = parseInt(document.getElementById('drawDurationSec').value) || 4;
             const statusMsg = document.getElementById('giveawayStatus');
             const winnerBox = document.getElementById('winnerDisplayBox');
             const winnerListEl = document.getElementById('winnerList');
-            const backupListEl = document.getElementById('backupList');
             const btnDraw = document.getElementById('btnStartDraw');
 
             if (finalParticipantsPool.length === 0) {
@@ -2840,136 +3054,18 @@
                 return;
             }
 
-            if (isElimination && winnerNum >= finalParticipantsPool.length) {
-                showCustomAlert(`Eleme modunda elenecek kişi sayısı (${winnerNum}), listedeki toplam kişiden (${finalParticipantsPool.length}) az olmalıdır.`, "UYARI");
-                return;
-            }
-
-            if (!isElimination && (winnerNum + backupNum > finalParticipantsPool.length)) {
-                showCustomAlert(`İstenen kazanan (${winnerNum}) ve yedek (${backupNum}) sayısı, toplam katılan kişi sayısından (${finalParticipantsPool.length}) fazla olamaz!`, "UYARI");
-                return;
-            }
-
             btnDraw.disabled = true;
             winnerBox.style.display = 'none';
             winnerListEl.innerHTML = "";
-            backupListEl.innerHTML = "";
 
-            let totalSteps = durationSec * 10;
+            statusMsg.innerHTML = `<i class="fa-solid fa-spinner fa-spin" style="color:var(--gold-primary);"></i> Çark dönüyor...`;
             
-            const interval = setInterval(() => {
-                const randomIdx = Math.floor(Math.random() * finalParticipantsPool.length);
-                const currentSec = Math.ceil(totalSteps / 10);
-                
-                statusMsg.innerHTML = `<i class="fa-solid fa-dice fa-spin" style="color:var(--gold-primary);"></i> ${isElimination ? 'Elenen Belirleniyor' : 'Kazanan Belirleniyor'} (${currentSec} sn): <span style="font-size:1.2rem; font-weight:bold; color:var(--gold-primary);">${escapeHtml(finalParticipantsPool[randomIdx].author)}</span>`;
-                totalSteps--;
+            // Çarkı otomatik çevir
+            spinTheWheel();
 
-                if (totalSteps <= 0) {
-                    clearInterval(interval);
-                    executeFinalSelection(winnerNum, backupNum, isElimination);
-                    btnDraw.disabled = false;
-                }
-            }, 100);
-        }
-
-        function executeFinalSelection(wNum, bNum, isElimination) {
-            const poolCopy = [...finalParticipantsPool];
-            const winnerBox = document.getElementById('winnerDisplayBox');
-            const winnerListEl = document.getElementById('winnerList');
-            const backupListEl = document.getElementById('backupList');
-            const statusMsg = document.getElementById('giveawayStatus');
-            const winnerTitleEl = document.getElementById('winnerDisplayTitle');
-
-            if (isElimination) {
-                if (wNum >= poolCopy.length) wNum = poolCopy.length - 1;
-                if (wNum < 1) wNum = 1;
-
-                const eliminatedList = [];
-                for (let i = 0; i < wNum; i++) {
-                    const randIndex = Math.floor(Math.random() * poolCopy.length);
-                    eliminatedList.push(poolCopy[randIndex]);
-                    poolCopy.splice(randIndex, 1);
-                }
-
-                statusMsg.innerHTML = "🔥 **ELENEN KİŞİ LİSTEDEN DÜŞÜLDÜ!**";
-                winnerTitleEl.innerHTML = '<i class="fa-solid fa-fire" style="color:#ef4444;"></i> ELENEN KİŞİ';
-
-                let eliminatedHtml = "";
-                eliminatedList.forEach((e) => {
-                    eliminatedHtml += `
-                        <div class="eliminated-badge">
-                            <span><span class="eliminated-rank">ELENEN</span> ${escapeHtml(e.author)}</span>
-                            <i class="fa-solid fa-user-xmark"></i>
-                        </div>
-                    `;
-                });
-                winnerListEl.innerHTML = eliminatedHtml;
-                backupListEl.innerHTML = "";
-
-                finalParticipantsPool = poolCopy;
-                const remainingNames = finalParticipantsPool.map(p => p.author);
-                document.getElementById('manualCommentsText').value = remainingNames.join('\n');
-                
-                statusMsg.innerHTML = `✅ Katılımcı Listesi Güncellendi: <b>${finalParticipantsPool.length} Kişi Kaldı</b>`;
-
-                if (finalParticipantsPool.length === 1) {
-                    const championName = finalParticipantsPool[0].author;
-                    winnerTitleEl.innerHTML = '<i class="fa-solid fa-crown" style="color:var(--gold-primary);"></i> ŞAMPİYON BELLİ OLDU';
-                    winnerListEl.innerHTML = `
-                        <div class="winner-badge" style="background: linear-gradient(90deg, rgba(243, 195, 68, 0.4), rgba(0,0,0,0.6)); border-color: var(--gold-primary);">
-                            <span><span class="winner-rank">👑 ŞAMPİYON</span> ${escapeHtml(championName)}</span>
-                            <i class="fa-solid fa-crown" style="color:var(--gold-primary);"></i>
-                        </div>
-                    `;
-                }
-
-            } else {
-                const selectedList = [];
-                const backups = [];
-
-                for (let i = 0; i < wNum; i++) {
-                    const randIndex = Math.floor(Math.random() * poolCopy.length);
-                    selectedList.push(poolCopy[randIndex]);
-                    poolCopy.splice(randIndex, 1);
-                }
-
-                for (let j = 0; j < bNum; j++) {
-                    if (poolCopy.length === 0) break;
-                    const randIndex = Math.floor(Math.random() * poolCopy.length);
-                    backups.push(poolCopy[randIndex]);
-                    poolCopy.splice(randIndex, 1);
-                }
-
-                statusMsg.innerHTML = "🎉 **ÇEKİLİŞ BAŞARIYLA TAMAMLANDI!** 🎉";
-                winnerTitleEl.innerHTML = '<i class="fa-solid fa-crown"></i> ÇEKİLİŞ SONUÇLARI';
-
-                let winnersHtml = "<div style='color:var(--gold-primary); font-family:Cinzel; font-weight:bold; margin-bottom:5px; text-align:left;'>🏆 KAZANANLAR:</div>";
-                selectedList.forEach((w, idx) => {
-                    winnersHtml += `
-                        <div class="winner-badge">
-                            <span><span class="winner-rank">${idx + 1}. KAZANAN</span> ${escapeHtml(w.author)}</span>
-                            <i class="fa-solid fa-trophy" style="color:var(--gold-primary);"></i>
-                        </div>
-                    `;
-                });
-                winnerListEl.innerHTML = winnersHtml;
-
-                if (backups.length > 0) {
-                    let backupsHtml = "<div style='color:var(--text-muted); font-family:Cinzel; font-weight:bold; margin-top:10px; margin-bottom:5px; text-align:left;'>🛡️ YEDEKLER:</div>";
-                    backups.forEach((b, idx) => {
-                        backupsHtml += `
-                            <div class="backup-winner-badge">
-                                <span><strong>${idx + 1}. YEDEK:</strong> ${escapeHtml(b.author)}</span>
-                                <i class="fa-solid fa-user-clock"></i>
-                            </div>
-                        `;
-                    });
-                    backupListEl.innerHTML = backupsHtml;
-                }
-            }
-
-            winnerBox.style.display = 'flex';
-            winnerBox.scrollIntoView({ behavior: 'smooth' });
+            setTimeout(() => {
+                btnDraw.disabled = false;
+            }, durationSec * 1000 + 500);
         }
     </script>
 </body>
