@@ -2126,17 +2126,7 @@
                 let twitchStatuses = {};
                 if (storedTwitchWorkerUrl) {
                     try {
-                        // Yayıncı isimlerini toplayıp Worker'a URL parametresi olarak gönderiyoruz:
-                        const twitchNames = globalStreamersData
-                        .filter(s => s.platform === 'twitch')
-                        .map(s => encodeURIComponent(s.name.trim()))
-                        .join(',');
-
-                        const fetchUrl = storedTwitchWorkerUrl.includes('?') 
-                        ? `${storedTwitchWorkerUrl}&usernames=${twitchNames}`
-                        : `${storedTwitchWorkerUrl}?usernames=${twitchNames}`;
-
-                        const twRes = await fetch(fetchUrl);
+                        const twRes = await fetch(storedTwitchWorkerUrl);
                         const twData = await twRes.json();
                         if (twData && twData.streams) {
                             twitchStatuses = twData.streams;
@@ -2735,20 +2725,20 @@
             rawCommentsList = [];
 
             try {
-                const targetUrl = `https://yt-comments-api.vercel.app/api/comments?videoId=${videoId}`;
-                const corsProxy = `https://api.allorigins.win/get?url=${encodeURIComponent(targetUrl)}`;
+                // GÜNCELLENEN CLOUDFLARE WORKER BAĞLANTISI
+                const workerUrl = `https://youtube-yorum-calisani.musaruzgar04.workers.dev/?videoId=${videoId}`;
                 
-                const res = await fetch(corsProxy);
+                const res = await fetch(workerUrl);
                 if (!res.ok) throw new Error("Yorum servisine erişilemedi.");
                 
-                const wrapperData = await res.json();
-                const data = JSON.parse(wrapperData.contents);
+                const data = await res.json();
+                if (data.error) throw new Error(data.error);
 
                 if (data.comments && data.comments.length > 0) {
                     data.comments.forEach(c => {
                         rawCommentsList.push({
-                            author: c.author || c.authorDisplayName || "Kullanıcı",
-                            text: c.text || c.textDisplay || ""
+                            author: c.author || "Kullanıcı",
+                            text: c.text || ""
                         });
                     });
                 } else {
