@@ -1422,6 +1422,7 @@
             font-weight: 800;
             font-size: 0.75rem;
             color: #1a0f00;
+            cursor: pointer;
         }
     </style>
 </head>
@@ -2028,18 +2029,19 @@
             
             // Hedef açı hesabı (İbre üstte yani 270 derece / -Math.PI/2 konumunda)
             const targetSliceCenterAngle = winningIndex * sliceAngle + sliceAngle / 2;
-            const extraSpins = 5 + Math.floor(Math.random() * 3); // 5-7 tur atar
+            const extraSpins = 4 + Math.floor(Math.random() * 3); // 4-6 tam tur garanti
             const finalAngle = (2 * Math.PI * extraSpins) + ((3 * Math.PI / 2) - targetSliceCenterAngle);
 
             const startAngle = currentAngle;
             const distance = finalAngle - startAngle;
             const startTime = performance.now();
+            const durationMs = durationSec * 1000;
 
             function animateSpin(currentTime) {
-                const elapsed = (currentTime - startTime) / 1000;
-                if (elapsed < durationSec) {
-                    // Ease-out cubic animation
-                    const progress = elapsed / durationSec;
+                const elapsed = currentTime - startTime;
+                if (elapsed < durationMs) {
+                    const progress = elapsed / durationMs;
+                    // Ease-out cubic yavaşlama efekti
                     const easeProgress = 1 - Math.pow(1 - progress, 3);
                     currentAngle = startAngle + distance * easeProgress;
                     drawWheel(wheelSlices);
@@ -2053,18 +2055,40 @@
                     const winnerName = wheelSlices[winningIndex];
                     document.getElementById('wheelWinnerDisplay').innerHTML = `🎉 KAZANAN: <span style="color:var(--gold-primary); font-size:1.1rem;">${escapeHtml(winnerName)}</span>`;
 
-                    // Eleme usulü için kazananı havuzdan ve çarktan düşür
-                    finalParticipantsPool = finalParticipantsPool.filter(p => p.author !== winnerName);
-                    updateWheelData(finalParticipantsPool);
+                    // KAZANANI LİSTEDEN VE HAVUZDAN KALICI OLARAK SİL
+                    finalParticipantsPool = finalParticipantsPool.filter(p => (typeof p === 'object' ? p.author : p) !== winnerName);
                     
+                    // Manuel metin kutusunu da güncelle ki sonraki çevirmelerde geri gelmesin
                     if (currentGiveawayMethod === 'manual') {
-                        document.getElementById('manualCommentsText').value = finalParticipantsPool.map(p => p.author).join('\n');
+                        document.getElementById('manualCommentsText').value = finalParticipantsPool.map(p => typeof p === 'object' ? p.author : p).join('\n');
                     }
-                    processParticipantsList();
+
+                    // Arayüzdeki katılımcı listesini ve çarkı yenile
+                    updateParticipantsUIAndPool();
                 }
             }
 
             requestAnimationFrame(animateSpin);
+        }
+
+        function updateParticipantsUIAndPool() {
+            const container = document.getElementById('participantsContainer');
+            let listHtml = "";
+            finalParticipantsPool.forEach((p, idx) => {
+                const authorName = typeof p === 'object' ? p.author : p;
+                const commentText = typeof p === 'object' ? p.text : '';
+                listHtml += `
+                    <div class="participant-item">
+                        <span><strong>${idx + 1}.</strong> ${escapeHtml(authorName)}</span>
+                        <span class="comment-text">${escapeHtml(commentText)}</span>
+                    </div>
+                `;
+            });
+            container.innerHTML = listHtml;
+            container.style.display = finalParticipantsPool.length > 0 ? 'flex' : 'none';
+            document.getElementById('giveawayStatus').innerHTML = `✅ Kalan Katılımcı: <b>${finalParticipantsPool.length} Kişi</b>`;
+            
+            updateWheelData(finalParticipantsPool);
         }
 
         function escapeHtml(str) {
