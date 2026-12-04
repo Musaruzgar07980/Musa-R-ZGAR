@@ -97,35 +97,7 @@
             flex-direction: column;
             align-items: center;
             gap: 24px;
-        }
-
-        .logo-container {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-            width: 100%;
-            max-width: 600px;
-        }
-
-        .custom-logo {
-            width: 100%;
-            max-height: 180px;
-            border-radius: 12px;
-            border: 2px solid var(--gold-secondary);
-            box-shadow: 0 0 25px rgba(212, 159, 23, 0.3);
-            margin-bottom: 8px;
-            object-fit: cover;
-            background-color: #121016;
-        }
-
-        .brand-domain {
-            font-family: 'Cinzel', serif;
-            font-size: 1rem;
-            letter-spacing: 2px;
-            color: var(--gold-primary);
-            text-transform: uppercase;
-            text-shadow: 0 0 10px rgba(243, 195, 68, 0.4);
+            padding-top: 36px;
         }
 
         .main-nav-bar {
@@ -577,42 +549,68 @@
             box-shadow: 0 0 30px rgba(243, 195, 68, 0.6);
         }
 
+        /* BÜYÜK KABARTMALI ALTIN PLAKA BAŞLIKLAR */
         .section-divider {
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 4px;
+            gap: 6px;
             width: 100%;
-            margin-top: 10px;
+            margin: 14px 0 6px 0;
         }
 
         .section-divider-inner {
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 15px;
+            gap: 14px;
             width: 100%;
         }
 
         .divider-line {
-            height: 1px;
+            height: 2px;
             flex-grow: 1;
-            max-width: 300px;
-            background: linear-gradient(90deg, transparent, var(--gold-secondary), transparent);
+            max-width: 240px;
+            background: linear-gradient(90deg, transparent, #b87a14, #f5d77f, #b87a14, transparent);
+            box-shadow: 0 0 8px rgba(243, 195, 68, 0.35);
         }
 
         .section-title {
+            position: relative;
             font-family: 'Cinzel', serif;
-            font-size: 1.1rem;
-            font-weight: 700;
-            color: var(--gold-primary);
+            font-size: 1.18rem;
+            font-weight: 900;
+            color: #fff3c4;
             letter-spacing: 2px;
             text-transform: uppercase;
             text-align: center;
-            display: flex;
+            display: inline-flex;
             align-items: center;
+            justify-content: center;
             gap: 10px;
+            padding: 12px 28px;
+            background: linear-gradient(180deg, rgba(68, 36, 10, 0.95) 0%, rgba(24, 15, 10, 0.98) 55%, rgba(45, 22, 8, 0.96) 100%);
+            border: 2px solid #eab308;
+            border-radius: 6px;
+            clip-path: polygon(14px 0%, calc(100% - 14px) 0%, 100% 50%, calc(100% - 14px) 100%, 14px 100%, 0% 50%);
+            box-shadow:
+                inset 0 2px 0 rgba(255, 236, 168, 0.55),
+                inset 0 -3px 6px rgba(0, 0, 0, 0.85),
+                0 6px 18px rgba(0, 0, 0, 0.8),
+                0 0 18px rgba(243, 195, 68, 0.28);
+            text-shadow:
+                0 2px 0 #3b1904,
+                0 0 12px rgba(243, 195, 68, 0.45);
+        }
+
+        .section-title::before {
+            content: "";
+            position: absolute;
+            inset: 3px;
+            border: 1px solid rgba(255, 223, 128, 0.35);
+            clip-path: polygon(12px 0%, calc(100% - 12px) 0%, 100% 50%, calc(100% - 12px) 100%, 12px 100%, 0% 50%);
+            pointer-events: none;
         }
 
         .title-dot {
@@ -623,10 +621,11 @@
 
         .section-subtitle {
             font-size: 0.85rem;
-            color: var(--text-muted);
-            font-weight: 600;
-            letter-spacing: 1px;
+            color: #e2c06b;
+            font-weight: 700;
+            letter-spacing: 1.2px;
             text-transform: uppercase;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
         }
 
         .stats-container {
@@ -1700,12 +1699,6 @@
     </button>
 
     <div class="container">
-        <!-- LOGO & BAŞLIK -->
-        <div class="logo-container">
-            <img id="mainLogoImg" src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=500&auto=format&fit=crop" alt="MusaRUZGAR Logo" class="custom-logo">
-            <div class="brand-domain">MusaRUZGAR ELİT GAMING PORTAL & HESAPLAMA ARAÇLARI</div>
-        </div>
-
         <!-- ÜST KATEGORİ MENÜSÜ -->
         <nav class="main-nav-bar">
             <button onclick="switchPortalTab('all')" id="navBtnAll" class="nav-btn active">
@@ -1781,7 +1774,7 @@
                 </div>
 
                 <div class="admin-nav-btns">
-                    <button onclick="showAdminTab('tabLogo')" id="btnTabLogo" class="admin-nav-btn active">Logo & Oyun</button>
+                    <button onclick="showAdminTab('tabLogo')" id="btnTabLogo" class="admin-nav-btn active">Oyun Görselleri</button>
                     <button onclick="showAdminTab('tabStreamer')" id="btnTabStreamer" class="admin-nav-btn">Yayıncı Ekle</button>
                     <button onclick="showAdminTab('tabStreamerManage')" id="btnTabStreamerManage" class="admin-nav-btn">Yayıncı Listesi</button>
                     <button onclick="showAdminTab('tabItem')" id="btnTabItem" class="admin-nav-btn">İlan Ekle</button>
@@ -1789,17 +1782,6 @@
                 </div>
 
                 <div id="tabLogo" class="admin-tab-content active">
-                    <h3><i class="fa-solid fa-image"></i> PORTAL LOGOSU DEĞİŞTİR</h3>
-                    <div class="form-group">
-                        <label>Portal Logosu Dosyası (JPG, PNG önerilir)</label>
-                        <input type="file" id="newLogoImage" class="form-control" accept="image/*">
-                    </div>
-                    <button onclick="updateLogo()" id="uploadLogoBtn" class="btn-gold" style="width: 100%; margin-top: 5px;">
-                        <i class="fa-solid fa-upload"></i> Logoyu Güncelle
-                    </button>
-
-                    <hr style="border:0; border-top:1px solid var(--card-border); margin:15px 0;">
-
                     <h3><i class="fa-solid fa-gamepad"></i> OYUN BUTON GÖRSELLERİ</h3>
                     <div class="form-group">
                         <label>Knight Online Görseli</label>
@@ -2695,7 +2677,6 @@
             }
         }
 
-        // ÜYE KAYIT / GİRİŞ FONKSİYONLARI
         function switchMemberAuthMode(mode) {
             memberAuthMode = mode;
             const btnLogin = document.getElementById('btnModeLogin');
@@ -2905,9 +2886,6 @@
             await loadMemberFarmData(user.uid);
         }
 
-        // =========================================================================
-        // FARM NOTLARI / HESAP KİTAP — FIRESTORE OTOMATİK KAYIT & YÜKLEME
-        // =========================================================================
         async function loadMemberFarmData(uid) {
             const syncStatus = document.getElementById('farmSyncStatus');
             try {
@@ -2997,7 +2975,6 @@
             return sign + num.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " TL";
         }
 
-        // 1. GB HAVUZU
         function farmAlisEkle() {
             if (!requireMemberForWrite()) return;
             const adet = parseFarmNum(document.getElementById('fEntryAlisAdet').value);
@@ -3150,7 +3127,6 @@
             karEl.style.color = farmToplamSatisKari >= 0 ? "#34d399" : "#f87171";
         }
 
-        // 2. İTEM PAZAR
         function farmAlisOnizleme() {
             const gb = parseFarmNum(document.getElementById('fEntryItemAlisGb').value);
             const kur = parseFarmNum(document.getElementById('fEntryItemAlisKur').value);
@@ -3376,7 +3352,6 @@
             farmSatisOnizleme();
         }
 
-        // 3. EVIL WIZARD
         function farmSiradakiGunNo() {
             if (!farmState.evil_gunler.length) return 1;
             return Math.max(...farmState.evil_gunler.map(g => Number(g.gun || 0))) + 1;
@@ -3602,9 +3577,6 @@
             saveMemberFarmData();
         }
 
-        // =========================================================================
-        // ÇARK & DİĞER FONKSİYONLAR
-        // =========================================================================
         function initWheelCanvas() {
             wheelCanvas = document.getElementById('luckyWheelCanvas');
             if (wheelCanvas) {
@@ -3936,7 +3908,6 @@
             db.collection("settings").doc("portalSettings").get().then((doc) => {
                 if (doc.exists) {
                     const data = doc.data();
-                    if (data.logoUrl) document.getElementById('mainLogoImg').src = data.logoUrl;
                     if (data.knightImg) document.getElementById('knightTabImg').src = data.knightImg;
                     if (data.riseImg) document.getElementById('riseTabImg').src = data.riseImg;
                     if (data.twitchWorkerUrl) {
@@ -3957,36 +3928,6 @@
                 showCustomAlert("API Ayarları başarıyla kaydedildi!", "BAŞARILI");
                 loadStreamers();
             }).catch(err => showCustomAlert("Kayıt hatası: " + err.message, "HATA"));
-        }
-
-        function updateLogo() {
-            const imageFile = document.getElementById('newLogoImage').files[0];
-            const uploadLogoBtn = document.getElementById('uploadLogoBtn');
-
-            if (!imageFile) { showCustomAlert('Lütfen bir logo görseli seçin.', 'UYARI'); return; }
-
-            uploadLogoBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Yükleniyor...';
-            uploadLogoBtn.disabled = true;
-
-            const reader = new FileReader();
-            reader.readAsDataURL(imageFile);
-            
-            reader.onload = function () {
-                db.collection("settings").doc("portalSettings").set({
-                    logoUrl: reader.result
-                }, { merge: true }).then(() => {
-                    showCustomAlert('Portal logosu başarıyla güncellendi!', 'BAŞARILI');
-                    document.getElementById('mainLogoImg').src = reader.result;
-                    document.getElementById('newLogoImage').value = '';
-                    uploadLogoBtn.innerHTML = '<i class="fa-solid fa-upload"></i> Logoyu Güncelle';
-                    uploadLogoBtn.disabled = false;
-                }).catch((error) => {
-                    console.error("Firebase kayıt hatası:", error);
-                    showCustomAlert("Logo kaydedilirken hata oluştu.", "HATA");
-                    uploadLogoBtn.innerHTML = '<i class="fa-solid fa-upload"></i> Logoyu Güncelle';
-                    uploadLogoBtn.disabled = false;
-                });
-            };
         }
 
         function updateGameTabImages() {
