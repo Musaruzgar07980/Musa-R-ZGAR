@@ -4,7 +4,7 @@
     <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: 'unsafe-inline' 'unsafe-eval'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.gstatic.com https://*.firebaseio.com https://*.googleapis.com; connect-src 'self' https: wss:; img-src * data: blob: http: https:; style-src 'self' 'unsafe-inline' https:; upgrade-insecure-requests;">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MusaRUZGAR - Pazar Alanı & Canlı Yayınlar</title>
+    <title>MusaRUZGAR - Oyun Portalı & Pazar Alanı</title>
 
     <link rel="icon" type="image/png" href="https://i.hizliresim.com/9tiys4o.png">
     
@@ -39,6 +39,10 @@
             user-select: none;
         }
 
+        input, textarea, select {
+            user-select: text;
+        }
+
         body {
             background-color: var(--bg-dark);
             background-image: 
@@ -53,7 +57,7 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            padding: 30px 15px 80px 15px;
+            padding: 20px 20px 80px 20px;
             position: relative;
         }
 
@@ -88,11 +92,11 @@
 
         .container {
             width: 100%;
-            max-width: 1100px;
+            max-width: 1400px;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 28px;
+            gap: 24px;
         }
 
         .logo-container {
@@ -101,27 +105,354 @@
             align-items: center;
             text-align: center;
             width: 100%;
-            max-width: 500px;
+            max-width: 600px;
         }
 
         .custom-logo {
             width: 100%;
-            max-height: 200px;
+            max-height: 180px;
             border-radius: 12px;
             border: 2px solid var(--gold-secondary);
             box-shadow: 0 0 25px rgba(212, 159, 23, 0.3);
-            margin-bottom: 12px;
+            margin-bottom: 8px;
             object-fit: cover;
             background-color: #121016;
         }
 
         .brand-domain {
             font-family: 'Cinzel', serif;
-            font-size: 1.1rem;
-            letter-spacing: 3px;
+            font-size: 1rem;
+            letter-spacing: 2px;
             color: var(--gold-primary);
             text-transform: uppercase;
             text-shadow: 0 0 10px rgba(243, 195, 68, 0.4);
+        }
+
+        .main-nav-bar {
+            width: 100%;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            background: rgba(14, 12, 18, 0.95);
+            border: 2px solid var(--card-border);
+            border-radius: 16px;
+            padding: 12px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.7), 0 0 15px var(--gold-glow);
+            position: sticky;
+            top: 10px;
+            z-index: 1000;
+        }
+
+        .nav-btn {
+            background: rgba(20, 18, 24, 0.85);
+            border: 1px solid var(--card-border);
+            border-radius: 10px;
+            color: var(--text-main);
+            padding: 10px 16px;
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.25s ease;
+            text-transform: uppercase;
+        }
+
+        .nav-btn:hover {
+            background: rgba(212, 159, 23, 0.2);
+            border-color: var(--gold-primary);
+            color: var(--gold-primary);
+            transform: translateY(-2px);
+            box-shadow: 0 0 12px var(--gold-glow);
+        }
+
+        .nav-btn.active {
+            background: linear-gradient(180deg, #f5d77f 0%, #d49f17 100%);
+            color: #000;
+            border-color: #fff;
+            box-shadow: 0 0 18px var(--gold-glow);
+        }
+
+        .portal-section {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            transition: opacity 0.3s ease;
+        }
+
+        .portal-section.hidden-section {
+            display: none !important;
+        }
+
+        .member-auth-card {
+            width: 100%;
+            max-width: 720px;
+            background: rgba(14, 12, 18, 0.92);
+            border: 1.5px solid var(--card-border);
+            border-radius: 14px;
+            padding: 16px 20px;
+            backdrop-filter: blur(8px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.55);
+        }
+
+        .member-auth-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+
+        .member-auth-title {
+            font-family: 'Cinzel', serif;
+            color: var(--gold-primary);
+            font-size: 0.95rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .member-mode-tabs {
+            display: flex;
+            gap: 6px;
+        }
+
+        .member-mode-btn {
+            background: rgba(20, 18, 24, 0.9);
+            border: 1px solid var(--card-border);
+            color: var(--text-muted);
+            padding: 5px 12px;
+            border-radius: 8px;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .member-mode-btn.active {
+            background: rgba(212, 159, 23, 0.22);
+            border-color: var(--gold-primary);
+            color: var(--gold-primary);
+        }
+
+        .member-form-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .member-logged-bar {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .member-badge-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .member-nick-text {
+            font-family: 'Cinzel', serif;
+            color: var(--gold-primary);
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .member-email-sub {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* FARM NOTLARI / HESAP KİTAP STİLLERİ */
+        .farm-kitap-wrapper {
+            width: 100%;
+            max-width: 1280px;
+            background: rgba(18, 21, 28, 0.96);
+            border: 2px solid var(--gold-secondary);
+            border-radius: 16px;
+            padding: 18px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), 0 0 18px var(--gold-glow);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .farm-kitap-topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            background: #181d28;
+            padding: 12px 16px;
+            border-radius: 10px;
+            border: 1px solid rgba(212, 160, 23, 0.35);
+        }
+
+        .farm-subtabs {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .farm-subtab-btn {
+            background: #1a1f2b;
+            border: 1px solid #2a3347;
+            color: #94a3b8;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .farm-subtab-btn.active {
+            background: #253047;
+            color: var(--gold-primary);
+            border-color: var(--gold-primary);
+        }
+
+        .farm-module-pane {
+            display: none;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .farm-module-pane.active {
+            display: flex;
+        }
+
+        .farm-cards-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        @media (max-width: 900px) {
+            .farm-cards-4 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 520px) {
+            .farm-cards-4 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .farm-stat-box {
+            background: #1a1f2b;
+            border: 1px solid #2a3347;
+            border-radius: 10px;
+            padding: 10px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .farm-stat-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #94a3b8;
+            text-transform: uppercase;
+        }
+
+        .farm-stat-val {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        .farm-forms-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        @media (max-width: 820px) {
+            .farm-forms-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .farm-box-card {
+            background: #1a1f2b;
+            border: 1px solid #2a3347;
+            border-radius: 10px;
+            padding: 12px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .farm-row-input {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+            color: #cbd5e1;
+        }
+
+        .farm-table-wrap {
+            background: #1a1f2b;
+            border: 1px solid #2a3347;
+            border-radius: 10px;
+            padding: 10px 12px;
+            overflow-x: auto;
+        }
+
+        .farm-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+            min-width: 580px;
+        }
+
+        .farm-table th {
+            background: #232a3b;
+            color: var(--gold-primary);
+            padding: 8px;
+            text-align: center;
+            border-bottom: 1px solid #2a3347;
+        }
+
+        .farm-table td {
+            padding: 7px 8px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            color: #e6edf3;
+        }
+
+        .farm-table tr.selected-row {
+            background: rgba(37, 99, 235, 0.35);
+        }
+
+        .farm-mini-btn {
+            border: none;
+            border-radius: 6px;
+            padding: 5px 10px;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 700;
+            font-size: 0.82rem;
+            cursor: pointer;
         }
 
         .game-tabs-container {
@@ -129,7 +460,7 @@
             gap: 20px;
             justify-content: center;
             width: 100%;
-            max-width: 550px;
+            max-width: 600px;
             margin-top: 5px;
         }
 
@@ -185,7 +516,7 @@
 
         .gb-banner-btn {
             width: 100%;
-            max-width: 550px;
+            max-width: 600px;
             padding: 14px 20px;
             background: rgba(14, 12, 18, 0.85);
             border: 2px solid var(--card-border);
@@ -217,7 +548,7 @@
 
         .open-giveaway-trigger-btn {
             width: 100%;
-            max-width: 550px;
+            max-width: 600px;
             padding: 16px 24px;
             background: linear-gradient(135deg, rgba(212, 159, 23, 0.25) 0%, rgba(255, 0, 0, 0.2) 100%);
             border: 2px solid var(--gold-primary);
@@ -267,7 +598,7 @@
         .divider-line {
             height: 1px;
             flex-grow: 1;
-            max-width: 200px;
+            max-width: 300px;
             background: linear-gradient(90deg, transparent, var(--gold-secondary), transparent);
         }
 
@@ -302,7 +633,7 @@
             display: flex;
             justify-content: center;
             width: 100%;
-            max-width: 250px;
+            max-width: 300px;
         }
 
         .stat-card {
@@ -344,7 +675,7 @@
             display: flex;
             gap: 12px;
             width: 100%;
-            max-width: 600px;
+            max-width: 700px;
             align-items: center;
             justify-content: center;
             margin-top: -10px;
@@ -395,7 +726,7 @@
             gap: 10px;
             justify-content: center;
             width: 100%;
-            max-width: 600px;
+            max-width: 700px;
             margin-bottom: 10px;
         }
 
@@ -436,7 +767,7 @@
             justify-content: center;
             gap: 20px;
             width: 100%;
-            max-width: 800px;
+            max-width: 1200px;
         }
 
         .streamer-card {
@@ -589,19 +920,17 @@
         .status-pill.offline { background: rgba(148, 163, 184, 0.2); color: #94a3b8; border: 1px solid #94a3b8; }
 
         .btn-gold {
-            width: 100%;
-            max-width: 420px;
-            padding: 12px 20px;
+            padding: 10px 18px;
             background: linear-gradient(180deg, #f5d77f 0%, #d49f17 50%, #996e06 100%);
             border: 1px solid #ffe89e;
-            border-radius: 20px;
+            border-radius: 10px;
             color: #1a0f00;
             font-family: 'Cinzel', serif;
             font-weight: 700;
-            font-size: 0.95rem;
+            font-size: 0.9rem;
             cursor: pointer;
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
-            display: flex;
+            display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 8px;
@@ -642,7 +971,7 @@
             gap: 12px;
             justify-content: center;
             width: 100%;
-            max-width: 600px;
+            max-width: 800px;
         }
 
         .btn-group-card {
@@ -673,7 +1002,7 @@
             align-items: center !important;
             gap: 16px;
             width: 100% !important;
-            max-width: 1100px;
+            max-width: 1350px;
             margin: 0 auto !important;
         }
 
@@ -929,7 +1258,7 @@
         .admin-panel {
             display: none;
             width: 100%;
-            max-width: 600px;
+            max-width: 650px;
             background: rgba(14, 12, 18, 0.95);
             border: 1px solid var(--gold-primary);
             border-radius: 12px;
@@ -990,6 +1319,9 @@
             font-size: 0.95rem;
             outline: none;
         }
+        .form-control:focus {
+            border-color: var(--gold-primary);
+        }
         .admin-login-box {
             display: flex;
             flex-direction: column;
@@ -998,7 +1330,7 @@
 
         .offer-section {
             width: 100%;
-            max-width: 500px;
+            max-width: 600px;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -1039,7 +1371,7 @@
             border: 2px solid var(--gold-primary);
             border-radius: 16px;
             width: 100%;
-            max-width: 480px;
+            max-width: 520px;
             padding: 24px;
             box-shadow: 0 0 30px var(--gold-glow);
             text-align: center;
@@ -1269,70 +1601,6 @@
             margin-top: 8px;
         }
 
-        .winner-badge {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            background: linear-gradient(90deg, rgba(243, 195, 68, 0.2), rgba(0,0,0,0.4));
-            border: 1px solid var(--gold-secondary);
-            border-radius: 8px;
-            padding: 8px 14px;
-            font-weight: 700;
-            color: #fff;
-        }
-
-        .eliminated-badge {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            background: linear-gradient(90deg, rgba(239, 68, 68, 0.25), rgba(0,0,0,0.5));
-            border: 1px solid #ef4444;
-            border-radius: 8px;
-            padding: 8px 14px;
-            font-weight: 700;
-            color: #fca5a5;
-        }
-
-        .winner-rank {
-            background: var(--gold-primary);
-            color: #000;
-            padding: 2px 8px;
-            border-radius: 12px;
-            font-size: 0.8rem;
-            font-weight: 800;
-            font-family: 'Cinzel', serif;
-        }
-
-        .eliminated-rank {
-            background: #ef4444;
-            color: #fff;
-            padding: 2px 8px;
-            border-radius: 12px;
-            font-size: 0.8rem;
-            font-weight: 800;
-            font-family: 'Cinzel', serif;
-        }
-
-        .backup-winner-badge {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px dashed var(--text-muted);
-            border-radius: 8px;
-            padding: 6px 12px;
-            font-size: 0.85rem;
-            color: var(--text-muted);
-        }
-
-        .giveaway-status-msg {
-            font-size: 0.85rem;
-            color: var(--gold-primary);
-            text-align: center;
-            font-weight: 600;
-            min-height: 20px;
-        }
-
         .tab-toggle-box {
             display: flex;
             gap: 8px;
@@ -1361,7 +1629,6 @@
             color: var(--gold-primary);
         }
 
-        /* ÇARK ALANI CSS */
         .wheel-section-box {
             display: flex;
             flex-direction: column;
@@ -1433,18 +1700,77 @@
     </button>
 
     <div class="container">
+        <!-- LOGO & BAŞLIK -->
         <div class="logo-container">
             <img id="mainLogoImg" src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=500&auto=format&fit=crop" alt="MusaRUZGAR Logo" class="custom-logo">
-            <div class="brand-domain">SİTEYİ GELİŞTİRMEK İÇİN BAKIMDAYIZ AKTİF ALANLARI KULLANABİLİRSİNİZ</div>
+            <div class="brand-domain">MusaRUZGAR ELİT GAMING PORTAL & HESAPLAMA ARAÇLARI</div>
         </div>
 
+        <!-- ÜST KATEGORİ MENÜSÜ -->
+        <nav class="main-nav-bar">
+            <button onclick="switchPortalTab('all')" id="navBtnAll" class="nav-btn active">
+                <i class="fa-solid fa-house"></i> TÜMÜ (ANA SAYFA)
+            </button>
+            <button onclick="switchPortalTab('gb')" id="navBtnGb" class="nav-btn">
+                <i class="fa-solid fa-coins"></i> CANLI GB TAKİP
+            </button>
+            <button onclick="switchPortalTab('pazar')" id="navBtnPazar" class="nav-btn">
+                <i class="fa-solid fa-store"></i> PAZAR ALANI
+            </button>
+            <button onclick="switchPortalTab('farm')" id="navBtnFarm" class="nav-btn">
+                <i class="fa-solid fa-calculator"></i> FARM NOTLARI
+            </button>
+            <button onclick="switchPortalTab('equipments')" id="navBtnEquipments" class="nav-btn">
+                <i class="fa-solid fa-desktop"></i> BİLGİSAYAR VE EKİPMANLAR
+            </button>
+            <button onclick="switchPortalTab('streamers')" id="navBtnStreamers" class="nav-btn">
+                <i class="fa-solid fa-video"></i> YAYIN VE YOUTUBERLAR
+            </button>
+            <button onclick="switchPortalTab('giveaway')" id="navBtnGiveaway" class="nav-btn">
+                <i class="fa-solid fa-dharmachakra"></i> ÇEKİLİŞ VE ÇARK
+            </button>
+        </nav>
+
+        <!-- ÜYE GİRİŞ / HESAP KUTUSU -->
+        <div id="memberAuthSection" class="member-auth-card">
+            <div class="member-auth-header">
+                <div class="member-auth-title">
+                    <i class="fa-solid fa-id-card"></i> ÜYE HESABI & FARM NOTLARI KAYIT SİSTEMİ
+                </div>
+                <div class="member-mode-tabs" id="memberModeTabs">
+                    <button type="button" id="btnModeLogin" onclick="switchMemberAuthMode('login')" class="member-mode-btn active">Giriş Yap</button>
+                    <button type="button" id="btnModeRegister" onclick="switchMemberAuthMode('register')" class="member-mode-btn">Kayıt Ol</button>
+                </div>
+            </div>
+
+            <div id="memberGuestForm" class="member-form-grid">
+                <input type="text" id="memberUserIdInput" class="form-control" placeholder="Kullanıcı ID / Nick (Kayıtta zorunlu, girişte ID veya E-posta)">
+                <input type="email" id="memberEmailInput" class="form-control" placeholder="E-posta Adresi">
+                <input type="password" id="memberPasswordInput" class="form-control" placeholder="Şifre (en az 6 karakter)" onkeypress="if(event.key === 'Enter') handleMemberSubmit()">
+                <button type="button" id="btnMemberSubmit" onclick="handleMemberSubmit()" class="btn-gold" style="width: 100%; padding: 9px 16px;">
+                    <i class="fa-solid fa-right-to-bracket"></i> Giriş Yap
+                </button>
+            </div>
+
+            <div id="memberLoggedBar" class="member-logged-bar">
+                <div class="member-badge-info">
+                    <span id="memberWelcomeNick" class="member-nick-text">Hoş geldin</span>
+                    <span id="memberWelcomeEmail" class="member-email-sub"></span>
+                </div>
+                <button type="button" onclick="handleMemberLogout()" class="admin-nav-btn" style="background: #7f1d1d; color: #fca5a5; border-color: #991b1b;">
+                    <i class="fa-solid fa-right-from-bracket"></i> Çıkış Yap
+                </button>
+            </div>
+        </div>
+
+        <!-- YÖNETİCİ PANELİ -->
         <div id="adminPanel" class="admin-panel">
             <div id="loginSection">
                 <h3>YÖNETİCİ GİRİŞİ (FIREBASE AUTH)</h3>
                 <div class="admin-login-box">
                     <input type="email" id="adminEmail" class="form-control" placeholder="Admin E-posta">
                     <input type="password" id="adminPassword" class="form-control" placeholder="Admin Şifresi" onkeypress="if(event.key === 'Enter') handleAdminLogin()">
-                    <button onclick="handleAdminLogin()" class="btn-gold" style="max-width: 100%; padding: 10px;">Giriş Yap</button>
+                    <button onclick="handleAdminLogin()" class="btn-gold" style="width: 100%; padding: 10px;">Giriş Yap</button>
                 </div>
             </div>
 
@@ -1468,7 +1794,7 @@
                         <label>Portal Logosu Dosyası (JPG, PNG önerilir)</label>
                         <input type="file" id="newLogoImage" class="form-control" accept="image/*">
                     </div>
-                    <button onclick="updateLogo()" id="uploadLogoBtn" class="btn-gold" style="max-width: 100%; margin-top: 5px;">
+                    <button onclick="updateLogo()" id="uploadLogoBtn" class="btn-gold" style="width: 100%; margin-top: 5px;">
                         <i class="fa-solid fa-upload"></i> Logoyu Güncelle
                     </button>
 
@@ -1483,7 +1809,7 @@
                         <label>Rise Online Görseli</label>
                         <input type="file" id="riseImgFile" class="form-control" accept="image/*">
                     </div>
-                    <button onclick="updateGameTabImages()" id="uploadGameImgsBtn" class="btn-gold" style="max-width: 100%; margin-top: 5px;">
+                    <button onclick="updateGameTabImages()" id="uploadGameImgsBtn" class="btn-gold" style="width: 100%; margin-top: 5px;">
                         <i class="fa-solid fa-upload"></i> Oyun Logolarını Güncelle
                     </button>
                 </div>
@@ -1525,16 +1851,13 @@
                         <label>veya Fotoğraf Dosyası Seç</label>
                         <input type="file" id="newStreamerImage" class="form-control" accept="image/*">
                     </div>
-                    <button onclick="uploadNewStreamer()" id="uploadStreamerBtn" class="btn-gold" style="max-width: 100%; margin-top: 5px;">
+                    <button onclick="uploadNewStreamer()" id="uploadStreamerBtn" class="btn-gold" style="width: 100%; margin-top: 5px;">
                         <i class="fa-solid fa-user-plus"></i> Yayıncıyı Kaydet
                     </button>
                 </div>
 
                 <div id="tabStreamerManage" class="admin-tab-content">
                     <h3><i class="fa-solid fa-users-gear"></i> GİZLİ YAYINCI YÖNETİMİ</h3>
-                    <p style="font-size: 0.8rem; color: var(--text-muted); text-align: center; margin-bottom: 10px;">
-                        Tüm ekli yayıncı ve YouTuber'larınızı buradan düzenleyebilir veya silebilirsiniz.
-                    </p>
                     <div id="adminStreamersList" class="admin-streamer-list">
                         <div style="color:var(--text-muted); text-align:center;">Yükleniyor...</div>
                     </div>
@@ -1580,7 +1903,7 @@
                         <label id="mainImgLabel">Görsel Seç</label>
                         <input type="file" id="newItemImage" class="form-control" accept="image/*">
                     </div>
-                    <button onclick="uploadNewRecord()" id="uploadBtn" class="btn-gold" style="max-width: 100%; margin-top: 5px;">
+                    <button onclick="uploadNewRecord()" id="uploadBtn" class="btn-gold" style="width: 100%; margin-top: 5px;">
                         <i class="fa-solid fa-cloud-arrow-up"></i> Seçilen Alana Ekle
                     </button>
                 </div>
@@ -1591,13 +1914,14 @@
                         <label><i class="fa-solid fa-cloud" style="color:var(--gold-primary);"></i> Cloudflare Worker Twitch URL</label>
                         <input type="text" id="twitchWorkerUrlInput" class="form-control" placeholder="https://senin-worker.workers.dev">
                     </div>
-                    <button onclick="saveApiKeys()" class="btn-gold" style="max-width: 100%; margin-top: 5px;">
+                    <button onclick="saveApiKeys()" class="btn-gold" style="width: 100%; margin-top: 5px;">
                         <i class="fa-solid fa-save"></i> API Bilgilerini Kaydet
                     </button>
                 </div>
             </div>
         </div>
 
+        <!-- İSTATİSTİK SAYACI -->
         <div class="stats-container">
             <div class="stat-card">
                 <i class="fa-solid fa-users"></i>
@@ -1606,6 +1930,7 @@
             </div>
         </div>
 
+        <!-- OYUN SEÇİM SEKMESİ -->
         <div class="game-tabs-container">
             <button onclick="switchGame('knight')" id="knightTabBtn" class="game-tab-btn active">
                 <img id="knightTabImg" src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=100&auto=format&fit=crop" class="game-tab-img" alt="Knight Online">
@@ -1617,173 +1942,550 @@
             </button>
         </div>
 
-        <a href="https://www.enucuzgb.com/rise-online/gb?d=1" target="_blank" class="gb-banner-btn">
-            <i class="fa-solid fa-coins" style="font-size: 1.2rem;"></i> GB FİYATLARI İÇİN TIKLAYIN
-        </a>
+        <!-- 1. CANLI GB TAKİP BÖLÜMÜ -->
+        <div id="secGb" class="portal-section">
+            <a href="https://www.enucuzgb.com/rise-online/gb?d=1" target="_blank" class="gb-banner-btn">
+                <i class="fa-solid fa-coins" style="font-size: 1.2rem;"></i> GB FİYATLARI VE PİYASA TAKİBİ İÇİN TIKLAYIN
+            </a>
 
-        <div class="section-divider">
-            <div class="section-divider-inner">
-                <div class="divider-line"></div>
-                <div class="section-title">
-                    <i class="fa-solid fa-circle title-dot" style="color: #25d366;"></i>
-                    <i class="fa-brands fa-twitch" style="color: var(--twitch-color);"></i> TWITCH CANLI YAYINLAR (ANLIK İZLEYİCİ SIRALI)
-                    <i class="fa-solid fa-circle title-dot" style="color: #25d366;"></i>
+            <div class="section-divider">
+                <div class="section-divider-inner">
+                    <div class="divider-line"></div>
+                    <div class="section-title">
+                        <i class="fa-solid fa-circle title-dot"></i> GB ALIM SATIM BİLGİ HATTI <i class="fa-solid fa-circle title-dot"></i>
+                    </div>
+                    <div class="divider-line"></div>
                 </div>
-                <div class="divider-line"></div>
             </div>
-        </div>
-        <div class="streamers-grid" id="twitchOnlineContainer">
-            <div style="color: var(--text-muted); font-size: 0.9rem;">Canlı yayınlar kontrol ediliyor...</div>
-        </div>
 
-        <div class="section-divider">
-            <div class="section-divider-inner">
-                <div class="divider-line"></div>
-                <div class="section-title">
-                    <i class="fa-solid fa-circle title-dot"></i>
-                    <i class="fa-brands fa-youtube" style="color: var(--youtube-color);"></i> YOUTUBE İÇERİK ÜRETİCİLERİ
-                    <i class="fa-solid fa-circle title-dot"></i>
-                </div>
-                <div class="divider-line"></div>
+            <div class="wa-groups-grid">
+                <a href="https://wa.me/905393112169?text=Merhaba,%20Knight%20Online%20Yeni%20Server%20GB%20alım%20satımı%20için%20ulaşıyorum." target="_blank" class="btn-group-card">
+                    <i class="fa-brands fa-whatsapp" style="font-size: 1.2rem; color: #25d366;"></i> Knight Online Yeni Server
+                </a>
+                <a href="https://wa.me/905067718812?text=Merhaba,%20Rise%20Online%20Galantis%20GB%20alım%20satımı%20için%20ulaşıyorum." target="_blank" class="btn-group-card">
+                    <i class="fa-brands fa-whatsapp" style="font-size: 1.2rem; color: #25d366;"></i> Rise Online Galantis
+                </a>
             </div>
         </div>
 
-        <div class="yt-filter-box">
-            <button onclick="switchYtSort('popular')" id="btnYtSortPopular" class="yt-filter-btn active" style="flex:unset; width:100%;">
-                <i class="fa-solid fa-fire"></i> YouTuber Listesi (Abone Sıralı)
+        <!-- 2. PAZAR ALANI BÖLÜMÜ -->
+        <div id="secPazar" class="portal-section">
+            <div class="section-divider">
+                <div class="section-divider-inner">
+                    <div class="divider-line"></div>
+                    <div class="section-title">
+                        <i class="fa-solid fa-circle title-dot"></i> WHATSAPP OYUNCU GRUPLARI <i class="fa-solid fa-circle title-dot"></i>
+                    </div>
+                    <div class="divider-line"></div>
+                </div>
+            </div>
+
+            <div class="wa-groups-grid">
+                <a href="https://chat.whatsapp.com/GqQdDxcYNj0DfJruk4RVyO" target="_blank" class="btn-group-card">
+                    <i class="fa-brands fa-whatsapp" style="font-size: 1.2rem; color: #25d366;"></i> Rise Galantis Tıkla
+                </a>
+                <a href="https://chat.whatsapp.com/HEhizXzHOHX9wm26t3B4te?s=cl&p=a&mlu=4&ilr=4" target="_blank" class="btn-group-card">
+                    <i class="fa-brands fa-whatsapp" style="font-size: 1.2rem; color: #25d366;"></i> Rise Mobil Tıkla
+                </a>
+                <a href="https://chat.whatsapp.com/I84huNYeVwaJkigmmq8rXg?s=cl&p=a&mlu=4&ilr=4" target="_blank" class="btn-group-card">
+                    <i class="fa-brands fa-whatsapp" style="font-size: 1.2rem; color: #25d366;"></i> Knight Yeni Server Tıkla
+                </a>
+            </div>
+
+            <div class="filter-container">
+                <input type="text" id="searchInput" class="search-input" placeholder="Örnek: Raptor(+9)" oninput="filterAndSortAll()">
+                <label class="sort-checkbox-label">
+                    <input type="checkbox" id="sortPriceCheck" onchange="filterAndSortAll()"> Ucuzdan Pahalıya Sırala
+                </label>
+            </div>
+
+            <div class="section-divider">
+                <div class="section-divider-inner">
+                    <div class="divider-line"></div>
+                    <div class="section-title">
+                        <i class="fa-solid fa-circle title-dot"></i> ELİMDE BULUNAN EŞYALAR <i class="fa-solid fa-circle title-dot"></i>
+                    </div>
+                    <div class="divider-line"></div>
+                </div>
+            </div>
+            <div class="items-grid" id="itemsContainer"></div>
+
+            <div class="section-divider">
+                <div class="section-divider-inner">
+                    <div class="divider-line"></div>
+                    <div class="section-title">
+                        <i class="fa-solid fa-circle title-dot"></i> KONSİNYE EŞYALARIMIZ <i class="fa-solid fa-circle title-dot"></i>
+                    </div>
+                    <div class="divider-line"></div>
+                </div>
+                <div class="section-subtitle">(Sizin Satılık Eşyalarınız)</div>
+            </div>
+            <div class="items-grid" id="consignmentContainer"></div>
+
+            <div class="section-divider">
+                <div class="section-divider-inner">
+                    <div class="divider-line"></div>
+                    <div class="section-title">
+                        <i class="fa-solid fa-circle title-dot"></i> SİPARİŞ İTEM OLUŞTUR <i class="fa-solid fa-circle title-dot"></i>
+                    </div>
+                    <div class="divider-line"></div>
+                </div>
+            </div>
+
+            <div class="offer-section">
+                <textarea id="offerText" class="offer-textarea" placeholder="Örn: Mythril Pad +1 (Reverse), Blue Dragon Necklace +2..."></textarea>
+                <button onclick="sendOffer()" class="btn-whatsapp" style="max-width: 100%;">
+                    <i class="fa-brands fa-whatsapp"></i> TEKLİF AL / SİPARİŞ VER
+                </button>
+            </div>
+        </div>
+
+        <!-- 3. FARM NOTLARI BÖLÜMÜ (MUSA RÜZGAR HESAP KİTAP + ÜYE OTO KAYIT) -->
+        <div id="secFarm" class="portal-section">
+            <div class="section-divider">
+                <div class="section-divider-inner">
+                    <div class="divider-line"></div>
+                    <div class="section-title">
+                        <i class="fa-solid fa-circle title-dot"></i> MUSA RÜZGAR HESAP KİTAP — FARM NOTLARI <i class="fa-solid fa-circle title-dot"></i>
+                    </div>
+                    <div class="divider-line"></div>
+                </div>
+                <div class="section-subtitle">Üye girişi yapan herkesin notları kendi hesabında otomatik kalıcı saklanır</div>
+            </div>
+
+            <div class="farm-kitap-wrapper">
+                <div class="farm-kitap-topbar">
+                    <div>
+                        <div style="font-family:'Cinzel',serif; color:var(--gold-primary); font-weight:800; font-size:1rem;">
+                            <i class="fa-solid fa-book-open"></i> MUSA RÜZGAR HESAP KİTAP
+                        </div>
+                        <div id="farmSyncStatus" style="font-size:0.8rem; color:#94a3b8;">
+                            Misafir mod: Görüntüleyebilirsiniz; kayıt için üye girişi/kayıt gerekir.
+                        </div>
+                    </div>
+
+                    <div class="farm-subtabs">
+                        <button type="button" id="farmSubBtnGb" onclick="switchFarmSubTab('gb')" class="farm-subtab-btn active">1. GB Havuzu</button>
+                        <button type="button" id="farmSubBtnPazar" onclick="switchFarmSubTab('pazar')" class="farm-subtab-btn">2. İtem Pazar</button>
+                        <button type="button" id="farmSubBtnEvil" onclick="switchFarmSubTab('evil')" class="farm-subtab-btn">3. Evil Wizard</button>
+                    </div>
+                </div>
+
+                <!-- 1. MODÜL: GB HAVUZU -->
+                <div id="farmPaneGb" class="farm-module-pane active">
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                        <span style="font-size:0.85rem; color:#94a3b8; font-style:italic;">
+                            Yalnızca GB alış/satış havuzunu hesaplar; İtem Pazar ve Evil Wizard verilerini etkilemez.
+                        </span>
+                        <button type="button" onclick="farmHavuzuSifirla()" class="farm-mini-btn" style="background:#2b1d22; color:#f87171;">
+                            Sadece GB Havuzunu Sıfırla
+                        </button>
+                    </div>
+
+                    <div class="farm-cards-4">
+                        <div class="farm-stat-box">
+                            <span class="farm-stat-label">GÜNCEL GB / MİKTAR</span>
+                            <span class="farm-stat-val" id="fLblGuncelGb" style="color:#60a5fa;">0 GB (0 M)</span>
+                        </div>
+                        <div class="farm-stat-box">
+                            <span class="farm-stat-label">KALAN GB BAĞLI MALİYET</span>
+                            <span class="farm-stat-val" id="fLblBagliTl" style="color:#34d399;">0,00 TL</span>
+                        </div>
+                        <div class="farm-stat-box">
+                            <span class="farm-stat-label">ORTALAMA GELİŞ (100M)</span>
+                            <span class="farm-stat-val" id="fLblOrtKur" style="color:#fbbf24;">0,00 TL</span>
+                        </div>
+                        <div class="farm-stat-box">
+                            <span class="farm-stat-label">SADECE GB SATIŞ KÂRI</span>
+                            <span class="farm-stat-val" id="fLblSatisKar" style="color:#a78bfa;">0,00 TL</span>
+                        </div>
+                    </div>
+
+                    <div class="farm-forms-2">
+                        <div class="farm-box-card">
+                            <div style="font-weight:800; color:#34d399; font-size:0.95rem;">GB ALIŞ GİRİŞİ</div>
+                            <div class="farm-row-input">
+                                <span>Alınan Adet (1 = 100M):</span>
+                                <input type="text" id="fEntryAlisAdet" class="form-control" style="width:140px;" placeholder="Örn: 5">
+                            </div>
+                            <div class="farm-row-input">
+                                <span>GB Alış Kuru (100M TL):</span>
+                                <input type="text" id="fEntryAlisKur" class="form-control" style="width:140px;" placeholder="Örn: 280">
+                            </div>
+                            <button type="button" onclick="farmAlisEkle()" class="farm-mini-btn" style="background:#16a34a; color:#fff; padding:8px;">
+                                + Havuza GB Alışı Ekle
+                            </button>
+                        </div>
+
+                        <div class="farm-box-card">
+                            <div style="font-weight:800; color:#fb923c; font-size:0.95rem;">GB SATIŞ GİRİŞİ (HAVUZDAN DÜŞER)</div>
+                            <div class="farm-row-input">
+                                <span>Satılan Adet (1 = 100M):</span>
+                                <input type="text" id="fEntrySatisAdet" class="form-control" style="width:140px;" placeholder="Örn: 2">
+                            </div>
+                            <div class="farm-row-input">
+                                <span>Satış Kuru (100M TL):</span>
+                                <input type="text" id="fEntrySatisKur" class="form-control" style="width:140px;" placeholder="Örn: 310">
+                            </div>
+                            <button type="button" onclick="farmSatisEkle()" class="farm-mini-btn" style="background:#ea580c; color:#fff; padding:8px;">
+                                - GB Satışı Yap & Kâr Hesapla
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="farm-table-wrap">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-wrap:wrap; gap:8px;">
+                            <strong style="font-size:0.9rem; color:#e2e8f0;">GB ALIŞ & SATIŞ İŞLEM GEÇMİŞİ</strong>
+                            <div style="display:flex; gap:6px;">
+                                <button type="button" onclick="farmSonIslemiGeriAl()" class="farm-mini-btn" style="background:#263147; color:#93c5fd;">Son İşlemi Geri Al</button>
+                                <button type="button" onclick="farmSeciliIslemiSil()" class="farm-mini-btn" style="background:#3b1d24; color:#fda4af;">Seçili İşlemi Sil</button>
+                            </div>
+                        </div>
+                        <table class="farm-table">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>İşlem</th>
+                                    <th>Miktar (GB / M)</th>
+                                    <th>Kur (100M)</th>
+                                    <th>İşlem Tutarı</th>
+                                    <th>Satış Kâr/Zarar</th>
+                                    <th>Kalan GB</th>
+                                </tr>
+                            </thead>
+                            <tbody id="fGbTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 2. MODÜL: İTEM PAZAR -->
+                <div id="farmPanePazar" class="farm-module-pane">
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                        <span style="font-size:0.85rem; color:#94a3b8; font-style:italic;">
+                            Yalnızca eşya alış-satış kârını hesaplar; GB havuzundaki bakiye veya kâra karışmaz.
+                        </span>
+                        <button type="button" onclick="farmPazariSifirla()" class="farm-mini-btn" style="background:#2b1d22; color:#f87171;">
+                            Sadece İtem Pazar'ı Sıfırla
+                        </button>
+                    </div>
+
+                    <div class="farm-cards-4">
+                        <div class="farm-stat-box">
+                            <span class="farm-stat-label">ELDEKİ İTEM STOĞU</span>
+                            <span class="farm-stat-val" id="fLblPazarStokAdet" style="color:#60a5fa;">0 Adet</span>
+                        </div>
+                        <div class="farm-stat-box">
+                            <span class="farm-stat-label">STOK MALİYETİ (GB / TL)</span>
+                            <span class="farm-stat-val" id="fLblPazarStokDeger" style="color:#34d399;">0 GB | 0,00 TL</span>
+                        </div>
+                        <div class="farm-stat-box">
+                            <span class="farm-stat-label">SON SATILAN EŞYA KÂRI</span>
+                            <span class="farm-stat-val" id="fLblPazarSonKar" style="color:#fbbf24;">0,00 TL</span>
+                        </div>
+                        <div class="farm-stat-box">
+                            <span class="farm-stat-label">SADECE PAZAR KÂRI</span>
+                            <span class="farm-stat-val" id="fLblPazarTotalKar" style="color:#a78bfa;">0,00 TL</span>
+                        </div>
+                    </div>
+
+                    <div class="farm-forms-2">
+                        <div class="farm-box-card">
+                            <div style="font-weight:800; color:#34d399; font-size:0.95rem;">ALINAN EŞYA EKLE (PAZAR STOK)</div>
+                            <div class="farm-row-input">
+                                <span>Alınan Eşya:</span>
+                                <input type="text" id="fEntryItemAd" class="form-control" style="width:170px;" placeholder="Örn: +8 Shard">
+                            </div>
+                            <div class="farm-row-input">
+                                <span>Alış Fiyatı (GB):</span>
+                                <input type="text" id="fEntryItemAlisGb" class="form-control" style="width:170px;" oninput="farmAlisOnizleme()" placeholder="Örn: 12">
+                            </div>
+                            <div class="farm-row-input">
+                                <span>1 GB TL Değeri:</span>
+                                <input type="text" id="fEntryItemAlisKur" class="form-control" style="width:170px;" oninput="farmAlisOnizleme()" placeholder="Örn: 280">
+                            </div>
+                            <div id="fLblAlisTlOnizleme" style="font-size:0.85rem; font-weight:700; color:#60a5fa;">Alış TL Karşılığı: 0,00 TL</div>
+                            <button type="button" onclick="farmItemAlisEkle()" class="farm-mini-btn" style="background:#16a34a; color:#fff; padding:8px;">
+                                + Alınan Eşyayı Stoğa Ekle
+                            </button>
+                        </div>
+
+                        <div class="farm-box-card">
+                            <div style="font-weight:800; color:#fb923c; font-size:0.95rem;">EŞYA SATIŞI YAP & PAZAR KÂRI EKLE</div>
+                            <div class="farm-row-input">
+                                <span>Satılan Eşya:</span>
+                                <select id="fComboSatisItem" class="form-control" style="width:170px;" onchange="farmSatisOnizleme()"></select>
+                            </div>
+                            <div class="farm-row-input">
+                                <span>Satış Fiyatı (GB):</span>
+                                <input type="text" id="fEntryItemSatisGb" class="form-control" style="width:170px;" oninput="farmSatisOnizleme()" placeholder="Örn: 15">
+                            </div>
+                            <div class="farm-row-input">
+                                <span>Satış Anı GB TL:</span>
+                                <input type="text" id="fEntryItemSatisKur" class="form-control" style="width:170px;" oninput="farmSatisOnizleme()" placeholder="Örn: 290">
+                            </div>
+                            <div id="fLblSatisKarOnizleme" style="font-size:0.85rem; font-weight:700; color:#fbbf24;">Tahmini Satış Kârı: 0,00 TL</div>
+                            <button type="button" onclick="farmItemSatisYap()" class="farm-mini-btn" style="background:#ea580c; color:#fff; padding:8px;">
+                                - Seçili Eşyayı Sat & Kâra İşle
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="farm-forms-2">
+                        <div class="farm-table-wrap">
+                            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                                <strong style="font-size:0.85rem; color:#e2e8f0;">STOKTAKİ EŞYALAR</strong>
+                                <button type="button" onclick="farmSeciliStoguSil()" class="farm-mini-btn" style="background:#3b1d24; color:#fda4af;">Seçili Stoğu Sil</button>
+                            </div>
+                            <table class="farm-table" style="min-width:360px;">
+                                <thead>
+                                    <tr>
+                                        <th>Eşya</th>
+                                        <th>Alış (GB)</th>
+                                        <th>GB TL</th>
+                                        <th>Alış TL</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="fStokTableBody"></tbody>
+                            </table>
+                        </div>
+
+                        <div class="farm-table-wrap">
+                            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                                <strong style="font-size:0.85rem; color:#e2e8f0;">SATIŞ & KÂR GEÇMİŞİ</strong>
+                                <button type="button" onclick="farmSonItemSatisiniGeriAl()" class="farm-mini-btn" style="background:#263147; color:#93c5fd;">Son Satışı Geri Al</button>
+                            </div>
+                            <table class="farm-table" style="min-width:360px;">
+                                <thead>
+                                    <tr>
+                                        <th>Eşya</th>
+                                        <th>Alış TL</th>
+                                        <th>Satış TL</th>
+                                        <th>Kâr / Zarar</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="fSatisTableBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. MODÜL: EVIL WIZARD -->
+                <div id="farmPaneEvil" class="farm-module-pane">
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                        <span style="font-size:0.85rem; color:#94a3b8; font-style:italic;">
+                            Sadece Evil Wizard 24 saat drop & maliyet hesabını tutar. Kayda tıklayınca gün detayını açar.
+                        </span>
+                        <button type="button" onclick="farmEviliSifirla()" class="farm-mini-btn" style="background:#2b1d22; color:#f87171;">
+                            Sadece Evil Kayıtlarını Sıfırla
+                        </button>
+                    </div>
+
+                    <div class="farm-cards-4">
+                        <div class="farm-stat-box">
+                            <span class="farm-stat-label">AÇIK GÜN DROP TOPLAM</span>
+                            <span class="farm-stat-val" id="fLblEvilTaslakDrop" style="color:#34d399;">0,00 TL</span>
+                        </div>
+                        <div class="farm-stat-box">
+                            <span class="farm-stat-label">AÇIK GÜN TAHMİNİ NET</span>
+                            <span class="farm-stat-val" id="fLblEvilTaslakNet" style="color:#60a5fa;">0,00 TL</span>
+                        </div>
+                        <div class="farm-stat-box">
+                            <span class="farm-stat-label">SADECE EVİL NET KÂR</span>
+                            <span class="farm-stat-val" id="fLblEvilGenelNet" style="color:#fbbf24;">0,00 TL</span>
+                        </div>
+                        <div class="farm-stat-box">
+                            <span class="farm-stat-label">KAYITLI GÜN</span>
+                            <span class="farm-stat-val" id="fLblEvilGunSayisi" style="color:#a78bfa;">0 Gün</span>
+                        </div>
+                    </div>
+
+                    <div class="farm-box-card">
+                        <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+                            <label style="font-size:0.85rem; color:#cbd5e1;">Gün:
+                                <input type="text" id="fEntryEvilGun" class="form-control" style="width:55px; display:inline-block;" value="1">
+                            </label>
+                            <label style="font-size:0.85rem; color:#cbd5e1;">Tarih:
+                                <input type="text" id="fEntryEvilTarih" class="form-control" style="width:110px; display:inline-block;" value="30.11.2026">
+                            </label>
+                            <label style="font-size:0.85rem; color:#cbd5e1;">İtem:
+                                <select id="fComboEvilItem" class="form-control" style="width:145px; display:inline-block;">
+                                    <option value="Exp Raptor">Exp Raptor</option>
+                                    <option value="Raptor">Raptor</option>
+                                    <option value="Exp shard">Exp shard</option>
+                                    <option value="Shard">Shard</option>
+                                    <option value="Exp İİ">Exp İİ</option>
+                                    <option value="ii">ii</option>
+                                    <option value="Exp ib">Exp ib</option>
+                                    <option value="İb">İb</option>
+                                    <option value="Bus">Bus</option>
+                                    <option value="Bes">Bes</option>
+                                    <option value="Yan exp eşyalar">Yan exp eşyalar</option>
+                                </select>
+                            </label>
+                            <label style="font-size:0.85rem; color:#cbd5e1;">Adet:
+                                <input type="text" id="fEntryEvilAdet" class="form-control" style="width:65px; display:inline-block;" oninput="farmEvilOnizleme()">
+                            </label>
+                            <label style="font-size:0.85rem; color:#cbd5e1;">M Fiyatı:
+                                <input type="text" id="fEntryEvilM" class="form-control" style="width:75px; display:inline-block;" oninput="farmEvilOnizleme()">
+                            </label>
+                            <label style="font-size:0.85rem; color:#cbd5e1;">GB Kur (TL):
+                                <input type="text" id="fEntryEvilKur" class="form-control" style="width:75px; display:inline-block;" oninput="farmEvilOnizleme()">
+                            </label>
+                            <label style="font-size:0.85rem; color:#cbd5e1;">Gün Maliyet:
+                                <input type="text" id="fEntryEvilMaliyet" class="form-control" style="width:80px; display:inline-block;" value="2500" oninput="farmTaslakOzetGuncelle()">
+                            </label>
+                        </div>
+
+                        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-top:4px;">
+                            <div style="font-size:0.85rem; font-weight:700;">
+                                <span id="fLblEvilOnizleme" style="color:#34d399;">İtem TL Değeri: 0,00 TL</span>
+                                <span id="fLblTaslakSayisi" style="color:#fbbf24; margin-left:8px;">| Açık Gün İtemi: 0</span>
+                            </div>
+                            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                                <button type="button" onclick="farmEvilTaslakTemizle()" class="farm-mini-btn" style="background:#374151; color:#e5e7eb;">Açık Günü Temizle</button>
+                                <button type="button" onclick="farmEvilTaslakEkle()" class="farm-mini-btn" style="background:#2563eb; color:#fff;">+ İtemi Güne Ekle</button>
+                                <button type="button" onclick="farmEvilGunuKaydet()" class="farm-mini-btn" style="background:#16a34a; color:#fff;">GÜNÜ KAYDET</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                        <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+                            <span style="font-size:0.82rem; font-weight:700; color:#94a3b8;">SIRALA:</span>
+                            <button type="button" onclick="farmEvilSirala('tarih_yakin')" class="farm-mini-btn" style="background:#1f2937; color:#93c5fd;">Yakın Tarihten Uzak Tarihe</button>
+                            <button type="button" onclick="farmEvilSirala('gun_artan')" class="farm-mini-btn" style="background:#1f2937; color:#cbd5e1;">1. Gün -&gt; Son Gün</button>
+                            <button type="button" onclick="farmEvilSirala('en_karli')" class="farm-mini-btn" style="background:#1f2937; color:#34d399;">En Kârlı Günden</button>
+                        </div>
+                        <button type="button" onclick="farmSeciliEvilGunSil()" class="farm-mini-btn" style="background:#3b1d24; color:#fda4af;">Seçili Günü Sil</button>
+                    </div>
+
+                    <div class="farm-table-wrap">
+                        <table class="farm-table">
+                            <thead>
+                                <tr>
+                                    <th>Tarih</th>
+                                    <th>Çıkan İtemler (Tıkla Detay Gör)</th>
+                                    <th>Drop Toplam TL</th>
+                                    <th>Günlük Maliyet</th>
+                                    <th>Net Kâr</th>
+                                </tr>
+                            </thead>
+                            <tbody id="fEvilTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. BİLGİSAYAR VE EKİPMANLAR BÖLÜMÜ -->
+        <div id="secEquipments" class="portal-section">
+            <div class="section-divider">
+                <div class="section-divider-inner">
+                    <div class="divider-line"></div>
+                    <div class="section-title">
+                        <i class="fa-solid fa-circle title-dot"></i> BİLGİSAYAR <i class="fa-solid fa-circle title-dot"></i>
+                    </div>
+                    <div class="divider-line"></div>
+                </div>
+            </div>
+            <div class="equipments-grid" id="computersContainer"></div>
+
+            <div class="section-divider">
+                <div class="section-divider-inner">
+                    <div class="divider-line"></div>
+                    <div class="section-title">
+                        <i class="fa-solid fa-circle title-dot"></i> TABLET <i class="fa-solid fa-circle title-dot"></i>
+                    </div>
+                    <div class="divider-line"></div>
+                </div>
+            </div>
+            <div class="equipments-grid" id="tabletsContainer"></div>
+
+            <div class="section-divider">
+                <div class="section-divider-inner">
+                    <div class="divider-line"></div>
+                    <div class="section-title">
+                        <i class="fa-solid fa-circle title-dot"></i> OYUNCU VE YAYINCI EKİPMANLARI <i class="fa-solid fa-circle title-dot"></i>
+                    </div>
+                    <div class="divider-line"></div>
+                </div>
+            </div>
+            <div class="equipments-grid" id="equipmentsContainer"></div>
+        </div>
+
+        <!-- 5. YAYIN VE YOUTUBERLAR BÖLÜMÜ -->
+        <div id="secStreamers" class="portal-section">
+            <div class="section-divider">
+                <div class="section-divider-inner">
+                    <div class="divider-line"></div>
+                    <div class="section-title">
+                        <i class="fa-solid fa-circle title-dot" style="color: #25d366;"></i>
+                        <i class="fa-brands fa-twitch" style="color: var(--twitch-color);"></i> TWITCH CANLI YAYINLAR (ANLIK İZLEYİCİ SIRALI)
+                        <i class="fa-solid fa-circle title-dot" style="color: #25d366;"></i>
+                    </div>
+                    <div class="divider-line"></div>
+                </div>
+            </div>
+            <div class="streamers-grid" id="twitchOnlineContainer">
+                <div style="color: var(--text-muted); font-size: 0.9rem;">Canlı yayınlar kontrol ediliyor...</div>
+            </div>
+
+            <div class="section-divider">
+                <div class="section-divider-inner">
+                    <div class="divider-line"></div>
+                    <div class="section-title">
+                        <i class="fa-solid fa-circle title-dot"></i>
+                        <i class="fa-brands fa-youtube" style="color: var(--youtube-color);"></i> YOUTUBE İÇERİK ÜRETİCİLERİ
+                        <i class="fa-solid fa-circle title-dot"></i>
+                    </div>
+                    <div class="divider-line"></div>
+                </div>
+            </div>
+
+            <div class="yt-filter-box">
+                <button onclick="switchYtSort('popular')" id="btnYtSortPopular" class="yt-filter-btn active" style="flex:unset; width:100%;">
+                    <i class="fa-solid fa-fire"></i> YouTuber Listesi (Abone Sıralı)
+                </button>
+            </div>
+
+            <div class="streamers-grid" id="youtubeContainer">
+                <div style="color: var(--text-muted); font-size: 0.9rem;">Yükleniyor...</div>
+            </div>
+        </div>
+
+        <!-- 6. ÇEKİLİŞ VE ÇARK BÖLÜMÜ -->
+        <div id="secGiveaway" class="portal-section">
+            <button onclick="openGiveawayModal()" class="open-giveaway-trigger-btn">
+                <i class="fa-solid fa-gift" style="font-size: 1.4rem;"></i> YOUTUBE ÇEKİLİŞ VE ÇARK ALANINI AÇ
             </button>
         </div>
-
-        <div class="streamers-grid" id="youtubeContainer">
-            <div style="color: var(--text-muted); font-size: 0.9rem;">Yükleniyor...</div>
-        </div>
-
-        <div class="section-divider">
-            <div class="section-divider-inner">
-                <div class="divider-line"></div>
-                <div class="section-title">
-                    <i class="fa-solid fa-circle title-dot"></i> GB ALIM SATIM <i class="fa-solid fa-circle title-dot"></i>
-                </div>
-                <div class="divider-line"></div>
-            </div>
-        </div>
-
-        <div class="wa-groups-grid">
-            <a href="https://wa.me/905393112169?text=Merhaba,%20Knight%20Online%20Yeni%20Server%20GB%20alım%20satımı%20için%20ulaşıyorum." target="_blank" class="btn-group-card">
-                <i class="fa-brands fa-whatsapp" style="font-size: 1.2rem; color: #25d366;"></i> Knight Online Yeni Server
-            </a>
-            <a href="https://wa.me/905067718812?text=Merhaba,%20Rise%20Online%20Galantis%20GB%20alım%20satımı%20için%20ulaşıyorum." target="_blank" class="btn-group-card">
-                <i class="fa-brands fa-whatsapp" style="font-size: 1.2rem; color: #25d366;"></i> Rise Online Galantis
-            </a>
-        </div>
-
-        <div class="section-divider">
-            <div class="section-divider-inner">
-                <div class="divider-line"></div>
-                <div class="section-title">
-                    <i class="fa-solid fa-circle title-dot"></i> WHATSAPP OYUNCU GRUPLARI <i class="fa-solid fa-circle title-dot"></i>
-                </div>
-                <div class="divider-line"></div>
-            </div>
-        </div>
-
-        <div class="wa-groups-grid">
-            <a href="https://chat.whatsapp.com/GqQdDxcYNj0DfJruk4RVyO" target="_blank" class="btn-group-card">
-                <i class="fa-brands fa-whatsapp" style="font-size: 1.2rem; color: #25d366;"></i> Rise Galantis Tıkla
-            </a>
-            <a href="https://chat.whatsapp.com/HEhizXzHOHX9wm26t3B4te?s=cl&p=a&mlu=4&ilr=4" target="_blank" class="btn-group-card">
-                <i class="fa-brands fa-whatsapp" style="font-size: 1.2rem; color: #25d366;"></i> Rise Mobil Tıkla
-            </a>
-            <a href="https://chat.whatsapp.com/I84huNYeVwaJkigmmq8rXg?s=cl&p=a&mlu=4&ilr=4" target="_blank" class="btn-group-card">
-                <i class="fa-brands fa-whatsapp" style="font-size: 1.2rem; color: #25d366;"></i> Knight Yeni Server Tıkla
-            </a>
-        </div>
-
-        <div class="filter-container">
-            <input type="text" id="searchInput" class="search-input" placeholder="Örnek: Raptor(+9)" oninput="filterAndSortAll()">
-            <label class="sort-checkbox-label">
-                <input type="checkbox" id="sortPriceCheck" onchange="filterAndSortAll()"> Ucuzdan Pahalıya Sırala
-            </label>
-        </div>
-
-        <div class="section-divider">
-            <div class="section-divider-inner">
-                <div class="divider-line"></div>
-                <div class="section-title">
-                    <i class="fa-solid fa-circle title-dot"></i> ELİMDE BULUNAN EŞYALAR <i class="fa-solid fa-circle title-dot"></i>
-                </div>
-                <div class="divider-line"></div>
-            </div>
-        </div>
-        <div class="items-grid" id="itemsContainer"></div>
-
-        <div class="section-divider">
-            <div class="section-divider-inner">
-                <div class="divider-line"></div>
-                <div class="section-title">
-                    <i class="fa-solid fa-circle title-dot"></i> KONSİNYE EŞYALARIMIZ <i class="fa-solid fa-circle title-dot"></i>
-                </div>
-                <div class="divider-line"></div>
-            </div>
-            <div class="section-subtitle">(Sizin Satılık Eşyalarınız)</div>
-        </div>
-        <div class="items-grid" id="consignmentContainer"></div>
-
-        <div class="section-divider">
-            <div class="section-divider-inner">
-                <div class="divider-line"></div>
-                <div class="section-title">
-                    <i class="fa-solid fa-circle title-dot"></i> BİLGİSAYAR <i class="fa-solid fa-circle title-dot"></i>
-                </div>
-                <div class="divider-line"></div>
-            </div>
-        </div>
-        <div class="equipments-grid" id="computersContainer"></div>
-
-        <div class="section-divider">
-            <div class="section-divider-inner">
-                <div class="divider-line"></div>
-                <div class="section-title">
-                    <i class="fa-solid fa-circle title-dot"></i> TABLET <i class="fa-solid fa-circle title-dot"></i>
-                </div>
-                <div class="divider-line"></div>
-            </div>
-        </div>
-        <div class="equipments-grid" id="tabletsContainer"></div>
-
-        <div class="section-divider">
-            <div class="section-divider-inner">
-                <div class="divider-line"></div>
-                <div class="section-title">
-                    <i class="fa-solid fa-circle title-dot"></i> OYUNCU VE YAYINCI EKİPMANLARI <i class="fa-solid fa-circle title-dot"></i>
-                </div>
-                <div class="divider-line"></div>
-            </div>
-        </div>
-        <div class="equipments-grid" id="equipmentsContainer"></div>
-
-        <div class="section-divider">
-            <div class="section-divider-inner">
-                <div class="divider-line"></div>
-                <div class="section-title">
-                    <i class="fa-solid fa-circle title-dot"></i> SİPARİŞ İTEM OLUŞTUR <i class="fa-solid fa-circle title-dot"></i>
-                </div>
-                <div class="divider-line"></div>
-            </div>
-        </div>
-
-        <div class="offer-section">
-            <textarea id="offerText" class="offer-textarea" placeholder="Örn: Mythril Pad +1 (Reverse), Blue Dragon Necklace +2..."></textarea>
-            <button onclick="sendOffer()" class="btn-whatsapp" style="max-width: 100%;">
-                <i class="fa-brands fa-whatsapp"></i> TEKLİF AL / SİPARİŞ VER
-            </button>
-        </div>
-
-        <button onclick="openGiveawayModal()" class="open-giveaway-trigger-btn">
-            <i class="fa-solid fa-gift" style="font-size: 1.4rem;"></i> YOUTUBE ÇEKİLİŞ VE ÇARK ALANINI AÇ
-        </button>
     </div>
 
+    <!-- EVIL GÜN DETAY MODALI -->
+    <div id="evilDetailModalOverlay" class="custom-modal-overlay">
+        <div class="custom-modal-box" style="max-width: 680px;">
+            <button onclick="closeEvilDetailModal()" class="close-modal-btn"><i class="fa-solid fa-xmark"></i></button>
+            <div class="custom-modal-title" id="evilDetailTitle">GÜN DETAY RAPORU</div>
+            <div id="evilDetailSummary" style="font-size:0.88rem; color:#f5b041; font-weight:700;"></div>
+            <div class="farm-table-wrap" style="max-height:280px; overflow-y:auto;">
+                <table class="farm-table" style="min-width:460px;">
+                    <thead>
+                        <tr>
+                            <th>Alınan İtem</th>
+                            <th>Adet</th>
+                            <th>Oyun İçi M</th>
+                            <th>GB Kur (TL)</th>
+                            <th>İtem TL Değeri</th>
+                        </tr>
+                    </thead>
+                    <tbody id="evilDetailBody"></tbody>
+                </table>
+            </div>
+            <button onclick="closeEvilDetailModal()" class="btn-gold" style="width:100%;">Kapat</button>
+        </div>
+    </div>
+
+    <!-- MODALLAR (ÇARK & ALERT) -->
     <div id="giveawayModalOverlay" class="custom-modal-overlay">
         <div class="giveaway-card">
             <button onclick="closeGiveawayModal()" class="close-modal-btn"><i class="fa-solid fa-xmark"></i></button>
@@ -1856,7 +2558,6 @@
                     </div>
                 </div>
 
-                <!-- SAĞ TARAF: ÇARK BÖLÜMÜ -->
                 <div class="wheel-section-box">
                     <div style="font-family: 'Cinzel', serif; font-weight: 700; color: var(--gold-primary); font-size: 0.95rem; margin-bottom: 5px;">
                         <i class="fa-solid fa-dharmachakra"></i> CANLI ŞANS ÇARKI
@@ -1889,7 +2590,7 @@
         <div class="custom-modal-box">
             <div class="custom-modal-title" id="customAlertTitle"><i class="fa-solid fa-circle-info"></i> BİLGİLENDİRME</div>
             <div class="custom-modal-msg" id="customAlertMsg">Mesaj içeriği</div>
-            <button onclick="closeCustomAlert()" class="btn-gold" style="max-width: 100%; margin-top: 10px; padding: 10px;">Tamam</button>
+            <button onclick="closeCustomAlert()" class="btn-gold" style="width: 100%; margin-top: 10px; padding: 10px;">Tamam</button>
         </div>
     </div>
 
@@ -1908,7 +2609,10 @@
         const db = firebase.firestore();
         const auth = firebase.auth();
 
+        let currentMemberUser = null;
         let isAdminLoggedIn = false;
+        let currentAuthSessionMode = 'none';
+        let memberAuthMode = 'login';
         let currentSelectedGame = 'knight';
         let globalItemsData = [];
         let globalEquipmentsData = [];
@@ -1919,11 +2623,28 @@
         let finalParticipantsPool = [];
         let currentGiveawayMethod = 'link';
 
-        // ÇARK DEĞİŞKENLERİ
         let wheelCanvas, wheelCtx;
         let wheelSlices = [];
         let currentAngle = 0;
         let isSpinning = false;
+
+        // FARM NOTLARI / HESAP KİTAP STATE
+        let farmState = {
+            islemler: [],
+            stok_itemler: [],
+            satis_gecmisi: [],
+            item_sayaclari: {},
+            evil_gunler: [],
+            evil_taslak_itemler: [],
+            evil_siralama_modu: "gun_artan"
+        };
+        let farmKalanGb = 0.0;
+        let farmHavuzMaliyetTl = 0.0;
+        let farmToplamSatisKari = 0.0;
+        let farmSelectedGbIdx = null;
+        let farmSelectedStokUid = null;
+        let farmSelectedEvilUid = null;
+        let farmSecimMap = {};
 
         window.addEventListener('DOMContentLoaded', () => {
             loadSettings();
@@ -1931,6 +2652,9 @@
             loadStreamers();
             incrementAndGetVisitorStats();
             initWheelCanvas();
+            farmHavuzuYenidenHesapla();
+            farmPazariYenidenHesapla();
+            farmEvilListeyiYenile();
 
             setInterval(() => {
                 if (!document.hidden) {
@@ -1939,6 +2663,948 @@
             }, 300000);
         });
 
+        function switchPortalTab(tabKey) {
+            const btns = {
+                all: document.getElementById('navBtnAll'),
+                gb: document.getElementById('navBtnGb'),
+                pazar: document.getElementById('navBtnPazar'),
+                farm: document.getElementById('navBtnFarm'),
+                equipments: document.getElementById('navBtnEquipments'),
+                streamers: document.getElementById('navBtnStreamers'),
+                giveaway: document.getElementById('navBtnGiveaway')
+            };
+
+            const secs = {
+                gb: document.getElementById('secGb'),
+                pazar: document.getElementById('secPazar'),
+                farm: document.getElementById('secFarm'),
+                equipments: document.getElementById('secEquipments'),
+                streamers: document.getElementById('secStreamers'),
+                giveaway: document.getElementById('secGiveaway')
+            };
+
+            Object.values(btns).forEach(b => b && b.classList.remove('active'));
+
+            if (tabKey === 'all') {
+                btns.all.classList.add('active');
+                Object.values(secs).forEach(s => s && s.classList.remove('hidden-section'));
+            } else {
+                Object.values(secs).forEach(s => s && s.classList.add('hidden-section'));
+                if (btns[tabKey]) btns[tabKey].classList.add('active');
+                if (secs[tabKey]) secs[tabKey].classList.remove('hidden-section');
+            }
+        }
+
+        // ÜYE KAYIT / GİRİŞ FONKSİYONLARI
+        function switchMemberAuthMode(mode) {
+            memberAuthMode = mode;
+            const btnLogin = document.getElementById('btnModeLogin');
+            const btnRegister = document.getElementById('btnModeRegister');
+            const userIdInput = document.getElementById('memberUserIdInput');
+            const emailInput = document.getElementById('memberEmailInput');
+            const btnSubmit = document.getElementById('btnMemberSubmit');
+
+            if (mode === 'register') {
+                btnLogin.classList.remove('active');
+                btnRegister.classList.add('active');
+                userIdInput.style.display = 'block';
+                userIdInput.placeholder = "Kullanıcı ID / Nick (Zorunlu, örn: MusaRUZGAR)";
+                emailInput.placeholder = "E-posta Adresi (Zorunlu)";
+                btnSubmit.innerHTML = '<i class="fa-solid fa-user-plus"></i> Hesap Oluştur';
+            } else {
+                btnRegister.classList.remove('active');
+                btnLogin.classList.add('active');
+                userIdInput.style.display = 'block';
+                userIdInput.placeholder = "Kullanıcı ID / Nick (İsteğe bağlı, e-posta yerine yazılabilir)";
+                emailInput.placeholder = "E-posta Adresi (ID yazarsan boş bırakabilirsin)";
+                btnSubmit.innerHTML = '<i class="fa-solid fa-right-to-bracket"></i> Giriş Yap';
+            }
+        }
+
+        function focusMemberLoginPrompt() {
+            const authCard = document.getElementById('memberAuthSection');
+            showCustomAlert("Farm notlarını kaydetmek veya değiştirmek için önce üye girişi yapmanız ya da üye olmanız gerekiyor.", "ÜYELİK GEREKLİ");
+            if (authCard) {
+                authCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+
+        function requireMemberForWrite() {
+            if (!currentMemberUser) {
+                focusMemberLoginPrompt();
+                return false;
+            }
+            return true;
+        }
+
+        async function handleMemberSubmit() {
+            if (memberAuthMode === 'register') {
+                await registerMember();
+            } else {
+                await loginMember();
+            }
+        }
+
+        async function registerMember() {
+            const rawUsername = document.getElementById('memberUserIdInput').value.trim();
+            const username = rawUsername.toLowerCase();
+            const email = document.getElementById('memberEmailInput').value.trim();
+            const password = document.getElementById('memberPasswordInput').value;
+            const btnSubmit = document.getElementById('btnMemberSubmit');
+
+            if (!rawUsername || rawUsername.length < 3) {
+                showCustomAlert("Lütfen en az 3 karakterli bir Kullanıcı ID / Nick girin.", "UYARI");
+                return;
+            }
+            if (!email) {
+                showCustomAlert("Lütfen geçerli bir e-posta adresi girin.", "UYARI");
+                return;
+            }
+            if (!password || password.length < 6) {
+                showCustomAlert("Şifre en az 6 karakter olmalıdır.", "UYARI");
+                return;
+            }
+
+            btnSubmit.disabled = true;
+            btnSubmit.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Kaydediliyor...';
+
+            try {
+                const existingSnap = await db.collection("users").where("usernameLower", "==", username).limit(1).get();
+                if (!existingSnap.empty) {
+                    showCustomAlert("Bu Kullanıcı ID zaten alınmış, lütfen başka bir ID seçin.", "UYARI");
+                    return;
+                }
+
+                const cred = await auth.createUserWithEmailAndPassword(email, password);
+                await db.collection("users").doc(cred.user.uid).set({
+                    uid: cred.user.uid,
+                    username: rawUsername,
+                    usernameLower: username,
+                    email: email.toLowerCase(),
+                    role: "member",
+                    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                });
+
+                document.getElementById('memberUserIdInput').value = '';
+                document.getElementById('memberEmailInput').value = '';
+                document.getElementById('memberPasswordInput').value = '';
+                showCustomAlert(`Hoş geldin ${rawUsername}! Hesabın oluşturuldu ve farm defterin hazır.`, "BAŞARILI");
+            } catch (err) {
+                showCustomAlert("Kayıt başarısız: " + err.message, "HATA");
+            } finally {
+                btnSubmit.disabled = false;
+                switchMemberAuthMode(memberAuthMode);
+            }
+        }
+
+        async function loginMember() {
+            const rawUsername = document.getElementById('memberUserIdInput').value.trim();
+            let email = document.getElementById('memberEmailInput').value.trim();
+            const password = document.getElementById('memberPasswordInput').value;
+            const btnSubmit = document.getElementById('btnMemberSubmit');
+
+            if (!password) {
+                showCustomAlert("Lütfen şifrenizi girin.", "UYARI");
+                return;
+            }
+            if (!email && !rawUsername) {
+                showCustomAlert("Lütfen Kullanıcı ID veya E-posta adresinizi girin.", "UYARI");
+                return;
+            }
+
+            btnSubmit.disabled = true;
+            btnSubmit.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Giriş yapılıyor...';
+
+            try {
+                if (!email && rawUsername) {
+                    const snap = await db.collection("users")
+                        .where("usernameLower", "==", rawUsername.toLowerCase())
+                        .limit(1)
+                        .get();
+
+                    if (snap.empty) {
+                        showCustomAlert("Bu Kullanıcı ID ile kayıtlı hesap bulunamadı.", "HATA");
+                        return;
+                    }
+                    email = snap.docs[0].data().email;
+                }
+
+                await auth.signInWithEmailAndPassword(email, password);
+                document.getElementById('memberUserIdInput').value = '';
+                document.getElementById('memberEmailInput').value = '';
+                document.getElementById('memberPasswordInput').value = '';
+                showCustomAlert("Giriş başarılı! Kayıtlı farm notlarınız yükleniyor.", "BAŞARILI");
+            } catch (err) {
+                showCustomAlert("Giriş başarısız: " + err.message, "HATA");
+            } finally {
+                btnSubmit.disabled = false;
+                switchMemberAuthMode(memberAuthMode);
+            }
+        }
+
+        function handleMemberLogout() {
+            auth.signOut().then(() => {
+                showCustomAlert("Çıkış yapıldı.", "BİLGİ");
+            });
+        }
+
+        async function refreshMemberAuthUI(user) {
+            const guestForm = document.getElementById('memberGuestForm');
+            const modeTabs = document.getElementById('memberModeTabs');
+            const loggedBar = document.getElementById('memberLoggedBar');
+            const welcomeNick = document.getElementById('memberWelcomeNick');
+            const welcomeEmail = document.getElementById('memberWelcomeEmail');
+            const syncStatus = document.getElementById('farmSyncStatus');
+
+            if (!user) {
+                currentMemberUser = null;
+                guestForm.style.display = 'flex';
+                modeTabs.style.display = 'flex';
+                loggedBar.style.display = 'none';
+                farmState = {
+                    islemler: [],
+                    stok_itemler: [],
+                    satis_gecmisi: [],
+                    item_sayaclari: {},
+                    evil_gunler: [],
+                    evil_taslak_itemler: [],
+                    evil_siralama_modu: "gun_artan"
+                };
+                farmHavuzuYenidenHesapla();
+                farmPazariYenidenHesapla();
+                farmEvilListeyiYenile();
+                if (syncStatus) {
+                    syncStatus.innerText = "Misafir mod: Görüntüleyebilirsiniz; kayıt için üye girişi/kayıt gerekir.";
+                    syncStatus.style.color = "#94a3b8";
+                }
+                return;
+            }
+
+            currentMemberUser = user;
+            let nick = user.email ? user.email.split('@')[0] : "Üye";
+            try {
+                const userDoc = await db.collection("users").doc(user.uid).get();
+                if (userDoc.exists && userDoc.data().username) {
+                    nick = userDoc.data().username;
+                }
+            } catch (e) {
+                console.warn("Üye profili okunamadı:", e);
+            }
+
+            guestForm.style.display = 'none';
+            modeTabs.style.display = 'none';
+            loggedBar.style.display = 'flex';
+            welcomeNick.innerText = `Hoş geldin, ${nick}`;
+            welcomeEmail.innerText = user.email || "";
+
+            if (syncStatus) {
+                syncStatus.innerText = `Aktif Üye: ${nick} — Tüm değişiklikler otomatik kaydediliyor.`;
+                syncStatus.style.color = "#34d399";
+            }
+
+            await loadMemberFarmData(user.uid);
+        }
+
+        // =========================================================================
+        // FARM NOTLARI / HESAP KİTAP — FIRESTORE OTOMATİK KAYIT & YÜKLEME
+        // =========================================================================
+        async function loadMemberFarmData(uid) {
+            const syncStatus = document.getElementById('farmSyncStatus');
+            try {
+                const doc = await db.collection("users").doc(uid).collection("farmNotes").doc("hesapKitap").get();
+                if (doc.exists) {
+                    const d = doc.data();
+                    farmState = {
+                        islemler: Array.isArray(d.islemler) ? d.islemler : [],
+                        stok_itemler: Array.isArray(d.stok_itemler) ? d.stok_itemler : [],
+                        satis_gecmisi: Array.isArray(d.satis_gecmisi) ? d.satis_gecmisi : [],
+                        item_sayaclari: (d.item_sayaclari && typeof d.item_sayaclari === 'object') ? d.item_sayaclari : {},
+                        evil_gunler: Array.isArray(d.evil_gunler) ? d.evil_gunler : [],
+                        evil_taslak_itemler: Array.isArray(d.evil_taslak_itemler) ? d.evil_taslak_itemler : [],
+                        evil_siralama_modu: d.evil_siralama_modu || "gun_artan"
+                    };
+                } else {
+                    farmState = {
+                        islemler: [],
+                        stok_itemler: [],
+                        satis_gecmisi: [],
+                        item_sayaclari: {},
+                        evil_gunler: [],
+                        evil_taslak_itemler: [],
+                        evil_siralama_modu: "gun_artan"
+                    };
+                }
+            } catch (err) {
+                console.error("Farm notları yüklenemedi:", err);
+            }
+
+            farmHavuzuYenidenHesapla();
+            farmPazariYenidenHesapla();
+            farmEvilListeyiYenile();
+            if (syncStatus) {
+                syncStatus.innerText = "Kayıtlı notlar yüklendi • Otomatik kayıt aktif";
+                syncStatus.style.color = "#34d399";
+            }
+        }
+
+        async function saveMemberFarmData() {
+            if (!currentMemberUser) return;
+            const syncStatus = document.getElementById('farmSyncStatus');
+            try {
+                await db.collection("users").doc(currentMemberUser.uid).collection("farmNotes").doc("hesapKitap").set({
+                    islemler: farmState.islemler,
+                    stok_itemler: farmState.stok_itemler,
+                    satis_gecmisi: farmState.satis_gecmisi,
+                    item_sayaclari: farmState.item_sayaclari,
+                    evil_gunler: farmState.evil_gunler,
+                    evil_taslak_itemler: farmState.evil_taslak_itemler,
+                    evil_siralama_modu: farmState.evil_siralama_modu,
+                    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+                }, { merge: true });
+                if (syncStatus) {
+                    syncStatus.innerText = "Hesabınıza otomatik kaydedildi ✓";
+                    syncStatus.style.color = "#34d399";
+                }
+            } catch (err) {
+                console.error("Farm notu kayıt hatası:", err);
+                if (syncStatus) {
+                    syncStatus.innerText = "Kayıt sırasında hata oluştu!";
+                    syncStatus.style.color = "#f87171";
+                }
+            }
+        }
+
+        function switchFarmSubTab(subKey) {
+            document.getElementById('farmSubBtnGb').classList.toggle('active', subKey === 'gb');
+            document.getElementById('farmSubBtnPazar').classList.toggle('active', subKey === 'pazar');
+            document.getElementById('farmSubBtnEvil').classList.toggle('active', subKey === 'evil');
+
+            document.getElementById('farmPaneGb').classList.toggle('active', subKey === 'gb');
+            document.getElementById('farmPanePazar').classList.toggle('active', subKey === 'pazar');
+            document.getElementById('farmPaneEvil').classList.toggle('active', subKey === 'evil');
+        }
+
+        function parseFarmNum(val) {
+            if (val === null || val === undefined) return NaN;
+            const clean = String(val).trim().replace(",", ".");
+            if (!clean) return NaN;
+            return Number(clean);
+        }
+
+        function formatFarmTl(val, addPlus = false) {
+            const num = Number(val) || 0;
+            const sign = (addPlus && num > 0) ? "+" : "";
+            return sign + num.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " TL";
+        }
+
+        // 1. GB HAVUZU
+        function farmAlisEkle() {
+            if (!requireMemberForWrite()) return;
+            const adet = parseFarmNum(document.getElementById('fEntryAlisAdet').value);
+            const kur = parseFarmNum(document.getElementById('fEntryAlisKur').value);
+            if (isNaN(adet) || isNaN(kur) || adet <= 0 || kur <= 0) {
+                showCustomAlert("Lütfen alış adeti ve kuru için 0'dan büyük geçerli sayılar girin.", "UYARI");
+                return;
+            }
+            farmState.islemler.push({ tur: "ALIS", adet, kur });
+            document.getElementById('fEntryAlisAdet').value = "";
+            document.getElementById('fEntryAlisKur').value = "";
+            farmHavuzuYenidenHesapla();
+            saveMemberFarmData();
+        }
+
+        function farmSatisEkle() {
+            if (!requireMemberForWrite()) return;
+            const adet = parseFarmNum(document.getElementById('fEntrySatisAdet').value);
+            const kur = parseFarmNum(document.getElementById('fEntrySatisKur').value);
+            if (isNaN(adet) || isNaN(kur) || adet <= 0 || kur <= 0) {
+                showCustomAlert("Lütfen satış adeti ve kuru için 0'dan büyük geçerli sayılar girin.", "UYARI");
+                return;
+            }
+            if (adet > farmKalanGb + 1e-9) {
+                showCustomAlert(`Havuzda yalnızca ${farmKalanGb} GB (${Math.round(farmKalanGb * 100)}M) bulunuyor!`, "YETERSİZ GB");
+                return;
+            }
+            farmState.islemler.push({ tur: "SATIS", adet, kur });
+            document.getElementById('fEntrySatisAdet').value = "";
+            document.getElementById('fEntrySatisKur').value = "";
+            farmHavuzuYenidenHesapla();
+            saveMemberFarmData();
+        }
+
+        function farmSonIslemiGeriAl() {
+            if (!requireMemberForWrite()) return;
+            if (!farmState.islemler.length) {
+                showCustomAlert("Geri alınacak işlem bulunmuyor.", "BİLGİ");
+                return;
+            }
+            farmState.islemler.pop();
+            farmSelectedGbIdx = null;
+            farmHavuzuYenidenHesapla();
+            saveMemberFarmData();
+        }
+
+        function farmSeciliIslemiSil() {
+            if (!requireMemberForWrite()) return;
+            if (farmSelectedGbIdx === null || farmSelectedGbIdx < 0 || farmSelectedGbIdx >= farmState.islemler.length) {
+                showCustomAlert("Lütfen tablodan silmek istediğin işlemi seç.", "UYARI");
+                return;
+            }
+            farmState.islemler.splice(farmSelectedGbIdx, 1);
+            farmSelectedGbIdx = null;
+            farmHavuzuYenidenHesapla();
+            saveMemberFarmData();
+        }
+
+        function farmHavuzuSifirla() {
+            if (!requireMemberForWrite()) return;
+            farmState.islemler = [];
+            farmSelectedGbIdx = null;
+            farmHavuzuYenidenHesapla();
+            saveMemberFarmData();
+        }
+
+        function farmHavuzuYenidenHesapla() {
+            let kalanGb = 0.0;
+            let havuzMaliyet = 0.0;
+            let toplamKar = 0.0;
+            const rows = [];
+
+            farmState.islemler.forEach((islem, idx) => {
+                const sira = idx + 1;
+                const tur = islem.tur;
+                const adet = Number(islem.adet) || 0;
+                const kur = Number(islem.kur) || 0;
+
+                if (tur === "ALIS") {
+                    const tutar = adet * kur;
+                    kalanGb += adet;
+                    havuzMaliyet += tutar;
+                    rows.push({
+                        idx,
+                        sira,
+                        islem: "ALIŞ",
+                        miktar: `+${adet} GB (${Math.round(adet * 100)}M)`,
+                        kur: formatFarmTl(kur),
+                        tutar: formatFarmTl(tutar),
+                        karEtki: "-",
+                        kalanGb: `${kalanGb} GB (${Math.round(kalanGb * 100)}M)`
+                    });
+                } else if (tur === "SATIS") {
+                    const ort = kalanGb > 0 ? (havuzMaliyet / kalanGb) : 0.0;
+                    const satilanMaliyet = Math.min(havuzMaliyet, adet * ort);
+                    const satisGeliri = adet * kur;
+                    const kar = satisGeliri - satilanMaliyet;
+
+                    kalanGb = Math.max(0.0, kalanGb - adet);
+                    havuzMaliyet = Math.max(0.0, havuzMaliyet - satilanMaliyet);
+                    if (kalanGb <= 1e-9) {
+                        kalanGb = 0.0;
+                        havuzMaliyet = 0.0;
+                    }
+                    toplamKar += kar;
+                    rows.push({
+                        idx,
+                        sira,
+                        islem: "SATIŞ",
+                        miktar: `-${adet} GB (${Math.round(adet * 100)}M)`,
+                        kur: formatFarmTl(kur),
+                        tutar: formatFarmTl(satisGeliri),
+                        karEtki: formatFarmTl(kar, true),
+                        kalanGb: `${kalanGb} GB (${Math.round(kalanGb * 100)}M)`
+                    });
+                }
+            });
+
+            farmKalanGb = kalanGb;
+            farmHavuzMaliyetTl = havuzMaliyet;
+            farmToplamSatisKari = toplamKar;
+
+            const tbody = document.getElementById('fGbTableBody');
+            tbody.innerHTML = "";
+            rows.slice().reverse().forEach(r => {
+                const tr = document.createElement('tr');
+                if (farmSelectedGbIdx === r.idx) tr.classList.add('selected-row');
+                tr.onclick = () => {
+                    farmSelectedGbIdx = r.idx;
+                    farmHavuzuYenidenHesapla();
+                };
+                tr.innerHTML = `
+                    <td>${r.sira}</td>
+                    <td>${escapeHtml(r.islem)}</td>
+                    <td>${escapeHtml(r.miktar)}</td>
+                    <td>${escapeHtml(r.kur)}</td>
+                    <td>${escapeHtml(r.tutar)}</td>
+                    <td>${escapeHtml(r.karEtki)}</td>
+                    <td>${escapeHtml(r.kalanGb)}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            const ortKur = farmKalanGb > 0 ? (farmHavuzMaliyetTl / farmKalanGb) : 0.0;
+            document.getElementById('fLblGuncelGb').innerText = `${farmKalanGb} GB (${Math.round(farmKalanGb * 100)} M)`;
+            document.getElementById('fLblBagliTl').innerText = formatFarmTl(farmHavuzMaliyetTl);
+            document.getElementById('fLblOrtKur').innerText = formatFarmTl(ortKur);
+            const karEl = document.getElementById('fLblSatisKar');
+            karEl.innerText = formatFarmTl(farmToplamSatisKari, true);
+            karEl.style.color = farmToplamSatisKari >= 0 ? "#34d399" : "#f87171";
+        }
+
+        // 2. İTEM PAZAR
+        function farmAlisOnizleme() {
+            const gb = parseFarmNum(document.getElementById('fEntryItemAlisGb').value);
+            const kur = parseFarmNum(document.getElementById('fEntryItemAlisKur').value);
+            const tl = (!isNaN(gb) && !isNaN(kur)) ? (gb * kur) : 0;
+            document.getElementById('fLblAlisTlOnizleme').innerText = `Alış TL Karşılığı: ${formatFarmTl(tl)}`;
+        }
+
+        function farmSatisOnizleme() {
+            const key = document.getElementById('fComboSatisItem').value;
+            const item = farmSecimMap[key];
+            const sGb = parseFarmNum(document.getElementById('fEntryItemSatisGb').value);
+            const sKur = parseFarmNum(document.getElementById('fEntryItemSatisKur').value);
+            if (!item || isNaN(sGb) || isNaN(sKur)) {
+                document.getElementById('fLblSatisKarOnizleme').innerText = "Tahmini Satış Kârı: 0,00 TL";
+                return;
+            }
+            const kar = (sGb * sKur) - Number(item.alis_tl || 0);
+            document.getElementById('fLblSatisKarOnizleme').innerText = `Tahmini Satış Kârı: ${formatFarmTl(kar, true)}`;
+        }
+
+        function farmItemAlisEkle() {
+            if (!requireMemberForWrite()) return;
+            const ad = document.getElementById('fEntryItemAd').value.trim();
+            const alisGb = parseFarmNum(document.getElementById('fEntryItemAlisGb').value);
+            const gbKur = parseFarmNum(document.getElementById('fEntryItemAlisKur').value);
+
+            if (!ad) {
+                showCustomAlert("Lütfen alınan eşyanın adını yazın.", "UYARI");
+                return;
+            }
+            if (isNaN(alisGb) || isNaN(gbKur) || alisGb <= 0 || gbKur <= 0) {
+                showCustomAlert("Alış GB ve GB TL değerine 0'dan büyük geçerli sayı girin.", "UYARI");
+                return;
+            }
+
+            const anahtar = ad.toLowerCase();
+            const sira = (Number(farmState.item_sayaclari[anahtar]) || 0) + 1;
+            farmState.item_sayaclari[anahtar] = sira;
+            const etiket = `${ad} #${sira}`;
+            const alisTl = alisGb * gbKur;
+
+            farmState.stok_itemler.push({
+                uid: `${anahtar}_${sira}_${Date.now()}`,
+                ad,
+                etiket,
+                alis_gb: alisGb,
+                gb_kur: gbKur,
+                alis_tl: alisTl
+            });
+
+            document.getElementById('fEntryItemAd').value = "";
+            document.getElementById('fEntryItemAlisGb').value = "";
+            document.getElementById('fEntryItemAlisKur').value = "";
+            farmAlisOnizleme();
+            farmPazariYenidenHesapla(etiket);
+            saveMemberFarmData();
+        }
+
+        function farmItemSatisYap() {
+            if (!requireMemberForWrite()) return;
+            const key = document.getElementById('fComboSatisItem').value;
+            const hedef = farmSecimMap[key];
+            const satisGb = parseFarmNum(document.getElementById('fEntryItemSatisGb').value);
+            const satisKur = parseFarmNum(document.getElementById('fEntryItemSatisKur').value);
+
+            if (!hedef) {
+                showCustomAlert("Lütfen satış yapılacak eşyayı listeden seçin.", "UYARI");
+                return;
+            }
+            if (isNaN(satisGb) || isNaN(satisKur) || satisGb <= 0 || satisKur <= 0) {
+                showCustomAlert("Satış GB ve GB TL değerine 0'dan büyük geçerli sayı girin.", "UYARI");
+                return;
+            }
+
+            const alisTl = Number(hedef.alis_tl || 0);
+            const satisTl = satisGb * satisKur;
+            const karTl = satisTl - alisTl;
+
+            farmState.stok_itemler = farmState.stok_itemler.filter(x => x.uid !== hedef.uid);
+            farmState.satis_gecmisi.push({
+                uid: hedef.uid,
+                ad: hedef.ad,
+                etiket: hedef.etiket,
+                alis_gb: Number(hedef.alis_gb || 0),
+                gb_kur: Number(hedef.gb_kur || 0),
+                alis_tl: alisTl,
+                satis_gb: satisGb,
+                satis_kur: satisKur,
+                satis_tl: satisTl,
+                kar_tl: karTl
+            });
+
+            document.getElementById('fEntryItemSatisGb').value = "";
+            document.getElementById('fEntryItemSatisKur').value = "";
+            farmSatisOnizleme();
+            farmPazariYenidenHesapla();
+            saveMemberFarmData();
+        }
+
+        function farmSonItemSatisiniGeriAl() {
+            if (!requireMemberForWrite()) return;
+            if (!farmState.satis_gecmisi.length) {
+                showCustomAlert("Geri alınacak eşya satışı bulunmuyor.", "BİLGİ");
+                return;
+            }
+            const son = farmState.satis_gecmisi.pop();
+            farmState.stok_itemler.push({
+                uid: son.uid || `geri_${Date.now()}`,
+                ad: son.ad || son.etiket || "Eşya",
+                etiket: son.etiket || "Eşya",
+                alis_gb: Number(son.alis_gb || 0),
+                gb_kur: Number(son.gb_kur || 0),
+                alis_tl: Number(son.alis_tl || 0)
+            });
+            farmPazariYenidenHesapla(son.etiket);
+            saveMemberFarmData();
+        }
+
+        function farmSeciliStoguSil() {
+            if (!requireMemberForWrite()) return;
+            if (!farmSelectedStokUid) {
+                showCustomAlert("Lütfen stok tablosundan silmek istediğin eşyayı seç.", "UYARI");
+                return;
+            }
+            farmState.stok_itemler = farmState.stok_itemler.filter(x => x.uid !== farmSelectedStokUid);
+            farmSelectedStokUid = null;
+            farmPazariYenidenHesapla();
+            saveMemberFarmData();
+        }
+
+        function farmPazariSifirla() {
+            if (!requireMemberForWrite()) return;
+            farmState.stok_itemler = [];
+            farmState.satis_gecmisi = [];
+            farmState.item_sayaclari = {};
+            farmSelectedStokUid = null;
+            farmPazariYenidenHesapla();
+            saveMemberFarmData();
+        }
+
+        function farmPazariYenidenHesapla(seciliEtiket = null) {
+            const stokBody = document.getElementById('fStokTableBody');
+            const combo = document.getElementById('fComboSatisItem');
+            stokBody.innerHTML = "";
+            farmSecimMap = {};
+            let toplamStokGb = 0;
+            let toplamStokTl = 0;
+
+            combo.innerHTML = '<option value="">Seçiniz...</option>';
+
+            farmState.stok_itemler.forEach(kayit => {
+                const aGb = Number(kayit.alis_gb || 0);
+                const kur = Number(kayit.gb_kur || 0);
+                const aTl = Number(kayit.alis_tl || 0);
+                toplamStokGb += aGb;
+                toplamStokTl += aTl;
+
+                const listeAdi = kayit.etiket;
+                farmSecimMap[listeAdi] = kayit;
+
+                const opt = document.createElement('option');
+                opt.value = listeAdi;
+                opt.textContent = listeAdi;
+                combo.appendChild(opt);
+
+                const tr = document.createElement('tr');
+                if (farmSelectedStokUid === kayit.uid) tr.classList.add('selected-row');
+                tr.onclick = () => {
+                    farmSelectedStokUid = kayit.uid;
+                    combo.value = listeAdi;
+                    farmSatisOnizleme();
+                    farmPazariYenidenHesapla(listeAdi);
+                };
+                tr.innerHTML = `
+                    <td>${escapeHtml(kayit.etiket)}</td>
+                    <td>${aGb} GB</td>
+                    <td>${formatFarmTl(kur)}</td>
+                    <td>${formatFarmTl(aTl)}</td>
+                `;
+                stokBody.appendChild(tr);
+            });
+
+            if (seciliEtiket && farmSecimMap[seciliEtiket]) {
+                combo.value = seciliEtiket;
+            } else if (farmState.stok_itemler.length > 0) {
+                combo.value = farmState.stok_itemler[0].etiket;
+            }
+
+            const satisBody = document.getElementById('fSatisTableBody');
+            satisBody.innerHTML = "";
+            let totalKar = 0;
+            farmState.satis_gecmisi.forEach(s => {
+                totalKar += Number(s.kar_tl || 0);
+            });
+
+            farmState.satis_gecmisi.slice().reverse().forEach(s => {
+                const kar = Number(s.kar_tl || 0);
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${escapeHtml(s.etiket || "")}</td>
+                    <td>${formatFarmTl(s.alis_tl || 0)}</td>
+                    <td>${formatFarmTl(s.satis_tl || 0)}</td>
+                    <td>${formatFarmTl(kar, true)}</td>
+                `;
+                satisBody.appendChild(tr);
+            });
+
+            const sonKar = farmState.satis_gecmisi.length
+                ? Number(farmState.satis_gecmisi[farmState.satis_gecmisi.length - 1].kar_tl || 0)
+                : 0;
+
+            document.getElementById('fLblPazarStokAdet').innerText = `${farmState.stok_itemler.length} Adet`;
+            document.getElementById('fLblPazarStokDeger').innerText = `${toplamStokGb} GB  |  ${formatFarmTl(toplamStokTl)}`;
+
+            const sonEl = document.getElementById('fLblPazarSonKar');
+            sonEl.innerText = formatFarmTl(sonKar, true);
+            sonEl.style.color = sonKar >= 0 ? "#34d399" : "#f87171";
+
+            const totEl = document.getElementById('fLblPazarTotalKar');
+            totEl.innerText = formatFarmTl(totalKar, true);
+            totEl.style.color = totalKar >= 0 ? "#34d399" : "#f87171";
+
+            farmSatisOnizleme();
+        }
+
+        // 3. EVIL WIZARD
+        function farmSiradakiGunNo() {
+            if (!farmState.evil_gunler.length) return 1;
+            return Math.max(...farmState.evil_gunler.map(g => Number(g.gun || 0))) + 1;
+        }
+
+        function farmEvilItemTl(adet, mFiyat, gbKur) {
+            return ((Number(adet) * Number(mFiyat)) / 100.0) * Number(gbKur);
+        }
+
+        function farmEvilOnizleme() {
+            const adet = parseFarmNum(document.getElementById('fEntryEvilAdet').value);
+            const mFiyat = parseFarmNum(document.getElementById('fEntryEvilM').value);
+            const gbKur = parseFarmNum(document.getElementById('fEntryEvilKur').value);
+            const tl = (!isNaN(adet) && !isNaN(mFiyat) && !isNaN(gbKur))
+                ? farmEvilItemTl(adet, mFiyat, gbKur)
+                : 0;
+            document.getElementById('fLblEvilOnizleme').innerText = `İtem TL Değeri: ${formatFarmTl(tl)}`;
+        }
+
+        function farmTaslakOzetGuncelle() {
+            const dropTop = farmState.evil_taslak_itemler.reduce((acc, x) => acc + Number(x.tl_deger || 0), 0);
+            const malInput = parseFarmNum(document.getElementById('fEntryEvilMaliyet').value);
+            const maliyet = isNaN(malInput) ? 0 : malInput;
+            const net = dropTop - maliyet;
+
+            document.getElementById('fLblTaslakSayisi').innerText = `| Açık Gün İtemi: ${farmState.evil_taslak_itemler.length}`;
+            document.getElementById('fLblEvilTaslakDrop').innerText = formatFarmTl(dropTop);
+            const netEl = document.getElementById('fLblEvilTaslakNet');
+            netEl.innerText = formatFarmTl(net, true);
+            netEl.style.color = net >= 0 ? "#34d399" : "#f87171";
+        }
+
+        function farmEvilTaslakEkle() {
+            if (!requireMemberForWrite()) return;
+            const itemAdi = document.getElementById('fComboEvilItem').value || "Yan exp eşyalar";
+            const adet = parseFarmNum(document.getElementById('fEntryEvilAdet').value);
+            const mFiyat = parseFarmNum(document.getElementById('fEntryEvilM').value);
+            const gbKur = parseFarmNum(document.getElementById('fEntryEvilKur').value);
+
+            if (isNaN(adet) || isNaN(mFiyat) || isNaN(gbKur) || adet <= 0 || mFiyat < 0 || gbKur < 0) {
+                showCustomAlert("Adet 0'dan büyük olmalı; M fiyatı ve GB kuru negatif olamaz.", "UYARI");
+                return;
+            }
+
+            const tlDeger = farmEvilItemTl(adet, mFiyat, gbKur);
+            farmState.evil_taslak_itemler.push({
+                item: itemAdi,
+                adet,
+                m_fiyat: mFiyat,
+                gb_kur: gbKur,
+                tl_deger: tlDeger
+            });
+
+            document.getElementById('fEntryEvilAdet').value = "";
+            document.getElementById('fEntryEvilM').value = "";
+            farmEvilOnizleme();
+            farmTaslakOzetGuncelle();
+            saveMemberFarmData();
+        }
+
+        function farmEvilTaslakTemizle() {
+            if (!requireMemberForWrite()) return;
+            farmState.evil_taslak_itemler = [];
+            farmTaslakOzetGuncelle();
+            saveMemberFarmData();
+        }
+
+        function farmEvilGunuKaydet() {
+            if (!requireMemberForWrite()) return;
+            if (!farmState.evil_taslak_itemler.length) {
+                showCustomAlert("Önce bu güne en az 1 item ekleyin ('+ İtemi Güne Ekle').", "UYARI");
+                return;
+            }
+            const tarih = document.getElementById('fEntryEvilTarih').value.trim();
+            if (!tarih) {
+                showCustomAlert("Lütfen tarih girin (örnek: 30.11.2026).", "UYARI");
+                return;
+            }
+
+            const gunRaw = parseFarmNum(document.getElementById('fEntryEvilGun').value);
+            const gunNo = (!isNaN(gunRaw) && gunRaw >= 1) ? Math.floor(gunRaw) : farmSiradakiGunNo();
+            const malRaw = parseFarmNum(document.getElementById('fEntryEvilMaliyet').value);
+            if (isNaN(malRaw) || malRaw < 0) {
+                showCustomAlert("Günlük maliyete geçerli sayı girin.", "UYARI");
+                return;
+            }
+
+            const dropTl = farmState.evil_taslak_itemler.reduce((acc, x) => acc + Number(x.tl_deger || 0), 0);
+            const netKar = dropTl - malRaw;
+
+            farmState.evil_gunler.push({
+                uid: `egun_${farmState.evil_gunler.length + 1}_${Date.now()}`,
+                gun: gunNo,
+                tarih,
+                maliyet: malRaw,
+                drop_tl: dropTl,
+                net_kar: netKar,
+                itemler: [...farmState.evil_taslak_itemler]
+            });
+
+            farmState.evil_taslak_itemler = [];
+            document.getElementById('fEntryEvilGun').value = String(farmSiradakiGunNo());
+            farmEvilListeyiYenile();
+            saveMemberFarmData();
+        }
+
+        function farmSeciliEvilGunSil() {
+            if (!requireMemberForWrite()) return;
+            if (!farmSelectedEvilUid) {
+                showCustomAlert("Lütfen silmek istediğin gün kaydını seç.", "UYARI");
+                return;
+            }
+            farmState.evil_gunler = farmState.evil_gunler.filter(g => g.uid !== farmSelectedEvilUid);
+            farmSelectedEvilUid = null;
+            farmEvilListeyiYenile();
+            saveMemberFarmData();
+        }
+
+        function farmEvilSirala(mod) {
+            farmState.evil_siralama_modu = mod;
+            farmEvilListeyiYenile();
+            if (currentMemberUser) saveMemberFarmData();
+        }
+
+        function farmTarihKey(tarihStr) {
+            try {
+                const parts = String(tarihStr || "").trim().replace(/\//g, ".").split(".");
+                if (parts.length === 3) {
+                    const g = parseInt(parts[0], 10);
+                    const a = parseInt(parts[1], 10);
+                    const y = parseInt(parts[2], 10);
+                    return y * 10000 + a * 100 + g;
+                }
+            } catch (e) {}
+            return 0;
+        }
+
+        function openEvilDetailModal(uid) {
+            const hedef = farmState.evil_gunler.find(g => g.uid === uid);
+            if (!hedef) return;
+            document.getElementById('evilDetailTitle').innerHTML = `<i class="fa-solid fa-calendar-day"></i> ${escapeHtml(hedef.tarih)} — Gün Detay Raporu`;
+            document.getElementById('evilDetailSummary').innerText =
+                `Drop: ${formatFarmTl(hedef.drop_tl || 0)}  |  Maliyet: ${formatFarmTl(hedef.maliyet || 0)}  |  Net: ${formatFarmTl(hedef.net_kar || 0, true)}`;
+
+            const body = document.getElementById('evilDetailBody');
+            body.innerHTML = "";
+            (hedef.itemler || []).forEach(it => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${escapeHtml(it.item || "")}</td>
+                    <td>${Number(it.adet || 0)}</td>
+                    <td>${Number(it.m_fiyat || 0)} M</td>
+                    <td>${formatFarmTl(it.gb_kur || 0)}</td>
+                    <td>${formatFarmTl(it.tl_deger || 0)}</td>
+                `;
+                body.appendChild(tr);
+            });
+            document.getElementById('evilDetailModalOverlay').style.display = 'flex';
+        }
+
+        function closeEvilDetailModal() {
+            document.getElementById('evilDetailModalOverlay').style.display = 'none';
+        }
+
+        function farmEvilListeyiYenile() {
+            const sirali = [...farmState.evil_gunler];
+            const mod = farmState.evil_siralama_modu || "gun_artan";
+
+            if (mod === "tarih_yakin") {
+                sirali.sort((a, b) => (farmTarihKey(b.tarih) - farmTarihKey(a.tarih)) || (Number(b.gun || 0) - Number(a.gun || 0)));
+            } else if (mod === "en_karli") {
+                sirali.sort((a, b) => Number(b.net_kar || 0) - Number(a.net_kar || 0));
+            } else {
+                sirali.sort((a, b) => Number(a.gun || 0) - Number(b.gun || 0));
+            }
+
+            const tbody = document.getElementById('fEvilTableBody');
+            tbody.innerHTML = "";
+            let genelNet = 0;
+
+            sirali.forEach(g => {
+                const itemler = Array.isArray(g.itemler) ? g.itemler : [];
+                const ozetParca = itemler.slice(0, 4).map(x => `${Number(x.adet || 0)}x ${x.item || ""}`);
+                if (itemler.length > 4) ozetParca.push(`+${itemler.length - 4} item`);
+                const ozetMetin = ozetParca.length ? ozetParca.join(", ") : "İtem yok";
+
+                const dropTl = Number(g.drop_tl || 0);
+                const maliyetTl = Number(g.maliyet || 0);
+                const netKar = Number(g.net_kar !== undefined ? g.net_kar : (dropTl - maliyetTl));
+                genelNet += netKar;
+
+                const tr = document.createElement('tr');
+                tr.style.cursor = "pointer";
+                if (farmSelectedEvilUid === g.uid) tr.classList.add('selected-row');
+                tr.onclick = () => {
+                    farmSelectedEvilUid = g.uid;
+                    openEvilDetailModal(g.uid);
+                };
+                tr.innerHTML = `
+                    <td>${escapeHtml(g.tarih || "")}</td>
+                    <td>${escapeHtml(ozetMetin)}</td>
+                    <td>${formatFarmTl(dropTl)}</td>
+                    <td>${formatFarmTl(maliyetTl)}</td>
+                    <td>${formatFarmTl(netKar, true)}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            const genEl = document.getElementById('fLblEvilGenelNet');
+            genEl.innerText = formatFarmTl(genelNet, true);
+            genEl.style.color = genelNet >= 0 ? "#fbbf24" : "#f87171";
+            document.getElementById('fLblEvilGunSayisi').innerText = `${farmState.evil_gunler.length} Gün`;
+            document.getElementById('fEntryEvilGun').value = String(farmSiradakiGunNo());
+            farmTaslakOzetGuncelle();
+        }
+
+        function farmEviliSifirla() {
+            if (!requireMemberForWrite()) return;
+            farmState.evil_gunler = [];
+            farmState.evil_taslak_itemler = [];
+            farmSelectedEvilUid = null;
+            farmEvilListeyiYenile();
+            saveMemberFarmData();
+        }
+
+        // =========================================================================
+        // ÇARK & DİĞER FONKSİYONLAR
+        // =========================================================================
         function initWheelCanvas() {
             wheelCanvas = document.getElementById('luckyWheelCanvas');
             if (wheelCanvas) {
@@ -2024,12 +3690,9 @@
             const totalSlices = wheelSlices.length;
             const sliceAngle = (2 * Math.PI) / totalSlices;
             
-            // Rastgele kazanan dilim seç
             const winningIndex = Math.floor(Math.random() * totalSlices);
-            
-            // Hedef açı hesabı (İbre üstte yani 270 derece / -Math.PI/2 konumunda)
             const targetSliceCenterAngle = winningIndex * sliceAngle + sliceAngle / 2;
-            const extraSpins = 4 + Math.floor(Math.random() * 3); // 4-6 tam tur garanti
+            const extraSpins = 4 + Math.floor(Math.random() * 3);
             const finalAngle = (2 * Math.PI * extraSpins) + ((3 * Math.PI / 2) - targetSliceCenterAngle);
 
             const startAngle = currentAngle;
@@ -2041,7 +3704,6 @@
                 const elapsed = currentTime - startTime;
                 if (elapsed < durationMs) {
                     const progress = elapsed / durationMs;
-                    // Ease-out cubic yavaşlama efekti
                     const easeProgress = 1 - Math.pow(1 - progress, 3);
                     currentAngle = startAngle + distance * easeProgress;
                     drawWheel(wheelSlices);
@@ -2055,15 +3717,12 @@
                     const winnerName = wheelSlices[winningIndex];
                     document.getElementById('wheelWinnerDisplay').innerHTML = `🎉 KAZANAN: <span style="color:var(--gold-primary); font-size:1.1rem;">${escapeHtml(winnerName)}</span>`;
 
-                    // KAZANANI LİSTEDEN VE HAVUZDAN KALICI OLARAK SİL
                     finalParticipantsPool = finalParticipantsPool.filter(p => (typeof p === 'object' ? p.author : p) !== winnerName);
                     
-                    // Manuel metin kutusunu da güncelle ki sonraki çevirmelerde geri gelmesin
                     if (currentGiveawayMethod === 'manual') {
                         document.getElementById('manualCommentsText').value = finalParticipantsPool.map(p => typeof p === 'object' ? p.author : p).join('\n');
                     }
 
-                    // Arayüzdeki katılımcı listesini ve çarkı yenile
                     updateParticipantsUIAndPool();
                 }
             }
@@ -2184,11 +3843,13 @@
                 return;
             }
 
+            currentAuthSessionMode = 'admin';
             auth.signInWithEmailAndPassword(email, pass)
                 .then(() => {
                     showCustomAlert('Yönetici girişi başarılı!', 'TEBRİKLER');
                 })
                 .catch((error) => {
+                    currentAuthSessionMode = 'none';
                     showCustomAlert('Giriş başarısız: ' + error.message, 'HATA');
                 });
         }
@@ -2199,27 +3860,45 @@
             });
         }
 
-        auth.onAuthStateChanged((user) => {
+        auth.onAuthStateChanged(async (user) => {
             const loginSection = document.getElementById('loginSection');
             const addItemSection = document.getElementById('addItemSection');
             const userEmailSpan = document.getElementById('loggedInUserEmail');
 
+            await refreshMemberAuthUI(user);
+
             if (user) {
-                isAdminLoggedIn = true;
-                loginSection.style.display = 'none';
-                addItemSection.style.display = 'block';
-                userEmailSpan.innerText = `Giriş Yapılan: ${user.email}`;
-                loadSettings();
-                loadDataFromFirebase();
-                loadStreamers();
+                let isAdminDoc = false;
+                try {
+                    const userDoc = await db.collection("users").doc(user.uid).get();
+                    if (userDoc.exists && userDoc.data().role === "admin") {
+                        isAdminDoc = true;
+                    }
+                } catch (e) {
+                    console.warn("Rol kontrolü atlandı:", e);
+                }
+
+                isAdminLoggedIn = (currentAuthSessionMode === 'admin') || isAdminDoc;
+
+                if (isAdminLoggedIn) {
+                    loginSection.style.display = 'none';
+                    addItemSection.style.display = 'block';
+                    userEmailSpan.innerText = `Admin: ${user.email}`;
+                } else {
+                    loginSection.style.display = 'block';
+                    addItemSection.style.display = 'none';
+                    userEmailSpan.innerText = '';
+                }
             } else {
                 isAdminLoggedIn = false;
+                currentAuthSessionMode = 'none';
                 loginSection.style.display = 'block';
                 addItemSection.style.display = 'none';
-                loadSettings();
-                loadDataFromFirebase();
-                loadStreamers();
+                userEmailSpan.innerText = '';
             }
+
+            filterAndSortAll();
+            loadStreamers();
         });
 
         function incrementAndGetVisitorStats() {
@@ -3061,8 +4740,6 @@
             container.style.display = 'flex';
 
             btnDraw.disabled = false;
-
-            // ÇARKI GÜNCELLE
             updateWheelData(finalParticipantsPool);
         }
 
@@ -3084,7 +4761,6 @@
 
             statusMsg.innerHTML = `<i class="fa-solid fa-spinner fa-spin" style="color:var(--gold-primary);"></i> Çark dönüyor...`;
             
-            // Çarkı otomatik çevir
             spinTheWheel();
 
             setTimeout(() => {
