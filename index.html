@@ -46,7 +46,7 @@
         body {
             background-color: var(--bg-dark);
             background-image: 
-                radial-gradient(circle at center, rgba(20, 15, 10, 0.8) 0%, rgba(5, 5, 8, 0.98) 100%),
+                radial-gradient(circle at center, rgba(24, 16, 10, 0.84) 0%, rgba(5, 5, 8, 0.98) 100%),
                 url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=1920&auto=format&fit=crop');
             background-size: cover;
             background-position: center;
@@ -57,37 +57,79 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            padding: 20px 20px 80px 20px;
+            padding: 16px 20px 80px 20px;
             position: relative;
         }
 
-        .top-admin-btn {
-            position: absolute;
-            top: 20px;
-            right: 20px;
-            background: rgba(18, 16, 20, 0.95);
+        /* SAĞ ÜST KAYIT OL / GİRİŞ YAP / ÜYE BAR */
+        .top-auth-bar {
+            width: 100%;
+            max-width: 1400px;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 6px;
+            z-index: 200;
+        }
+
+        .auth-top-btn {
+            background: rgba(16, 14, 20, 0.95);
             border: 1px solid var(--gold-secondary);
             color: var(--gold-primary);
             padding: 8px 16px;
-            border-radius: 20px;
+            border-radius: 8px;
             font-family: 'Cinzel', serif;
             font-size: 0.8rem;
             font-weight: 700;
             cursor: pointer;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.6);
-            display: flex;
+            display: inline-flex;
             align-items: center;
-            gap: 8px;
+            gap: 7px;
             transition: all 0.2s ease;
-            z-index: 9999;
-            backdrop-filter: blur(5px);
             text-transform: uppercase;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.55);
         }
 
-        .top-admin-btn:hover {
-            background: rgba(212, 159, 23, 0.25);
+        .auth-top-btn:hover {
+            background: rgba(212, 159, 23, 0.22);
             border-color: var(--gold-primary);
-            box-shadow: 0 0 15px var(--gold-glow);
+            color: #fff;
+        }
+
+        .auth-top-btn.register-accent {
+            background: linear-gradient(180deg, #f5d77f 0%, #d49f17 100%);
+            color: #160e02;
+            border-color: #ffe89e;
+        }
+
+        .auth-top-btn.register-accent:hover {
+            filter: brightness(1.08);
+            color: #000;
+        }
+
+        .auth-user-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(16, 14, 20, 0.95);
+            border: 1px solid var(--gold-primary);
+            border-radius: 8px;
+            padding: 6px 12px;
+            font-size: 0.85rem;
+            color: #fff;
+        }
+
+        .auth-role-tag {
+            font-size: 0.7rem;
+            font-weight: 800;
+            padding: 2px 7px;
+            border-radius: 5px;
+            background: rgba(243, 195, 68, 0.2);
+            color: var(--gold-primary);
+            border: 1px solid rgba(243, 195, 68, 0.45);
+            text-transform: uppercase;
         }
 
         .container {
@@ -97,28 +139,26 @@
             flex-direction: column;
             align-items: center;
             gap: 24px;
-            padding-top: 36px;
         }
 
+        /* SAYFAYLA AŞAĞI İNMEYEN SABİT ÜST MENÜ */
         .main-nav-bar {
             width: 100%;
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
             gap: 10px;
-            background: rgba(14, 12, 18, 0.95);
+            background: linear-gradient(180deg, rgba(24, 18, 12, 0.96) 0%, rgba(12, 11, 16, 0.96) 100%);
             border: 2px solid var(--card-border);
-            border-radius: 16px;
+            border-radius: 14px;
             padding: 12px;
             backdrop-filter: blur(10px);
             box-shadow: 0 8px 25px rgba(0,0,0,0.7), 0 0 15px var(--gold-glow);
-            position: sticky;
-            top: 10px;
-            z-index: 1000;
+            position: static;
         }
 
         .nav-btn {
-            background: rgba(20, 18, 24, 0.85);
+            background: rgba(20, 18, 24, 0.88);
             border: 1px solid var(--card-border);
             border-radius: 10px;
             color: var(--text-main);
@@ -163,49 +203,21 @@
             display: none !important;
         }
 
-        .member-auth-card {
-            width: 100%;
-            max-width: 720px;
-            background: rgba(14, 12, 18, 0.92);
-            border: 1.5px solid var(--card-border);
-            border-radius: 14px;
-            padding: 16px 20px;
-            backdrop-filter: blur(8px);
-            box-shadow: 0 6px 20px rgba(0,0,0,0.55);
-        }
-
-        .member-auth-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            margin-bottom: 12px;
-            flex-wrap: wrap;
-        }
-
-        .member-auth-title {
-            font-family: 'Cinzel', serif;
-            color: var(--gold-primary);
-            font-size: 0.95rem;
-            font-weight: 700;
-            letter-spacing: 1px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
         .member-mode-tabs {
             display: flex;
             gap: 6px;
+            justify-content: center;
+            margin-bottom: 10px;
         }
 
         .member-mode-btn {
-            background: rgba(20, 18, 24, 0.9);
+            flex: 1;
+            background: rgba(20, 18, 24, 0.92);
             border: 1px solid var(--card-border);
             color: var(--text-muted);
-            padding: 5px 12px;
+            padding: 8px 12px;
             border-radius: 8px;
-            font-family: 'Rajdhani', sans-serif;
+            font-family: 'Cinzel', serif;
             font-weight: 700;
             font-size: 0.85rem;
             cursor: pointer;
@@ -213,41 +225,9 @@
         }
 
         .member-mode-btn.active {
-            background: rgba(212, 159, 23, 0.22);
+            background: linear-gradient(180deg, rgba(245, 215, 127, 0.28) 0%, rgba(212, 159, 23, 0.18) 100%);
             border-color: var(--gold-primary);
             color: var(--gold-primary);
-        }
-
-        .member-form-grid {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .member-logged-bar {
-            display: none;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-
-        .member-badge-info {
-            display: flex;
-            flex-direction: column;
-            gap: 2px;
-        }
-
-        .member-nick-text {
-            font-family: 'Cinzel', serif;
-            color: var(--gold-primary);
-            font-weight: 700;
-            font-size: 0.95rem;
-        }
-
-        .member-email-sub {
-            font-size: 0.8rem;
-            color: var(--text-muted);
         }
 
         /* FARM NOTLARI / HESAP KİTAP STİLLERİ */
@@ -1254,15 +1234,16 @@
         .eq-specs-list span.spec-label { color: #94a3b8; font-weight: 700; font-size: 0.7rem; }
         .eq-specs-list span.spec-val { color: #ffffff; font-weight: 800; font-size: 0.75rem; }
 
+        /* SADECE YÖNETİCİ (MUSA RÜZGAR) GİRİŞ YAPTIĞINDA AÇILAN YETKİ PANELİ */
         .admin-panel {
             display: none;
             width: 100%;
-            max-width: 650px;
-            background: rgba(14, 12, 18, 0.95);
-            border: 1px solid var(--gold-primary);
-            border-radius: 12px;
+            max-width: 720px;
+            background: rgba(14, 12, 18, 0.97);
+            border: 2px solid var(--gold-primary);
+            border-radius: 14px;
             padding: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.85), 0 0 20px var(--gold-glow);
         }
         .admin-nav-btns {
             display: flex;
@@ -1312,7 +1293,7 @@
             background: #08080a;
             border: 1px solid var(--card-border);
             border-radius: 6px;
-            padding: 8px;
+            padding: 9px 10px;
             color: #fff;
             font-family: 'Rajdhani', sans-serif;
             font-size: 0.95rem;
@@ -1320,11 +1301,7 @@
         }
         .form-control:focus {
             border-color: var(--gold-primary);
-        }
-        .admin-login-box {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
+            box-shadow: 0 0 8px rgba(243, 195, 68, 0.25);
         }
 
         .offer-section {
@@ -1366,30 +1343,30 @@
         }
 
         .custom-modal-box {
-            background: rgba(18, 16, 22, 0.98);
+            background: linear-gradient(180deg, rgba(26, 18, 12, 0.98) 0%, rgba(14, 12, 18, 0.99) 100%);
             border: 2px solid var(--gold-primary);
             border-radius: 16px;
             width: 100%;
-            max-width: 520px;
+            max-width: 460px;
             padding: 24px;
-            box-shadow: 0 0 30px var(--gold-glow);
+            box-shadow: 0 0 30px var(--gold-glow), 0 14px 36px rgba(0,0,0,0.85);
             text-align: center;
             display: flex;
             flex-direction: column;
-            gap: 16px;
+            gap: 14px;
             position: relative;
-            animation: modalPop 0.3s ease-out;
+            animation: modalPop 0.25s ease-out;
         }
 
         @keyframes modalPop {
-            from { transform: scale(0.8); opacity: 0; }
+            from { transform: scale(0.9); opacity: 0; }
             to { transform: scale(1); opacity: 1; }
         }
 
         .custom-modal-title {
             font-family: 'Cinzel', serif;
             color: var(--gold-primary);
-            font-size: 1.2rem;
+            font-size: 1.15rem;
             font-weight: 800;
             display: flex;
             align-items: center;
@@ -1435,9 +1412,9 @@
 
         .close-modal-btn {
             position: absolute;
-            top: 15px;
-            right: 15px;
-            background: rgba(255,255,255,0.1);
+            top: 14px;
+            right: 14px;
+            background: rgba(255,255,255,0.08);
             border: 1px solid var(--gold-secondary);
             color: var(--gold-primary);
             width: 32px;
@@ -1694,12 +1671,32 @@
 </head>
 <body>
 
-    <button onclick="toggleAdminPanel()" class="top-admin-btn">
-        <i class="fa-solid fa-lock"></i> Yönetici Girişi
-    </button>
+    <!-- SAĞ ÜST KAYIT OL / GİRİŞ YAP / ÜYE ÇUBUĞU -->
+    <header class="top-auth-bar">
+        <div id="guestTopActions" style="display: flex; gap: 8px; align-items: center;">
+            <button type="button" onclick="openAccountModal('register')" class="auth-top-btn register-accent">
+                <i class="fa-solid fa-user-plus"></i> Kayıt Ol
+            </button>
+            <button type="button" onclick="openAccountModal('login')" class="auth-top-btn">
+                <i class="fa-solid fa-right-to-bracket"></i> Giriş Yap
+            </button>
+        </div>
+
+        <div id="memberTopActions" class="auth-user-pill" style="display: none;">
+            <i class="fa-solid fa-user-shield" style="color: var(--gold-primary);"></i>
+            <span id="topUserNickText" style="font-weight: 700; color: var(--gold-primary);">Üye</span>
+            <span id="topUserRoleBadge" class="auth-role-tag" style="display: none;">YÖNETİCİ</span>
+            <button type="button" id="btnOpenAdminPanel" onclick="toggleAdminPanel()" class="auth-top-btn" style="display: none; padding: 5px 11px; font-size: 0.75rem;">
+                <i class="fa-solid fa-sliders"></i> Yetki Paneli
+            </button>
+            <button type="button" onclick="handleMemberLogout()" class="farm-mini-btn" style="background: #7f1d1d; color: #fca5a5; padding: 6px 10px;">
+                <i class="fa-solid fa-right-from-bracket"></i> Çıkış
+            </button>
+        </div>
+    </header>
 
     <div class="container">
-        <!-- ÜST KATEGORİ MENÜSÜ -->
+        <!-- SAYFAYLA AŞAĞI İNMEYEN SABİT ÜST MENÜ -->
         <nav class="main-nav-bar">
             <button onclick="switchPortalTab('all')" id="navBtnAll" class="nav-btn active">
                 <i class="fa-solid fa-house"></i> TÜMÜ (ANA SAYFA)
@@ -1724,53 +1721,12 @@
             </button>
         </nav>
 
-        <!-- ÜYE GİRİŞ / HESAP KUTUSU -->
-        <div id="memberAuthSection" class="member-auth-card">
-            <div class="member-auth-header">
-                <div class="member-auth-title">
-                    <i class="fa-solid fa-id-card"></i> ÜYE HESABI & FARM NOTLARI KAYIT SİSTEMİ
-                </div>
-                <div class="member-mode-tabs" id="memberModeTabs">
-                    <button type="button" id="btnModeLogin" onclick="switchMemberAuthMode('login')" class="member-mode-btn active">Giriş Yap</button>
-                    <button type="button" id="btnModeRegister" onclick="switchMemberAuthMode('register')" class="member-mode-btn">Kayıt Ol</button>
-                </div>
-            </div>
-
-            <div id="memberGuestForm" class="member-form-grid">
-                <input type="text" id="memberUserIdInput" class="form-control" placeholder="Kullanıcı ID / Nick (Kayıtta zorunlu, girişte ID veya E-posta)">
-                <input type="email" id="memberEmailInput" class="form-control" placeholder="E-posta Adresi">
-                <input type="password" id="memberPasswordInput" class="form-control" placeholder="Şifre (en az 6 karakter)" onkeypress="if(event.key === 'Enter') handleMemberSubmit()">
-                <button type="button" id="btnMemberSubmit" onclick="handleMemberSubmit()" class="btn-gold" style="width: 100%; padding: 9px 16px;">
-                    <i class="fa-solid fa-right-to-bracket"></i> Giriş Yap
-                </button>
-            </div>
-
-            <div id="memberLoggedBar" class="member-logged-bar">
-                <div class="member-badge-info">
-                    <span id="memberWelcomeNick" class="member-nick-text">Hoş geldin</span>
-                    <span id="memberWelcomeEmail" class="member-email-sub"></span>
-                </div>
-                <button type="button" onclick="handleMemberLogout()" class="admin-nav-btn" style="background: #7f1d1d; color: #fca5a5; border-color: #991b1b;">
-                    <i class="fa-solid fa-right-from-bracket"></i> Çıkış Yap
-                </button>
-            </div>
-        </div>
-
-        <!-- YÖNETİCİ PANELİ -->
+        <!-- YÖNETİCİ YETKİ PANELİ (SADECE SENİN HESABINA GİRİLDİĞİNDE GÖRÜNÜR) -->
         <div id="adminPanel" class="admin-panel">
-            <div id="loginSection">
-                <h3>YÖNETİCİ GİRİŞİ (FIREBASE AUTH)</h3>
-                <div class="admin-login-box">
-                    <input type="email" id="adminEmail" class="form-control" placeholder="Admin E-posta">
-                    <input type="password" id="adminPassword" class="form-control" placeholder="Admin Şifresi" onkeypress="if(event.key === 'Enter') handleAdminLogin()">
-                    <button onclick="handleAdminLogin()" class="btn-gold" style="width: 100%; padding: 10px;">Giriş Yap</button>
-                </div>
-            </div>
-
             <div id="addItemSection" style="display: none;">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-                    <span id="loggedInUserEmail" style="font-size: 0.8rem; color: var(--gold-primary);"></span>
-                    <button onclick="handleAdminLogout()" class="admin-nav-btn" style="background: #7f1d1d; color: #fca5a5; border-color: #991b1b;">Çıkış Yap</button>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;">
+                    <span id="loggedInUserEmail" style="font-size: 0.85rem; color: var(--gold-primary); font-weight: 700;"></span>
+                    <button onclick="toggleAdminPanel()" class="admin-nav-btn">Kapat</button>
                 </div>
 
                 <div class="admin-nav-btns">
@@ -2032,7 +1988,7 @@
                     </div>
                     <div class="divider-line"></div>
                 </div>
-                <div class="section-subtitle">Üye girişi yapan herkesin notları kendi hesabında otomatik kalıcı saklanır</div>
+                <div class="section-subtitle">Farm veritabanını kullanmak için üye girişi/kayıt ile hesabınıza kaydedin</div>
             </div>
 
             <div class="farm-kitap-wrapper">
@@ -2041,8 +1997,8 @@
                         <div style="font-family:'Cinzel',serif; color:var(--gold-primary); font-weight:800; font-size:1rem;">
                             <i class="fa-solid fa-book-open"></i> MUSA RÜZGAR HESAP KİTAP
                         </div>
-                        <div id="farmSyncStatus" style="font-size:0.8rem; color:#94a3b8;">
-                            Misafir mod: Görüntüleyebilirsiniz; kayıt için üye girişi/kayıt gerekir.
+                        <div id="farmSyncStatus" style="font-size:0.82rem; color:#94a3b8;">
+                            Kayıt/giriş yaparak farm defterinizi veritabanında saklayabilirsiniz.
                         </div>
                     </div>
 
@@ -2443,6 +2399,38 @@
         </div>
     </div>
 
+    <!-- TEK HESAP / GİRİŞ / KAYIT OL MODALI (HEM ÜYELER HEM YÖNETİCİ İÇİN) -->
+    <div id="accountModalOverlay" class="custom-modal-overlay">
+        <div class="custom-modal-box">
+            <button onclick="closeAccountModal()" class="close-modal-btn"><i class="fa-solid fa-xmark"></i></button>
+            <div class="custom-modal-title" id="accountModalTitle">
+                <i class="fa-solid fa-shield-halved"></i> HESAP GİRİŞ & KAYIT
+            </div>
+            <div id="accountModalDesc" style="font-size: 0.85rem; color: var(--text-muted);">
+                Farm veritabanını kullanmak için kayıt açın veya hesabınıza giriş yapın.
+            </div>
+
+            <div class="member-mode-tabs">
+                <button type="button" id="btnModeLogin" onclick="switchMemberAuthMode('login')" class="member-mode-btn active">Giriş Yap</button>
+                <button type="button" id="btnModeRegister" onclick="switchMemberAuthMode('register')" class="member-mode-btn">Kayıt Ol</button>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 4px;">
+                <input type="text" id="memberUserIdInput" class="form-control" placeholder="Kullanıcı ID / Nick (Kayıtta zorunlu, girişte ID veya E-posta)">
+            </div>
+            <div class="form-group" style="margin-bottom: 4px;">
+                <input type="email" id="memberEmailInput" class="form-control" placeholder="E-posta Adresi (ID yazarsan boş bırakabilirsin)">
+            </div>
+            <div class="form-group" style="margin-bottom: 8px;">
+                <input type="password" id="memberPasswordInput" class="form-control" placeholder="Şifre (en az 6 karakter)" onkeypress="if(event.key === 'Enter') handleMemberSubmit()">
+            </div>
+
+            <button type="button" id="btnMemberSubmit" onclick="handleMemberSubmit()" class="btn-gold" style="width: 100%; padding: 11px 16px;">
+                <i class="fa-solid fa-right-to-bracket"></i> Giriş Yap
+            </button>
+        </div>
+    </div>
+
     <!-- EVIL GÜN DETAY MODALI -->
     <div id="evilDetailModalOverlay" class="custom-modal-overlay">
         <div class="custom-modal-box" style="max-width: 680px;">
@@ -2593,7 +2581,6 @@
 
         let currentMemberUser = null;
         let isAdminLoggedIn = false;
-        let currentAuthSessionMode = 'none';
         let memberAuthMode = 'login';
         let currentSelectedGame = 'knight';
         let globalItemsData = [];
@@ -2677,6 +2664,15 @@
             }
         }
 
+        function openAccountModal(defaultMode = 'register') {
+            switchMemberAuthMode(defaultMode);
+            document.getElementById('accountModalOverlay').style.display = 'flex';
+        }
+
+        function closeAccountModal() {
+            document.getElementById('accountModalOverlay').style.display = 'none';
+        }
+
         function switchMemberAuthMode(mode) {
             memberAuthMode = mode;
             const btnLogin = document.getElementById('btnModeLogin');
@@ -2688,31 +2684,22 @@
             if (mode === 'register') {
                 btnLogin.classList.remove('active');
                 btnRegister.classList.add('active');
-                userIdInput.style.display = 'block';
                 userIdInput.placeholder = "Kullanıcı ID / Nick (Zorunlu, örn: MusaRUZGAR)";
                 emailInput.placeholder = "E-posta Adresi (Zorunlu)";
                 btnSubmit.innerHTML = '<i class="fa-solid fa-user-plus"></i> Hesap Oluştur';
             } else {
                 btnRegister.classList.remove('active');
                 btnLogin.classList.add('active');
-                userIdInput.style.display = 'block';
                 userIdInput.placeholder = "Kullanıcı ID / Nick (İsteğe bağlı, e-posta yerine yazılabilir)";
                 emailInput.placeholder = "E-posta Adresi (ID yazarsan boş bırakabilirsin)";
                 btnSubmit.innerHTML = '<i class="fa-solid fa-right-to-bracket"></i> Giriş Yap';
             }
         }
 
-        function focusMemberLoginPrompt() {
-            const authCard = document.getElementById('memberAuthSection');
-            showCustomAlert("Farm notlarını kaydetmek veya değiştirmek için önce üye girişi yapmanız ya da üye olmanız gerekiyor.", "ÜYELİK GEREKLİ");
-            if (authCard) {
-                authCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            }
-        }
-
         function requireMemberForWrite() {
             if (!currentMemberUser) {
-                focusMemberLoginPrompt();
+                openAccountModal('register');
+                showCustomAlert("Farm veritabanını kullanmak ve not kaydetmek için önce kayıt olun veya giriş yapın.", "KAYIT / GİRİŞ GEREKLİ");
                 return false;
             }
             return true;
@@ -2769,7 +2756,8 @@
                 document.getElementById('memberUserIdInput').value = '';
                 document.getElementById('memberEmailInput').value = '';
                 document.getElementById('memberPasswordInput').value = '';
-                showCustomAlert(`Hoş geldin ${rawUsername}! Hesabın oluşturuldu ve farm defterin hazır.`, "BAŞARILI");
+                closeAccountModal();
+                showCustomAlert(`Hoş geldin ${rawUsername}! Hesabın açıldı, farm veritabanını kullanabilirsin.`, "BAŞARILI");
             } catch (err) {
                 showCustomAlert("Kayıt başarısız: " + err.message, "HATA");
             } finally {
@@ -2814,7 +2802,8 @@
                 document.getElementById('memberUserIdInput').value = '';
                 document.getElementById('memberEmailInput').value = '';
                 document.getElementById('memberPasswordInput').value = '';
-                showCustomAlert("Giriş başarılı! Kayıtlı farm notlarınız yükleniyor.", "BAŞARILI");
+                closeAccountModal();
+                showCustomAlert("Giriş başarılı!", "BAŞARILI");
             } catch (err) {
                 showCustomAlert("Giriş başarısız: " + err.message, "HATA");
             } finally {
@@ -2825,23 +2814,33 @@
 
         function handleMemberLogout() {
             auth.signOut().then(() => {
+                document.getElementById('adminPanel').style.display = 'none';
                 showCustomAlert("Çıkış yapıldı.", "BİLGİ");
             });
         }
 
-        async function refreshMemberAuthUI(user) {
-            const guestForm = document.getElementById('memberGuestForm');
-            const modeTabs = document.getElementById('memberModeTabs');
-            const loggedBar = document.getElementById('memberLoggedBar');
-            const welcomeNick = document.getElementById('memberWelcomeNick');
-            const welcomeEmail = document.getElementById('memberWelcomeEmail');
+        async function refreshUserAndRoleUI(user) {
+            const guestTop = document.getElementById('guestTopActions');
+            const memberTop = document.getElementById('memberTopActions');
+            const topNick = document.getElementById('topUserNickText');
+            const topRoleBadge = document.getElementById('topUserRoleBadge');
+            const btnOpenAdminPanel = document.getElementById('btnOpenAdminPanel');
+            const adminPanel = document.getElementById('adminPanel');
+            const addItemSection = document.getElementById('addItemSection');
+            const userEmailSpan = document.getElementById('loggedInUserEmail');
             const syncStatus = document.getElementById('farmSyncStatus');
 
             if (!user) {
                 currentMemberUser = null;
-                guestForm.style.display = 'flex';
-                modeTabs.style.display = 'flex';
-                loggedBar.style.display = 'none';
+                isAdminLoggedIn = false;
+                guestTop.style.display = 'flex';
+                memberTop.style.display = 'none';
+                topRoleBadge.style.display = 'none';
+                btnOpenAdminPanel.style.display = 'none';
+                adminPanel.style.display = 'none';
+                addItemSection.style.display = 'none';
+                userEmailSpan.innerText = '';
+
                 farmState = {
                     islemler: [],
                     stok_itemler: [],
@@ -2854,8 +2853,9 @@
                 farmHavuzuYenidenHesapla();
                 farmPazariYenidenHesapla();
                 farmEvilListeyiYenile();
+
                 if (syncStatus) {
-                    syncStatus.innerText = "Misafir mod: Görüntüleyebilirsiniz; kayıt için üye girişi/kayıt gerekir.";
+                    syncStatus.innerText = "Farm veritabanını kullanmak için sağ üstten Kayıt Ol / Giriş Yap ekranını açın.";
                     syncStatus.style.color = "#94a3b8";
                 }
                 return;
@@ -2863,23 +2863,40 @@
 
             currentMemberUser = user;
             let nick = user.email ? user.email.split('@')[0] : "Üye";
+            let isAdminDoc = false;
+
             try {
                 const userDoc = await db.collection("users").doc(user.uid).get();
-                if (userDoc.exists && userDoc.data().username) {
-                    nick = userDoc.data().username;
+                if (userDoc.exists) {
+                    const uData = userDoc.data();
+                    if (uData.username) nick = uData.username;
+                    if (uData.role === "admin") isAdminDoc = true;
                 }
             } catch (e) {
-                console.warn("Üye profili okunamadı:", e);
+                console.warn("Kullanıcı profili okunamadı:", e);
             }
 
-            guestForm.style.display = 'none';
-            modeTabs.style.display = 'none';
-            loggedBar.style.display = 'flex';
-            welcomeNick.innerText = `Hoş geldin, ${nick}`;
-            welcomeEmail.innerText = user.email || "";
+            isAdminLoggedIn = isAdminDoc;
+
+            guestTop.style.display = 'none';
+            memberTop.style.display = 'flex';
+            topNick.innerText = nick;
+
+            if (isAdminLoggedIn) {
+                topRoleBadge.style.display = 'inline-block';
+                btnOpenAdminPanel.style.display = 'inline-flex';
+                addItemSection.style.display = 'block';
+                userEmailSpan.innerText = `Yönetici Yetkisi Aktif (${user.email})`;
+            } else {
+                topRoleBadge.style.display = 'none';
+                btnOpenAdminPanel.style.display = 'none';
+                adminPanel.style.display = 'none';
+                addItemSection.style.display = 'none';
+                userEmailSpan.innerText = '';
+            }
 
             if (syncStatus) {
-                syncStatus.innerText = `Aktif Üye: ${nick} — Tüm değişiklikler otomatik kaydediliyor.`;
+                syncStatus.innerText = `Aktif Hesap: ${nick} — Farm veritabanı kaydı aktif.`;
                 syncStatus.style.color = "#34d399";
             }
 
@@ -3795,6 +3812,10 @@
         }
 
         function toggleAdminPanel() {
+            if (!isAdminLoggedIn) {
+                openAccountModal('login');
+                return;
+            }
             const panel = document.getElementById('adminPanel');
             if (panel) {
                 if (panel.style.display === 'block') {
@@ -3806,69 +3827,8 @@
             }
         }
 
-        function handleAdminLogin() {
-            const email = document.getElementById('adminEmail').value.trim();
-            const pass = document.getElementById('adminPassword').value;
-
-            if(!email || !pass) {
-                showCustomAlert("Lütfen e-posta ve şifrenizi girin.", "UYARI");
-                return;
-            }
-
-            currentAuthSessionMode = 'admin';
-            auth.signInWithEmailAndPassword(email, pass)
-                .then(() => {
-                    showCustomAlert('Yönetici girişi başarılı!', 'TEBRİKLER');
-                })
-                .catch((error) => {
-                    currentAuthSessionMode = 'none';
-                    showCustomAlert('Giriş başarısız: ' + error.message, 'HATA');
-                });
-        }
-
-        function handleAdminLogout() {
-            auth.signOut().then(() => {
-                showCustomAlert('Çıkış yapıldı.', 'BİLGİ');
-            });
-        }
-
         auth.onAuthStateChanged(async (user) => {
-            const loginSection = document.getElementById('loginSection');
-            const addItemSection = document.getElementById('addItemSection');
-            const userEmailSpan = document.getElementById('loggedInUserEmail');
-
-            await refreshMemberAuthUI(user);
-
-            if (user) {
-                let isAdminDoc = false;
-                try {
-                    const userDoc = await db.collection("users").doc(user.uid).get();
-                    if (userDoc.exists && userDoc.data().role === "admin") {
-                        isAdminDoc = true;
-                    }
-                } catch (e) {
-                    console.warn("Rol kontrolü atlandı:", e);
-                }
-
-                isAdminLoggedIn = (currentAuthSessionMode === 'admin') || isAdminDoc;
-
-                if (isAdminLoggedIn) {
-                    loginSection.style.display = 'none';
-                    addItemSection.style.display = 'block';
-                    userEmailSpan.innerText = `Admin: ${user.email}`;
-                } else {
-                    loginSection.style.display = 'block';
-                    addItemSection.style.display = 'none';
-                    userEmailSpan.innerText = '';
-                }
-            } else {
-                isAdminLoggedIn = false;
-                currentAuthSessionMode = 'none';
-                loginSection.style.display = 'block';
-                addItemSection.style.display = 'none';
-                userEmailSpan.innerText = '';
-            }
-
+            await refreshUserAndRoleUI(user);
             filterAndSortAll();
             loadStreamers();
         });
@@ -3919,6 +3879,7 @@
         }
 
         function saveApiKeys() {
+            if (!isAdminLoggedIn) return;
             const twWorker = document.getElementById('twitchWorkerUrlInput').value.trim();
 
             db.collection("settings").doc("portalSettings").set({
@@ -3931,6 +3892,7 @@
         }
 
         function updateGameTabImages() {
+            if (!isAdminLoggedIn) return;
             const knightFile = document.getElementById('knightImgFile').files[0];
             const riseFile = document.getElementById('riseImgFile').files[0];
 
@@ -4118,6 +4080,7 @@
         }
 
         document.addEventListener('click', (e) => {
+            if (!isAdminLoggedIn) return;
             if (e.target.classList.contains('admin-edit-btn')) {
                 const id = e.target.getAttribute('data-id');
                 const name = e.target.getAttribute('data-name');
@@ -4136,6 +4099,7 @@
         }
 
         function uploadNewStreamer() {
+            if (!isAdminLoggedIn) return;
             const game = document.getElementById('newStreamerGame').value;
             const platform = document.getElementById('newStreamerPlatform').value;
             const name = document.getElementById('newStreamerName').value.trim();
@@ -4160,7 +4124,6 @@
                     document.getElementById('newStreamerFollowers').value = '';
                     document.getElementById('newStreamerImageUrl').value = '';
                     document.getElementById('newStreamerImage').value = '';
-                    toggleAdminPanel();
                     loadStreamers();
                 }).catch(err => showCustomAlert("Hata: " + err.message, "HATA"));
             };
@@ -4175,6 +4138,7 @@
         }
 
         function editStreamer(docId, oldName, oldUrl, oldFollowers) {
+            if (!isAdminLoggedIn) return;
             const newName = prompt("Yayıncı Adını Güncelleyin:", oldName);
             if (newName === null) return;
             const newUrl = prompt("Kanal Linkini Güncelleyin:", oldUrl);
@@ -4193,6 +4157,7 @@
         }
 
         function deleteStreamer(docId) {
+            if (!isAdminLoggedIn) return;
             if (!confirm('Silmek istediğinize emin misiniz?')) return;
             db.collection("streamers").doc(docId).delete().then(() => loadStreamers()).catch(err => showCustomAlert("Hata: " + err.message, "HATA"));
         }
@@ -4303,6 +4268,7 @@
         }
 
         document.addEventListener('click', (e) => {
+            if (!isAdminLoggedIn) return;
             const editBtn = e.target.closest('.item-edit-btn');
             const deleteBtn = e.target.closest('.item-delete-btn');
             const eqEditBtn = e.target.closest('.eq-edit-btn');
@@ -4428,6 +4394,7 @@
         }
 
         function uploadNewRecord() {
+            if (!isAdminLoggedIn) return;
             const game = document.getElementById('targetGame').value;
             const category = document.getElementById('newItemCategory').value;
             const title = document.getElementById('newItemTitle').value.trim();
@@ -4481,11 +4448,11 @@
             document.getElementById('newItemImage').value = '';
             document.getElementById('uploadBtn').innerHTML = '<i class="fa-solid fa-cloud-arrow-up"></i> Seçilen Alana Ekle';
             document.getElementById('uploadBtn').disabled = false;
-            toggleAdminPanel();
             loadDataFromFirebase();
         }
 
         function editItem(docId, oldTitle, oldPrice) {
+            if (!isAdminLoggedIn) return;
             const newTitle = prompt("Yeni Başlık / İtem Adı:", oldTitle);
             if (newTitle === null) return;
             const newPrice = prompt("Yeni Fiyat:", oldPrice);
@@ -4501,6 +4468,7 @@
         }
 
         function editEquipment(docId, oldTitle, oldPrice, oldStock, oldSpecs) {
+            if (!isAdminLoggedIn) return;
             const newTitle = prompt("Yeni Başlık:", oldTitle);
             if (newTitle === null) return;
             const newPrice = prompt("Yeni Fiyat:", oldPrice);
@@ -4522,11 +4490,13 @@
         }
 
         function deleteItem(docId) {
+            if (!isAdminLoggedIn) return;
             if (!confirm('İlanı silmek istediğinize emin misiniz?')) return;
             db.collection("items").doc(docId).delete().then(() => loadDataFromFirebase()).catch(err => showCustomAlert("Hata: " + err.message, "HATA"));
         }
 
         function deleteEquipment(docId) {
+            if (!isAdminLoggedIn) return;
             if (!confirm('Kaldırmak istediğinize emin misiniz?')) return;
             db.collection("equipments").doc(docId).delete().then(() => loadDataFromFirebase()).catch(err => showCustomAlert("Hata: " + err.message, "HATA"));
         }
