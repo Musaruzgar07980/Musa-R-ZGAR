@@ -2609,6 +2609,10 @@
         const db = firebase.firestore();
         const auth = firebase.auth();
 
+        // Tek yetkili yönetici hesabı: Firebase Authentication UID
+        // Firestore güvenlik kuralları da aynı UID ile korunmalıdır.
+        const ADMIN_UID = "h6dkLUGyioWet1jszC07PrFawqG2";
+
         let currentMemberUser = null;
         let isAdminLoggedIn = false;
         let memberAuthMode = 'login';
@@ -2891,20 +2895,22 @@
 
             currentMemberUser = user;
             let nick = user.email ? user.email.split('@')[0] : "Üye";
-            let isAdminDoc = false;
 
+            // Yönetici yetkisini users/{uid} belgesindeki role alanına
+            // bağımlı bırakma. UID eşleşmesi, Firestore Rules ile de doğrulanır.
+            isAdminLoggedIn = user.uid === ADMIN_UID;
+
+            // Profil bilgisi sadece görünen kullanıcı adı içindir.
+            // Okuma izni yoksa yönetici yetkisi bundan etkilenmez.
             try {
                 const userDoc = await db.collection("users").doc(user.uid).get();
                 if (userDoc.exists) {
                     const uData = userDoc.data();
                     if (uData.username) nick = uData.username;
-                    if (uData.role === "admin") isAdminDoc = true;
                 }
             } catch (e) {
                 console.warn("Kullanıcı profili okunamadı:", e);
             }
-
-            isAdminLoggedIn = isAdminDoc;
 
             guestTop.style.display = 'none';
             memberTop.style.display = 'flex';
