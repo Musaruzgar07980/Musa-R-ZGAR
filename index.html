@@ -1667,6 +1667,39 @@
             color: #1a0f00;
             cursor: pointer;
         }
+
+
+        /* MUSA RUZGAR - YENI ANA SAYFA VITRINI */
+        .mr-home-hero{width:100%;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(280px,.72fr);gap:18px;align-items:stretch;margin:2px 0 4px;}
+        .mr-hero-main{position:relative;isolation:isolate;overflow:hidden;min-height:390px;border:1px solid rgba(243,195,68,.72);border-radius:20px;background:linear-gradient(90deg,rgba(7,8,16,.94) 0%,rgba(7,8,16,.76) 48%,rgba(7,8,16,.18) 100%),url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=85&w=1500&auto=format&fit=crop') center/cover;box-shadow:0 12px 34px rgba(0,0,0,.55),0 0 22px rgba(243,195,68,.12);display:flex;align-items:center;padding:clamp(22px,4vw,54px);}
+        .mr-hero-main:after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 18% 50%,rgba(243,195,68,.18),transparent 42%);pointer-events:none;}
+        .mr-hero-copy{max-width:590px;position:relative;z-index:2;}
+        .mr-hero-kicker{display:inline-flex;align-items:center;gap:9px;color:var(--gold-primary);font-weight:800;letter-spacing:3px;font-size:.78rem;text-transform:uppercase;margin-bottom:14px;}
+        .mr-hero-copy h1{font-family:'Cinzel',serif;font-size:clamp(2rem,4.3vw,4.15rem);line-height:1.08;color:#fff;text-shadow:0 4px 20px #000;margin-bottom:15px;}
+        .mr-hero-copy h1 span{color:var(--gold-primary);}
+        .mr-hero-copy p{font-size:clamp(1rem,1.6vw,1.35rem);line-height:1.35;color:#e5e7eb;max-width:520px;margin-bottom:23px;font-weight:600;}
+        .mr-hero-actions{display:flex;gap:12px;flex-wrap:wrap;}
+        .mr-hero-btn{border:1px solid var(--gold-primary);border-radius:9px;padding:12px 20px;display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-family:'Cinzel',serif;font-weight:800;letter-spacing:.5px;cursor:pointer;transition:.25s;}
+        .mr-hero-btn.primary{background:linear-gradient(180deg,#f5d77f,#d49f17);color:#171006;box-shadow:0 0 18px rgba(243,195,68,.22);}
+        .mr-hero-btn.secondary{background:rgba(12,12,18,.72);color:#fff;}
+        .mr-hero-btn:hover{transform:translateY(-3px);filter:brightness(1.12);box-shadow:0 8px 22px rgba(0,0,0,.35);}
+        .mr-hero-side{background:linear-gradient(160deg,rgba(22,19,17,.97),rgba(9,10,15,.97));border:1px solid rgba(243,195,68,.5);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px;box-shadow:0 10px 28px rgba(0,0,0,.45);}
+        .mr-hero-side h2{font:800 .95rem 'Cinzel',serif;letter-spacing:1px;color:var(--gold-primary);padding:2px 2px 8px;border-bottom:1px solid rgba(243,195,68,.28);}
+        .mr-feature-link{position:relative;min-height:94px;border-radius:12px;overflow:hidden;display:flex;align-items:flex-end;padding:13px 14px;text-decoration:none;color:#fff;border:1px solid rgba(243,195,68,.45);background-size:cover;background-position:center;isolation:isolate;transition:.25s;}
+        .mr-feature-link:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(0,0,0,.86),rgba(0,0,0,.22));}
+        .mr-feature-link:hover{transform:translateX(3px);border-color:var(--gold-primary);box-shadow:0 0 16px rgba(243,195,68,.16);}
+        .mr-feature-link strong{font:700 .9rem 'Cinzel',serif;text-shadow:0 2px 7px #000;}
+        .mr-feature-link i{margin-right:8px;color:var(--gold-primary);}
+        .mr-home-categories{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 8px;}
+        .mr-category-card{position:relative;overflow:hidden;min-height:150px;border-radius:13px;border:1px solid rgba(243,195,68,.52);background:#111;display:flex;align-items:flex-end;padding:13px;text-align:left;color:#fff;cursor:pointer;box-shadow:0 7px 18px rgba(0,0,0,.4);transition:transform .25s,border-color .25s,box-shadow .25s;}
+        .mr-category-card:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.88),rgba(0,0,0,.05) 85%),var(--tile-image) center/cover;z-index:0;transition:transform .35s;}
+        .mr-category-card span{position:relative;z-index:1;font:800 .82rem 'Cinzel',serif;letter-spacing:.4px;text-shadow:0 2px 7px #000;}
+        .mr-category-card:hover{transform:translateY(-4px);border-color:var(--gold-primary);box-shadow:0 10px 25px rgba(0,0,0,.55),0 0 15px rgba(243,195,68,.18);}
+        .mr-category-card:hover:before{transform:scale(1.06);}
+        .mr-hero-hidden{display:none!important;}
+        @media(max-width:900px){.mr-home-hero{grid-template-columns:1fr}.mr-hero-main{min-height:340px}.mr-hero-side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.mr-hero-side h2{grid-column:1/-1}.mr-home-categories{grid-template-columns:repeat(2,minmax(0,1fr))}}
+        @media(max-width:560px){.mr-hero-main{min-height:360px;padding:22px;background-position:58% center}.mr-hero-copy h1{font-size:2rem}.mr-hero-side{grid-template-columns:1fr}.mr-home-categories{grid-template-columns:1fr;gap:9px}.mr-category-card{min-height:118px;padding:12px}.mr-hero-btn{padding:10px 13px;font-size:.78rem}}
+
     </style>
 </head>
 <body>
@@ -1696,30 +1729,34 @@
     </header>
 
     <div class="container">
-        <!-- SAYFAYLA AŞAĞI İNMEYEN SABİT ÜST MENÜ -->
-        <nav class="main-nav-bar">
-            <button onclick="switchPortalTab('all')" id="navBtnAll" class="nav-btn active">
-                <i class="fa-solid fa-house"></i> TÜMÜ (ANA SAYFA)
-            </button>
-            <button onclick="switchPortalTab('gb')" id="navBtnGb" class="nav-btn">
-                <i class="fa-solid fa-coins"></i> CANLI GB TAKİP
-            </button>
-            <button onclick="switchPortalTab('pazar')" id="navBtnPazar" class="nav-btn">
-                <i class="fa-solid fa-store"></i> PAZAR ALANI
-            </button>
-            <button onclick="switchPortalTab('farm')" id="navBtnFarm" class="nav-btn">
-                <i class="fa-solid fa-calculator"></i> FARM NOTLARI
-            </button>
-            <button onclick="switchPortalTab('equipments')" id="navBtnEquipments" class="nav-btn">
-                <i class="fa-solid fa-desktop"></i> BİLGİSAYAR VE EKİPMANLAR
-            </button>
-            <button onclick="switchPortalTab('streamers')" id="navBtnStreamers" class="nav-btn">
-                <i class="fa-solid fa-video"></i> YAYIN VE YOUTUBERLAR
-            </button>
-            <button onclick="switchPortalTab('giveaway')" id="navBtnGiveaway" class="nav-btn">
-                <i class="fa-solid fa-dharmachakra"></i> ÇEKİLİŞ VE ÇARK
-            </button>
-        </nav>
+<!-- MUSA RUZGAR ANA SAYFA VITRINI -->
+        <section id="mrHomeShowcase" class="mr-home-hero" aria-label="MusaRUZGAR ana sayfa">
+            <div class="mr-hero-main">
+                <div class="mr-hero-copy">
+                    <div class="mr-hero-kicker"><i class="fa-solid fa-crown"></i> OYUN • TOPLULUK • PAZAR</div>
+                    <h1>MUSA RÜZGAR’A<br><span>HOŞ GELDİNİZ</span></h1>
+                    <p>Oyun dünyasından haberler, canlı GB takibi, oyuncu pazarı ve farm notları tek adreste.</p>
+                    <div class="mr-hero-actions">
+                        <button type="button" class="mr-hero-btn primary" onclick="switchPortalTab('all')"><i class="fa-solid fa-compass"></i> KEŞFETMEYE BAŞLA</button>
+                        <button type="button" class="mr-hero-btn secondary" onclick="switchPortalTab('streamers')"><i class="fa-brands fa-youtube"></i> YAYINLARI İZLE</button>
+                    </div>
+                </div>
+            </div>
+            <aside class="mr-hero-side">
+                <h2><i class="fa-solid fa-star"></i> ÖNE ÇIKAN BÖLÜMLER</h2>
+                <a href="javascript:void(0)" class="mr-feature-link" style="background-image:url('https://images.unsplash.com/photo-1603481546238-487240415921?q=85&w=900&auto=format&fit=crop')" onclick="switchPortalTab('pazar')"><strong><i class="fa-solid fa-store"></i> PAZAR ALANI</strong></a>
+                <a href="javascript:void(0)" class="mr-feature-link" style="background-image:url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=85&w=900&auto=format&fit=crop')" onclick="switchPortalTab('farm')"><strong><i class="fa-solid fa-calculator"></i> FARM NOTLARI</strong></a>
+                <a href="javascript:void(0)" class="mr-feature-link" style="background-image:url('https://images.unsplash.com/photo-1614680376573-df3480f0c6ff?q=85&w=900&auto=format&fit=crop')" onclick="switchPortalTab('whatsapp')"><strong><i class="fa-brands fa-whatsapp"></i> WHATSAPP GRUPLARI</strong></a>
+            </aside>
+        </section>
+        <section id="mrHomeCategories" class="mr-home-categories" aria-label="Ana bölüm menüsü">
+            <button class="mr-category-card" style="--tile-image:url('https://images.unsplash.com/photo-1603481546238-487240415921?q=85&w=900&auto=format&fit=crop')" onclick="switchPortalTab('pazar')"><span><i class="fa-solid fa-store"></i> 1. PAZAR ALANI</span></button>
+            <button class="mr-category-card" style="--tile-image:url('https://images.unsplash.com/photo-1587202372775-e229f172b9d7?q=85&w=900&auto=format&fit=crop')" onclick="switchPortalTab('equipments')"><span><i class="fa-solid fa-computer"></i> 2. BİLGİSAYAR VE EKİPMANLAR</span></button>
+            <button class="mr-category-card" style="--tile-image:url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=85&w=900&auto=format&fit=crop')" onclick="switchPortalTab('farm')"><span><i class="fa-solid fa-calculator"></i> 3. FARM NOTLARI</span></button>
+            <button class="mr-category-card" style="--tile-image:url('https://images.unsplash.com/photo-1614680376573-df3480f0c6ff?q=85&w=900&auto=format&fit=crop')" onclick="switchPortalTab('whatsapp')"><span><i class="fa-brands fa-whatsapp"></i> 4. WHATSAPP GRUPLARI</span></button>
+            <button class="mr-category-card" style="--tile-image:url('https://images.unsplash.com/photo-1542751371-adc38448a05e?q=85&w=900&auto=format&fit=crop')" onclick="switchPortalTab('streamers')"><span><i class="fa-solid fa-video"></i> 5. YAYINCILAR</span></button>
+            <button class="mr-category-card" style="--tile-image:url('https://images.unsplash.com/photo-1606167668584-78701c57f13d?q=85&w=900&auto=format&fit=crop')" onclick="switchPortalTab('giveaway')"><span><i class="fa-solid fa-gift"></i> 6. ÇEKİLİŞ</span></button>
+        </section>
 
         <!-- YÖNETİCİ YETKİ PANELİ (SADECE SENİN HESABINA GİRİLDİĞİNDE GÖRÜNÜR) -->
         <div id="adminPanel" class="admin-panel">
@@ -1880,8 +1917,9 @@
             </button>
         </div>
 
-        <!-- 1. CANLI GB TAKİP BÖLÜMÜ -->
-        <div id="secGb" class="portal-section">
+
+        <div id="secPazar" class="portal-section hidden-section">
+
             <a href="https://www.enucuzgb.com/rise-online/gb?d=1" target="_blank" class="gb-banner-btn">
                 <i class="fa-solid fa-coins" style="font-size: 1.2rem;"></i> GB FİYATLARI VE PİYASA TAKİBİ İÇİN TIKLAYIN
             </a>
@@ -1902,31 +1940,6 @@
                 </a>
                 <a href="https://wa.me/905067718812?text=Merhaba,%20Rise%20Online%20Galantis%20GB%20alım%20satımı%20için%20ulaşıyorum." target="_blank" class="btn-group-card">
                     <i class="fa-brands fa-whatsapp" style="font-size: 1.2rem; color: #25d366;"></i> Rise Online Galantis
-                </a>
-            </div>
-        </div>
-
-        <!-- 2. PAZAR ALANI BÖLÜMÜ -->
-        <div id="secPazar" class="portal-section">
-            <div class="section-divider">
-                <div class="section-divider-inner">
-                    <div class="divider-line"></div>
-                    <div class="section-title">
-                        <i class="fa-solid fa-circle title-dot"></i> WHATSAPP OYUNCU GRUPLARI <i class="fa-solid fa-circle title-dot"></i>
-                    </div>
-                    <div class="divider-line"></div>
-                </div>
-            </div>
-
-            <div class="wa-groups-grid">
-                <a href="https://chat.whatsapp.com/GqQdDxcYNj0DfJruk4RVyO" target="_blank" class="btn-group-card">
-                    <i class="fa-brands fa-whatsapp" style="font-size: 1.2rem; color: #25d366;"></i> Rise Galantis Tıkla
-                </a>
-                <a href="https://chat.whatsapp.com/HEhizXzHOHX9wm26t3B4te?s=cl&p=a&mlu=4&ilr=4" target="_blank" class="btn-group-card">
-                    <i class="fa-brands fa-whatsapp" style="font-size: 1.2rem; color: #25d366;"></i> Rise Mobil Tıkla
-                </a>
-                <a href="https://chat.whatsapp.com/I84huNYeVwaJkigmmq8rXg?s=cl&p=a&mlu=4&ilr=4" target="_blank" class="btn-group-card">
-                    <i class="fa-brands fa-whatsapp" style="font-size: 1.2rem; color: #25d366;"></i> Knight Yeni Server Tıkla
                 </a>
             </div>
 
@@ -1979,7 +1992,7 @@
         </div>
 
         <!-- 3. FARM NOTLARI BÖLÜMÜ (MUSA RÜZGAR HESAP KİTAP + ÜYE OTO KAYIT) -->
-        <div id="secFarm" class="portal-section">
+        <div id="secFarm" class="portal-section hidden-section">
             <div class="section-divider">
                 <div class="section-divider-inner">
                     <div class="divider-line"></div>
@@ -2316,7 +2329,7 @@
         </div>
 
         <!-- 4. BİLGİSAYAR VE EKİPMANLAR BÖLÜMÜ -->
-        <div id="secEquipments" class="portal-section">
+        <div id="secEquipments" class="portal-section hidden-section">
             <div class="section-divider">
                 <div class="section-divider-inner">
                     <div class="divider-line"></div>
@@ -2351,8 +2364,25 @@
             <div class="equipments-grid" id="equipmentsContainer"></div>
         </div>
 
+        <!-- 4. WHATSAPP GRUPLARI -->
+        <div id="secWhatsapp" class="portal-section hidden-section">
+            <div class="section-divider">
+                <div class="section-divider-inner">
+                    <div class="divider-line"></div>
+                    <div class="section-title"><i class="fa-brands fa-whatsapp" style="color:#25d366"></i> WHATSAPP OYUNCU GRUPLARI</div>
+                    <div class="divider-line"></div>
+                </div>
+                <div class="section-subtitle">Knight Online ve Rise Online topluluklarına katıl</div>
+            </div>
+            <div class="wa-groups-grid">
+                <a href="https://chat.whatsapp.com/GqQdDxcYNj0DfJruk4RVyO" target="_blank" rel="noopener" class="btn-group-card"><i class="fa-brands fa-whatsapp" style="font-size:1.2rem;color:#25d366"></i> Rise Galantis Tıkla</a>
+                <a href="https://chat.whatsapp.com/HEhizXzHOHX9wm26t3B4te?s=cl&p=a&mlu=4&ilr=4" target="_blank" rel="noopener" class="btn-group-card"><i class="fa-brands fa-whatsapp" style="font-size:1.2rem;color:#25d366"></i> Rise Mobil Tıkla</a>
+                <a href="https://chat.whatsapp.com/I84huNYeVwaJkigmmq8rXg?s=cl&p=a&mlu=4&ilr=4" target="_blank" rel="noopener" class="btn-group-card"><i class="fa-brands fa-whatsapp" style="font-size:1.2rem;color:#25d366"></i> Knight Yeni Server Tıkla</a>
+            </div>
+        </div>
+
         <!-- 5. YAYIN VE YOUTUBERLAR BÖLÜMÜ -->
-        <div id="secStreamers" class="portal-section">
+        <div id="secStreamers" class="portal-section hidden-section">
             <div class="section-divider">
                 <div class="section-divider-inner">
                     <div class="divider-line"></div>
@@ -2392,7 +2422,7 @@
         </div>
 
         <!-- 6. ÇEKİLİŞ VE ÇARK BÖLÜMÜ -->
-        <div id="secGiveaway" class="portal-section">
+        <div id="secGiveaway" class="portal-section hidden-section">
             <button onclick="openGiveawayModal()" class="open-giveaway-trigger-btn">
                 <i class="fa-solid fa-gift" style="font-size: 1.4rem;"></i> YOUTUBE ÇEKİLİŞ VE ÇARK ALANINI AÇ
             </button>
@@ -2633,34 +2663,32 @@
         });
 
         function switchPortalTab(tabKey) {
-            const btns = {
-                all: document.getElementById('navBtnAll'),
-                gb: document.getElementById('navBtnGb'),
-                pazar: document.getElementById('navBtnPazar'),
-                farm: document.getElementById('navBtnFarm'),
-                equipments: document.getElementById('navBtnEquipments'),
-                streamers: document.getElementById('navBtnStreamers'),
-                giveaway: document.getElementById('navBtnGiveaway')
-            };
-
             const secs = {
-                gb: document.getElementById('secGb'),
                 pazar: document.getElementById('secPazar'),
                 farm: document.getElementById('secFarm'),
                 equipments: document.getElementById('secEquipments'),
+                whatsapp: document.getElementById('secWhatsapp'),
                 streamers: document.getElementById('secStreamers'),
                 giveaway: document.getElementById('secGiveaway')
             };
-
-            Object.values(btns).forEach(b => b && b.classList.remove('active'));
+            const homeShowcase = document.getElementById('mrHomeShowcase');
+            const homeCategories = document.getElementById('mrHomeCategories');
 
             if (tabKey === 'all') {
-                btns.all.classList.add('active');
-                Object.values(secs).forEach(s => s && s.classList.remove('hidden-section'));
-            } else {
-                Object.values(secs).forEach(s => s && s.classList.add('hidden-section'));
-                if (btns[tabKey]) btns[tabKey].classList.add('active');
-                if (secs[tabKey]) secs[tabKey].classList.remove('hidden-section');
+                Object.values(secs).forEach(section => section && section.classList.add('hidden-section'));
+                if (homeShowcase) homeShowcase.classList.remove('mr-hero-hidden');
+                if (homeCategories) homeCategories.classList.remove('mr-hero-hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                return;
+            }
+
+            Object.values(secs).forEach(section => section && section.classList.add('hidden-section'));
+            if (homeShowcase) homeShowcase.classList.remove('mr-hero-hidden');
+            if (homeCategories) homeCategories.classList.remove('mr-hero-hidden');
+            const selected = secs[tabKey];
+            if (selected) {
+                selected.classList.remove('hidden-section');
+                setTimeout(() => selected.scrollIntoView({ behavior: 'smooth', block: 'start' }), 40);
             }
         }
 
