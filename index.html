@@ -1944,7 +1944,7 @@
                     <div class="farm-subtabs">
                         <button type="button" id="farmSubBtnGb" onclick="switchFarmSubTab('gb')" class="farm-subtab-btn active">1. GB Havuzu</button>
                         <button type="button" id="farmSubBtnPazar" onclick="switchFarmSubTab('pazar')" class="farm-subtab-btn">2. Pazar Raporu</button>
-                        <button type="button" id="farmSubBtnEvil" onclick="switchFarmSubTab('evil')" class="farm-subtab-btn">3. Farm Rapor</button>
+                        <button type="button" id="farmSubBtnEvil" onclick="switchFarmSubTab('evil')" class="farm-subtab-btn">3. Farm Raporu</button>
                     </div>
                 </div>
 
@@ -3939,7 +3939,8 @@
                     finalParticipantsPool = finalParticipantsPool.filter(p => (typeof p === 'object' ? p.author : p) !== winnerName);
 
                     if (currentGiveawayMethod === 'manual') {
-                        document.getElementById('manualCommentsText').value = finalParticipantsPool.map(p => typeof p === 'object' ? p.author : p).join('\n');
+                        document.getElementById('manualCommentsText').value = finalParticipantsPool.map(p => typeof p === 'object' ? p.author : p).join('
+');
                     }
 
                     updateParticipantsUIAndPool();
@@ -4539,7 +4540,8 @@
         function createEqCard(eq, indexKey) {
             let specsHtml = '';
             if (eq.specs) {
-                const lines = eq.specs.split('\n');
+                const lines = eq.specs.split('
+');
                 lines.forEach(line => {
                     if (line.includes(':')) {
                         const parts = line.split(':');
@@ -4721,7 +4723,9 @@
                 return;
             }
 
-            const text = encodeURIComponent(`Merhaba MusaRUZGAR, teklif/sipariş mesajım (${currentSelectedGame === 'knight' ? 'Knight Online' : 'Rise Online'}): \n\n${offerMsg}`);
+            const text = encodeURIComponent(`Merhaba MusaRUZGAR, teklif/sipariş mesajım (${currentSelectedGame === 'knight' ? 'Knight Online' : 'Rise Online'}): 
+
+${offerMsg}`);
             window.open(`https://wa.me/${phone}?text=${text}`, '_blank', 'noopener');
         }
 
@@ -4815,7 +4819,8 @@
                 return;
             }
 
-            const lines = text.split('\n').map(l => l.trim()).filter(l => l.length > 0);
+            const lines = text.split('
+').map(l => l.trim()).filter(l => l.length > 0);
             rawCommentsList = lines.map(line => ({
                 author: line,
                 text: "Manuel Liste Katılımcısı"
