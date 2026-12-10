@@ -1,18 +1,18 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: 'unsafe-inline' 'unsafe-eval'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.gstatic.com https://*.firebaseio.com https://*.googleapis.com; connect-src 'self' https: wss:; img-src * data: blob: http: https:; style-src 'self' 'unsafe-inline' https:; upgrade-insecure-requests;">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob: 'unsafe-inline' 'unsafe-eval'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.gstatic.com https://*.firebaseio.com https://*.googleapis.com; connect-src 'self' https: wss:; img-src * data: blob: http: https:; media-src 'self' https: data: blob:; style-src 'self' 'unsafe-inline' https:; upgrade-insecure-requests;">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MusaRUZGAR - Oyun Portalı & Pazar Alanı</title>
 
     <link rel="icon" type="image/png" href="https://i.hizliresim.com/9tiys4o.png">
-    
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+
     <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
@@ -45,9 +45,9 @@
 
         body {
             background-color: var(--bg-dark);
-            background-image: 
+            background-image:
                 radial-gradient(circle at center, rgba(24, 16, 10, 0.84) 0%, rgba(5, 5, 8, 0.98) 100%),
-                url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=1920&auto=format&fit=crop');
+                url('anasayfa.jpg');
             background-size: cover;
             background-position: center;
             background-attachment: fixed;
@@ -61,7 +61,6 @@
             position: relative;
         }
 
-        /* SAĞ ÜST KAYIT OL / GİRİŞ YAP / ÜYE BAR */
         .top-auth-bar {
             width: 100%;
             max-width: 1400px;
@@ -141,55 +140,6 @@
             gap: 24px;
         }
 
-        /* SAYFAYLA AŞAĞI İNMEYEN SABİT ÜST MENÜ */
-        .main-nav-bar {
-            width: 100%;
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 10px;
-            background: linear-gradient(180deg, rgba(24, 18, 12, 0.96) 0%, rgba(12, 11, 16, 0.96) 100%);
-            border: 2px solid var(--card-border);
-            border-radius: 14px;
-            padding: 12px;
-            backdrop-filter: blur(10px);
-            box-shadow: 0 8px 25px rgba(0,0,0,0.7), 0 0 15px var(--gold-glow);
-            position: static;
-        }
-
-        .nav-btn {
-            background: rgba(20, 18, 24, 0.88);
-            border: 1px solid var(--card-border);
-            border-radius: 10px;
-            color: var(--text-main);
-            padding: 10px 16px;
-            font-family: 'Cinzel', serif;
-            font-weight: 700;
-            font-size: 0.85rem;
-            letter-spacing: 1px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            transition: all 0.25s ease;
-            text-transform: uppercase;
-        }
-
-        .nav-btn:hover {
-            background: rgba(212, 159, 23, 0.2);
-            border-color: var(--gold-primary);
-            color: var(--gold-primary);
-            transform: translateY(-2px);
-            box-shadow: 0 0 12px var(--gold-glow);
-        }
-
-        .nav-btn.active {
-            background: linear-gradient(180deg, #f5d77f 0%, #d49f17 100%);
-            color: #000;
-            border-color: #fff;
-            box-shadow: 0 0 18px var(--gold-glow);
-        }
-
         .portal-section {
             width: 100%;
             display: flex;
@@ -230,7 +180,6 @@
             color: var(--gold-primary);
         }
 
-        /* FARM NOTLARI / HESAP KİTAP STİLLERİ */
         .farm-kitap-wrapper {
             width: 100%;
             max-width: 1280px;
@@ -298,15 +247,11 @@
         }
 
         @media (max-width: 900px) {
-            .farm-cards-4 {
-                grid-template-columns: repeat(2, 1fr);
-            }
+            .farm-cards-4 { grid-template-columns: repeat(2, 1fr); }
         }
 
         @media (max-width: 520px) {
-            .farm-cards-4 {
-                grid-template-columns: 1fr;
-            }
+            .farm-cards-4 { grid-template-columns: 1fr; }
         }
 
         .farm-stat-box {
@@ -339,9 +284,7 @@
         }
 
         @media (max-width: 820px) {
-            .farm-forms-2 {
-                grid-template-columns: 1fr;
-            }
+            .farm-forms-2 { grid-template-columns: 1fr; }
         }
 
         .farm-box-card {
@@ -529,7 +472,6 @@
             box-shadow: 0 0 30px rgba(243, 195, 68, 0.6);
         }
 
-        /* BÜYÜK KABARTMALI ALTIN PLAKA BAŞLIKLAR */
         .section-divider {
             display: flex;
             flex-direction: column;
@@ -1008,7 +950,6 @@
             width: 80px;
             height: 80px;
             border-radius: 10px;
-            border: none;
             background: #08070a;
             display: flex;
             align-items: center;
@@ -1072,13 +1013,6 @@
 
         .btn-wa { background: #25d366; color: #000; }
         .btn-wa:hover { background: #1eb855; }
-        .btn-st { background: #e67e22; color: #fff; }
-        .btn-st:hover { background: #d35400; }
-        .btn-bng { background: #e74c3c; color: #fff; }
-        .btn-bng:hover { background: #c0392b; }
-        
-        .btn-edit-action { background: #1d4ed8; color: #fff; display: none; }
-        .btn-delete { background: #7f1d1d; color: #fca5a5; border: 1px solid #991b1b; display: none; }
 
         .eq-card-container {
             background-color: transparent;
@@ -1147,7 +1081,6 @@
             border-radius: 8px;
             background: #000;
             padding: 2px;
-            border: none;
         }
 
         .eq-card-front .front-eq-price {
@@ -1214,27 +1147,6 @@
             font-family: 'Cinzel', serif;
         }
 
-        .eq-specs-list {
-            list-style: none;
-            width: 100%;
-            font-size: 0.8rem;
-            display: flex;
-            flex-direction: column;
-            gap: 3px;
-        }
-
-        .eq-specs-list li {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px dashed rgba(243, 195, 68, 0.3);
-            padding-bottom: 2px;
-        }
-
-        .eq-specs-list span.spec-label { color: #94a3b8; font-weight: 700; font-size: 0.7rem; }
-        .eq-specs-list span.spec-val { color: #ffffff; font-weight: 800; font-size: 0.75rem; }
-
-        /* SADECE YÖNETİCİ (MUSA RÜZGAR) GİRİŞ YAPTIĞINDA AÇILAN YETKİ PANELİ */
         .admin-panel {
             display: none;
             width: 100%;
@@ -1245,6 +1157,7 @@
             padding: 20px;
             box-shadow: 0 10px 30px rgba(0,0,0,0.85), 0 0 20px var(--gold-glow);
         }
+
         .admin-nav-btns {
             display: flex;
             gap: 8px;
@@ -1252,6 +1165,7 @@
             justify-content: center;
             flex-wrap: wrap;
         }
+
         .admin-nav-btn {
             background: rgba(20, 18, 24, 0.9);
             border: 1px solid var(--card-border);
@@ -1263,13 +1177,16 @@
             font-size: 0.85rem;
             cursor: pointer;
         }
+
         .admin-nav-btn.active {
             background: var(--gold-secondary);
             color: #000;
             border-color: var(--gold-primary);
         }
+
         .admin-tab-content { display: none; }
         .admin-tab-content.active { display: block; }
+
         .admin-panel h3 {
             font-family: 'Cinzel', serif;
             color: var(--gold-primary);
@@ -1277,6 +1194,7 @@
             text-align: center;
             font-size: 1rem;
         }
+
         .form-group {
             margin-bottom: 10px;
             display: flex;
@@ -1284,11 +1202,13 @@
             gap: 4px;
             text-align: left;
         }
+
         .form-group label {
             font-size: 0.85rem;
             color: var(--gold-primary);
             font-weight: 600;
         }
+
         .form-control {
             background: #08080a;
             border: 1px solid var(--card-border);
@@ -1299,6 +1219,7 @@
             font-size: 0.95rem;
             outline: none;
         }
+
         .form-control:focus {
             border-color: var(--gold-primary);
             box-shadow: 0 0 8px rgba(243, 195, 68, 0.25);
@@ -1405,9 +1326,7 @@
         }
 
         @media(max-width: 850px) {
-            .giveaway-grid-layout {
-                grid-template-columns: 1fr;
-            }
+            .giveaway-grid-layout { grid-template-columns: 1fr; }
         }
 
         .close-modal-btn {
@@ -1668,43 +1587,41 @@
             cursor: pointer;
         }
 
-
-        /* MUSA RUZGAR - YENI ANA SAYFA VITRINI */
+        /* MUSA RUZGAR - ANA SAYFA VITRINI VE VIDEO KARTLARI */
         .mr-home-hero{width:100%;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(280px,.72fr);gap:18px;align-items:stretch;margin:2px 0 4px;}
-        .mr-hero-main{position:relative;isolation:isolate;overflow:hidden;min-height:390px;border:1px solid rgba(243,195,68,.72);border-radius:20px;background:linear-gradient(90deg,rgba(7,8,16,.94) 0%,rgba(7,8,16,.76) 48%,rgba(7,8,16,.18) 100%),url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=85&w=1500&auto=format&fit=crop') center/cover;box-shadow:0 12px 34px rgba(0,0,0,.55),0 0 22px rgba(243,195,68,.12);display:flex;align-items:center;padding:clamp(22px,4vw,54px);}
-        .mr-hero-main:after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 18% 50%,rgba(243,195,68,.18),transparent 42%);pointer-events:none;}
-        .mr-hero-copy{max-width:590px;position:relative;z-index:2;}
-        .mr-hero-kicker{display:inline-flex;align-items:center;gap:9px;color:var(--gold-primary);font-weight:800;letter-spacing:3px;font-size:.78rem;text-transform:uppercase;margin-bottom:14px;}
-        .mr-hero-copy h1{font-family:'Cinzel',serif;font-size:clamp(2rem,4.3vw,4.15rem);line-height:1.08;color:#fff;text-shadow:0 4px 20px #000;margin-bottom:15px;}
-        .mr-hero-copy h1 span{color:var(--gold-primary);}
-        .mr-hero-copy p{font-size:clamp(1rem,1.6vw,1.35rem);line-height:1.35;color:#e5e7eb;max-width:520px;margin-bottom:23px;font-weight:600;}
-        .mr-hero-actions{display:flex;gap:12px;flex-wrap:wrap;}
-        .mr-hero-btn{border:1px solid var(--gold-primary);border-radius:9px;padding:12px 20px;display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-family:'Cinzel',serif;font-weight:800;letter-spacing:.5px;cursor:pointer;transition:.25s;}
-        .mr-hero-btn.primary{background:linear-gradient(180deg,#f5d77f,#d49f17);color:#171006;box-shadow:0 0 18px rgba(243,195,68,.22);}
-        .mr-hero-btn.secondary{background:rgba(12,12,18,.72);color:#fff;}
-        .mr-hero-btn:hover{transform:translateY(-3px);filter:brightness(1.12);box-shadow:0 8px 22px rgba(0,0,0,.35);}
+        .mr-hero-main{position:relative;isolation:isolate;overflow:hidden;min-height:390px;border:1.5px solid rgba(243,195,68,.75);border-radius:20px;background:#0c0b10;box-shadow:0 12px 34px rgba(0,0,0,.55),0 0 22px rgba(243,195,68,.16);display:flex;align-items:flex-end;justify-content:flex-start;padding:24px;}
+        .mr-hero-banner-media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:-1;pointer-events:none;}
+        .mr-hero-actions{display:flex;gap:12px;flex-wrap:wrap;position:relative;z-index:2;}
+        .mr-hero-btn{border:1px solid var(--gold-primary);border-radius:9px;padding:11px 18px;display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-family:'Cinzel',serif;font-weight:800;letter-spacing:.5px;cursor:pointer;transition:.25s;font-size:.85rem;}
+        .mr-hero-btn.primary{background:linear-gradient(180deg,#f5d77f,#d49f17);color:#171006;box-shadow:0 4px 16px rgba(0,0,0,.75),0 0 18px rgba(243,195,68,.28);}
+        .mr-hero-btn.secondary{background:rgba(12,12,18,.88);color:#fff;box-shadow:0 4px 16px rgba(0,0,0,.75);}
+        .mr-hero-btn:hover{transform:translateY(-3px);filter:brightness(1.12);box-shadow:0 8px 22px rgba(0,0,0,.55);}
         .mr-hero-side{background:linear-gradient(160deg,rgba(22,19,17,.97),rgba(9,10,15,.97));border:1px solid rgba(243,195,68,.5);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px;box-shadow:0 10px 28px rgba(0,0,0,.45);}
         .mr-hero-side h2{font:800 .95rem 'Cinzel',serif;letter-spacing:1px;color:var(--gold-primary);padding:2px 2px 8px;border-bottom:1px solid rgba(243,195,68,.28);}
         .mr-feature-link{position:relative;min-height:94px;border-radius:12px;overflow:hidden;display:flex;align-items:flex-end;padding:13px 14px;text-decoration:none;color:#fff;border:1px solid rgba(243,195,68,.45);background-size:cover;background-position:center;isolation:isolate;transition:.25s;}
-        .mr-feature-link:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(0,0,0,.86),rgba(0,0,0,.22));}
+        .mr-feature-link:before{display:none;}
         .mr-feature-link:hover{transform:translateX(3px);border-color:var(--gold-primary);box-shadow:0 0 16px rgba(243,195,68,.16);}
         .mr-feature-link strong{font:700 .9rem 'Cinzel',serif;text-shadow:0 2px 7px #000;}
         .mr-feature-link i{margin-right:8px;color:var(--gold-primary);}
-        .mr-home-categories{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 8px;}
-        .mr-category-card{position:relative;overflow:hidden;min-height:150px;border-radius:13px;border:1px solid rgba(243,195,68,.52);background:#111;display:flex;align-items:flex-end;padding:13px;text-align:left;color:#fff;cursor:pointer;box-shadow:0 7px 18px rgba(0,0,0,.4);transition:transform .25s,border-color .25s,box-shadow .25s;}
-        .mr-category-card:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.88),rgba(0,0,0,.05) 85%),var(--tile-image) center/cover;z-index:0;transition:transform .35s;}
-        .mr-category-card span{position:relative;z-index:1;font:800 .82rem 'Cinzel',serif;letter-spacing:.4px;text-shadow:0 2px 7px #000;}
-        .mr-category-card:hover{transform:translateY(-4px);border-color:var(--gold-primary);box-shadow:0 10px 25px rgba(0,0,0,.55),0 0 15px rgba(243,195,68,.18);}
-        .mr-category-card:hover:before{transform:scale(1.06);}
-        .mr-hero-hidden{display:none!important;}
-        @media(max-width:900px){.mr-home-hero{grid-template-columns:1fr}.mr-hero-main{min-height:340px}.mr-hero-side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.mr-hero-side h2{grid-column:1/-1}.mr-home-categories{grid-template-columns:repeat(2,minmax(0,1fr))}}
-        @media(max-width:560px){.mr-hero-main{min-height:360px;padding:22px;background-position:58% center}.mr-hero-copy h1{font-size:2rem}.mr-hero-side{grid-template-columns:1fr}.mr-home-categories{grid-template-columns:1fr;gap:9px}.mr-category-card{min-height:118px;padding:12px}.mr-hero-btn{padding:10px 13px;font-size:.78rem}}
 
+        .mr-home-categories{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:4px 0 10px;}
+        .mr-category-card{position:relative;overflow:hidden;aspect-ratio:3 / 1;border-radius:14px;border:1.5px solid rgba(243,195,68,.65);background:#0c0b10;padding:0;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.6);transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;display:block;}
+        .mr-category-card .mr-cat-poster{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease,opacity .25s ease;}
+        .mr-category-card .mr-hover-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .25s ease;pointer-events:none;}
+        .mr-category-card:hover .mr-hover-video,
+        .mr-category-card.is-playing .mr-hover-video{opacity:1;}
+        .mr-category-card:hover .mr-cat-poster,
+        .mr-category-card.is-playing .mr-cat-poster{opacity:0;}
+        .mr-category-card:hover{transform:translateY(-4px) scale(1.015);border-color:#ffe89e;box-shadow:0 12px 28px rgba(0,0,0,.75),0 0 20px rgba(243,195,68,.35);}
+        .mr-category-card:hover .mr-cat-poster{transform:scale(1.04);}
+        .mr-hero-hidden{display:none!important;}
+        @media(max-width:1024px){.mr-home-categories{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}}
+        @media(max-width:900px){.mr-home-hero{grid-template-columns:1fr}.mr-hero-main{min-height:280px;aspect-ratio:16 / 9}.mr-hero-side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.mr-hero-side h2{grid-column:1/-1}}
+        @media(max-width:560px){.mr-hero-main{min-height:220px;padding:16px}.mr-hero-side{grid-template-columns:1fr}.mr-home-categories{grid-template-columns:1fr;gap:10px}.mr-hero-btn{padding:9px 13px;font-size:.78rem}}
     </style>
 </head>
 <body>
 
-    <!-- SAĞ ÜST KAYIT OL / GİRİŞ YAP / ÜYE ÇUBUĞU -->
     <header class="top-auth-bar">
         <div id="guestTopActions" style="display: flex; gap: 8px; align-items: center;">
             <button type="button" onclick="openAccountModal('register')" class="auth-top-btn register-accent">
@@ -1729,49 +1646,64 @@
     </header>
 
     <div class="container">
-<!-- MUSA RUZGAR ANA SAYFA VITRINI -->
         <section id="mrHomeShowcase" class="mr-home-hero" aria-label="MusaRUZGAR ana sayfa">
             <div class="mr-hero-main">
-                <div class="mr-hero-copy">
-                    <div class="mr-hero-kicker"><i class="fa-solid fa-crown"></i> OYUN • TOPLULUK • PAZAR</div>
-                    <h1>MUSA RÜZGAR’A<br><span>HOŞ GELDİNİZ</span></h1>
-                    <p>Oyun dünyasından haberler, canlı GB takibi, oyuncu pazarı ve farm notları tek adreste.</p>
-                    <div class="mr-hero-actions">
-                        <button type="button" class="mr-hero-btn primary" onclick="switchPortalTab('all')"><i class="fa-solid fa-compass"></i> KEŞFETMEYE BAŞLA</button>
-                        <button type="button" class="mr-hero-btn secondary" onclick="switchPortalTab('streamers')"><i class="fa-brands fa-youtube"></i> YAYINLARI İZLE</button>
-                    </div>
+                <video src="anasayfa.mp4" poster="anasayfa.jpg" class="mr-hero-banner-media" autoplay muted loop playsinline preload="metadata"></video>
+                <div class="mr-hero-actions">
+                    <button type="button" class="mr-hero-btn primary" onclick="openAccountModal('login')"><i class="fa-solid fa-user-shield"></i> HESAPLARIM</button>
+                    <a href="https://www.youtube.com/@MusaRuzgar" target="_blank" rel="noopener noreferrer" class="mr-hero-btn secondary"><i class="fa-brands fa-youtube"></i> YOUTUBE</a>
+                    <a href="https://www.instagram.com/musaruzgar/" target="_blank" rel="noopener noreferrer" class="mr-hero-btn secondary"><i class="fa-brands fa-instagram"></i> INSTAGRAM</a>
+                    <a href="https://wa.me/905393112169" target="_blank" rel="noopener noreferrer" class="mr-hero-btn secondary"><i class="fa-brands fa-whatsapp"></i> WHATSAPP</a>
                 </div>
             </div>
             <aside class="mr-hero-side">
-                <h2><i class="fa-solid fa-star"></i> ÖNE ÇIKAN BÖLÜMLER</h2>
-                <a href="javascript:void(0)" class="mr-feature-link" style="background-image:url('https://images.unsplash.com/photo-1603481546238-487240415921?q=85&w=900&auto=format&fit=crop')" onclick="switchPortalTab('pazar')"><strong><i class="fa-solid fa-store"></i> PAZAR ALANI</strong></a>
-                <a href="javascript:void(0)" class="mr-feature-link" style="background-image:url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=85&w=900&auto=format&fit=crop')" onclick="switchPortalTab('farm')"><strong><i class="fa-solid fa-calculator"></i> FARM NOTLARI</strong></a>
-                <a href="javascript:void(0)" class="mr-feature-link" style="background-image:url('https://images.unsplash.com/photo-1614680376573-df3480f0c6ff?q=85&w=900&auto=format&fit=crop')" onclick="switchPortalTab('whatsapp')"><strong><i class="fa-brands fa-whatsapp"></i> WHATSAPP GRUPLARI</strong></a>
+                <h2><i class="fa-solid fa-star"></i> EN ÇOK TIKLANAN KATAGORİLER</h2>
+                <a href="javascript:void(0)" class="mr-feature-link" style="background-image:url('pazar.jpg')" onclick="switchPortalTab('pazar')" aria-label="Pazar Alanı"></a>
+                <a href="javascript:void(0)" class="mr-feature-link" style="background-image:url('farm.jpg')" onclick="switchPortalTab('farm')" aria-label="Farm Notları"></a>
+                <a href="javascript:void(0)" class="mr-feature-link" style="background-image:url('wp.jpg')" onclick="switchPortalTab('whatsapp')" aria-label="WhatsApp Grupları"></a>
             </aside>
         </section>
+
         <section id="mrHomeCategories" class="mr-home-categories" aria-label="Ana bölüm menüsü">
-            <button class="mr-category-card" style="--tile-image:url('https://images.unsplash.com/photo-1603481546238-487240415921?q=85&w=900&auto=format&fit=crop')" onclick="switchPortalTab('pazar')"><span><i class="fa-solid fa-store"></i> 1. PAZAR ALANI</span></button>
-            <button class="mr-category-card" style="--tile-image:url('https://images.unsplash.com/photo-1587202372775-e229f172b9d7?q=85&w=900&auto=format&fit=crop')" onclick="switchPortalTab('equipments')"><span><i class="fa-solid fa-computer"></i> 2. BİLGİSAYAR VE EKİPMANLAR</span></button>
-            <button class="mr-category-card" style="--tile-image:url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=85&w=900&auto=format&fit=crop')" onclick="switchPortalTab('farm')"><span><i class="fa-solid fa-calculator"></i> 3. FARM NOTLARI</span></button>
-            <button class="mr-category-card" style="--tile-image:url('https://images.unsplash.com/photo-1614680376573-df3480f0c6ff?q=85&w=900&auto=format&fit=crop')" onclick="switchPortalTab('whatsapp')"><span><i class="fa-brands fa-whatsapp"></i> 4. WHATSAPP GRUPLARI</span></button>
-            <button class="mr-category-card" style="--tile-image:url('https://images.unsplash.com/photo-1542751371-adc38448a05e?q=85&w=900&auto=format&fit=crop')" onclick="switchPortalTab('streamers')"><span><i class="fa-solid fa-video"></i> 5. YAYINCILAR</span></button>
-            <button class="mr-category-card" style="--tile-image:url('https://images.unsplash.com/photo-1606167668584-78701c57f13d?q=85&w=900&auto=format&fit=crop')" onclick="switchPortalTab('giveaway')"><span><i class="fa-solid fa-gift"></i> 6. ÇEKİLİŞ</span></button>
+            <button type="button" class="mr-category-card" onclick="switchPortalTab('pazar')">
+                <img src="pazar.jpg" alt="Pazar Alanı" class="mr-cat-poster">
+                <video class="mr-hover-video" src="pazar.mp4" poster="pazar.jpg" muted loop playsinline preload="metadata"></video>
+            </button>
+            <button type="button" class="mr-category-card" onclick="switchPortalTab('equipments')">
+                <img src="bilgisayar.jpg" alt="Bilgisayar ve Ekipmanlar" class="mr-cat-poster">
+                <video class="mr-hover-video" src="bilgisayar.mp4" poster="bilgisayar.jpg" muted loop playsinline preload="metadata"></video>
+            </button>
+            <button type="button" class="mr-category-card" onclick="switchPortalTab('farm')">
+                <img src="farm.jpg" alt="Farm Notları" class="mr-cat-poster">
+                <video class="mr-hover-video" src="farm.mp4" poster="farm.jpg" muted loop playsinline preload="metadata"></video>
+            </button>
+            <button type="button" class="mr-category-card" onclick="switchPortalTab('whatsapp')">
+                <img src="wp.jpg" alt="WhatsApp Grupları" class="mr-cat-poster">
+                <video class="mr-hover-video" src="wp.mp4" poster="wp.jpg" muted loop playsinline preload="metadata"></video>
+            </button>
+            <button type="button" class="mr-category-card" onclick="switchPortalTab('streamers')">
+                <img src="yayincilar.jpg" alt="Yayıncılar" class="mr-cat-poster">
+                <video class="mr-hover-video" src="yayincilar.mp4" poster="yayincilar.jpg" muted loop playsinline preload="metadata"></video>
+            </button>
+            <button type="button" class="mr-category-card" onclick="switchPortalTab('giveaway')">
+                <img src="cekilis.jpg" alt="Çekiliş" class="mr-cat-poster">
+                <video class="mr-hover-video" src="cekilis.mp4" poster="cekilis.jpg" muted loop playsinline preload="metadata"></video>
+            </button>
         </section>
 
-        <!-- YÖNETİCİ YETKİ PANELİ (SADECE SENİN HESABINA GİRİLDİĞİNDE GÖRÜNÜR) -->
         <div id="adminPanel" class="admin-panel">
             <div id="addItemSection" style="display: none;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;">
                     <span id="loggedInUserEmail" style="font-size: 0.85rem; color: var(--gold-primary); font-weight: 700;"></span>
-                    <button onclick="toggleAdminPanel()" class="admin-nav-btn">Kapat</button>
+                    <button type="button" onclick="toggleAdminPanel()" class="admin-nav-btn">Kapat</button>
                 </div>
 
                 <div class="admin-nav-btns">
-                    <button onclick="showAdminTab('tabLogo')" id="btnTabLogo" class="admin-nav-btn active">Oyun Görselleri</button>
-                    <button onclick="showAdminTab('tabStreamer')" id="btnTabStreamer" class="admin-nav-btn">Yayıncı Ekle</button>
-                    <button onclick="showAdminTab('tabStreamerManage')" id="btnTabStreamerManage" class="admin-nav-btn">Yayıncı Listesi</button>
-                    <button onclick="showAdminTab('tabItem')" id="btnTabItem" class="admin-nav-btn">İlan Ekle</button>
-                    <button onclick="showAdminTab('tabApi')" id="btnTabApi" class="admin-nav-btn">API Ayarları</button>
+                    <button type="button" onclick="showAdminTab('tabLogo')" id="btnTabLogo" class="admin-nav-btn active">Oyun Görselleri</button>
+                    <button type="button" onclick="showAdminTab('tabStreamer')" id="btnTabStreamer" class="admin-nav-btn">Yayıncı Ekle</button>
+                    <button type="button" onclick="showAdminTab('tabStreamerManage')" id="btnTabStreamerManage" class="admin-nav-btn">Yayıncı Listesi</button>
+                    <button type="button" onclick="showAdminTab('tabItem')" id="btnTabItem" class="admin-nav-btn">İlan Ekle</button>
+                    <button type="button" onclick="showAdminTab('tabApi')" id="btnTabApi" class="admin-nav-btn">API Ayarları</button>
                 </div>
 
                 <div id="tabLogo" class="admin-tab-content active">
@@ -1784,7 +1716,7 @@
                         <label>Rise Online Görseli</label>
                         <input type="file" id="riseImgFile" class="form-control" accept="image/*">
                     </div>
-                    <button onclick="updateGameTabImages()" id="uploadGameImgsBtn" class="btn-gold" style="width: 100%; margin-top: 5px;">
+                    <button type="button" onclick="updateGameTabImages()" id="uploadGameImgsBtn" class="btn-gold" style="width: 100%; margin-top: 5px;">
                         <i class="fa-solid fa-upload"></i> Oyun Logolarını Güncelle
                     </button>
                 </div>
@@ -1807,7 +1739,7 @@
                         </select>
                     </div>
                     <div class="form-group">
-                        <label>Yayıncı / Kanal Adı (Twitch için kullanıcı adı, YouTube için Kanal Kimliği / Adı)</label>
+                        <label>Yayıncı / Kanal Adı</label>
                         <input type="text" id="newStreamerName" class="form-control" placeholder="Örn: milchmann veya UCxxxxxx">
                     </div>
                     <div class="form-group">
@@ -1826,7 +1758,7 @@
                         <label>veya Fotoğraf Dosyası Seç</label>
                         <input type="file" id="newStreamerImage" class="form-control" accept="image/*">
                     </div>
-                    <button onclick="uploadNewStreamer()" id="uploadStreamerBtn" class="btn-gold" style="width: 100%; margin-top: 5px;">
+                    <button type="button" onclick="uploadNewStreamer()" id="uploadStreamerBtn" class="btn-gold" style="width: 100%; margin-top: 5px;">
                         <i class="fa-solid fa-user-plus"></i> Yayıncıyı Kaydet
                     </button>
                 </div>
@@ -1871,14 +1803,14 @@
                         <input type="text" id="newItemStock" class="form-control" placeholder="Örn: 8 Adet">
                     </div>
                     <div class="form-group" id="specsGroup">
-                        <label>Detay Özellikler (Örn: İŞLEMCİ: i5&#10;RAM: 16 GB)</label>
+                        <label>Detay Özellikler</label>
                         <textarea id="newEqSpecs" class="form-control" style="height: 70px; resize: none;" placeholder="İŞLEMCİ: i5&#10;RAM: 16 GB"></textarea>
                     </div>
                     <div class="form-group" id="mainImgGroup">
                         <label id="mainImgLabel">Görsel Seç</label>
                         <input type="file" id="newItemImage" class="form-control" accept="image/*">
                     </div>
-                    <button onclick="uploadNewRecord()" id="uploadBtn" class="btn-gold" style="width: 100%; margin-top: 5px;">
+                    <button type="button" onclick="uploadNewRecord()" id="uploadBtn" class="btn-gold" style="width: 100%; margin-top: 5px;">
                         <i class="fa-solid fa-cloud-arrow-up"></i> Seçilen Alana Ekle
                     </button>
                 </div>
@@ -1889,14 +1821,13 @@
                         <label><i class="fa-solid fa-cloud" style="color:var(--gold-primary);"></i> Cloudflare Worker Twitch URL</label>
                         <input type="text" id="twitchWorkerUrlInput" class="form-control" placeholder="https://senin-worker.workers.dev">
                     </div>
-                    <button onclick="saveApiKeys()" class="btn-gold" style="width: 100%; margin-top: 5px;">
+                    <button type="button" onclick="saveApiKeys()" class="btn-gold" style="width: 100%; margin-top: 5px;">
                         <i class="fa-solid fa-save"></i> API Bilgilerini Kaydet
                     </button>
                 </div>
             </div>
         </div>
 
-        <!-- İSTATİSTİK SAYACI -->
         <div class="stats-container">
             <div class="stat-card">
                 <i class="fa-solid fa-users"></i>
@@ -1905,22 +1836,19 @@
             </div>
         </div>
 
-        <!-- OYUN SEÇİM SEKMESİ -->
         <div class="game-tabs-container">
-            <button onclick="switchGame('knight')" id="knightTabBtn" class="game-tab-btn active">
+            <button type="button" onclick="switchGame('knight')" id="knightTabBtn" class="game-tab-btn active">
                 <img id="knightTabImg" src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=100&auto=format&fit=crop" class="game-tab-img" alt="Knight Online">
                 <span class="game-tab-title">Knight Online</span>
             </button>
-            <button onclick="switchGame('rise')" id="riseTabBtn" class="game-tab-btn">
+            <button type="button" onclick="switchGame('rise')" id="riseTabBtn" class="game-tab-btn">
                 <img id="riseTabImg" src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=100&auto=format&fit=crop" class="game-tab-img" alt="Rise Online">
                 <span class="game-tab-title">Rise Online</span>
             </button>
         </div>
 
-
         <div id="secPazar" class="portal-section hidden-section">
-
-            <a href="https://www.enucuzgb.com/rise-online/gb?d=1" target="_blank" class="gb-banner-btn">
+            <a href="https://www.enucuzgb.com/rise-online/gb?d=1" target="_blank" rel="noopener" class="gb-banner-btn">
                 <i class="fa-solid fa-coins" style="font-size: 1.2rem;"></i> GB FİYATLARI VE PİYASA TAKİBİ İÇİN TIKLAYIN
             </a>
 
@@ -1935,10 +1863,10 @@
             </div>
 
             <div class="wa-groups-grid">
-                <a href="https://wa.me/905393112169?text=Merhaba,%20Knight%20Online%20Yeni%20Server%20GB%20alım%20satımı%20için%20ulaşıyorum." target="_blank" class="btn-group-card">
+                <a href="https://wa.me/905393112169?text=Merhaba,%20Knight%20Online%20Yeni%20Server%20GB%20alım%20satımı%20için%20ulaşıyorum." target="_blank" rel="noopener" class="btn-group-card">
                     <i class="fa-brands fa-whatsapp" style="font-size: 1.2rem; color: #25d366;"></i> Knight Online Yeni Server
                 </a>
-                <a href="https://wa.me/905067718812?text=Merhaba,%20Rise%20Online%20Galantis%20GB%20alım%20satımı%20için%20ulaşıyorum." target="_blank" class="btn-group-card">
+                <a href="https://wa.me/905067718812?text=Merhaba,%20Rise%20Online%20Galantis%20GB%20alım%20satımı%20için%20ulaşıyorum." target="_blank" rel="noopener" class="btn-group-card">
                     <i class="fa-brands fa-whatsapp" style="font-size: 1.2rem; color: #25d366;"></i> Rise Online Galantis
                 </a>
             </div>
@@ -1985,13 +1913,12 @@
 
             <div class="offer-section">
                 <textarea id="offerText" class="offer-textarea" placeholder="Örn: Mythril Pad +1 (Reverse), Blue Dragon Necklace +2..."></textarea>
-                <button onclick="sendOffer()" class="btn-whatsapp" style="max-width: 100%;">
+                <button type="button" onclick="sendOffer()" class="btn-whatsapp" style="max-width: 100%;">
                     <i class="fa-brands fa-whatsapp"></i> TEKLİF AL / SİPARİŞ VER
                 </button>
             </div>
         </div>
 
-        <!-- 3. FARM NOTLARI BÖLÜMÜ (MUSA RÜZGAR HESAP KİTAP + ÜYE OTO KAYIT) -->
         <div id="secFarm" class="portal-section hidden-section">
             <div class="section-divider">
                 <div class="section-divider-inner">
@@ -2022,7 +1949,6 @@
                     </div>
                 </div>
 
-                <!-- 1. MODÜL: GB HAVUZU -->
                 <div id="farmPaneGb" class="farm-module-pane active">
                     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
                         <span style="font-size:0.85rem; color:#94a3b8; font-style:italic;">
@@ -2109,7 +2035,6 @@
                     </div>
                 </div>
 
-                <!-- 2. MODÜL: İTEM PAZAR -->
                 <div id="farmPanePazar" class="farm-module-pane">
                     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
                         <span style="font-size:0.85rem; color:#94a3b8; font-style:italic;">
@@ -2220,7 +2145,6 @@
                     </div>
                 </div>
 
-                <!-- 3. MODÜL: EVIL WIZARD -->
                 <div id="farmPaneEvil" class="farm-module-pane">
                     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
                         <span style="font-size:0.85rem; color:#94a3b8; font-style:italic;">
@@ -2256,7 +2180,7 @@
                                 <input type="text" id="fEntryEvilGun" class="form-control" style="width:55px; display:inline-block;" value="1">
                             </label>
                             <label style="font-size:0.85rem; color:#cbd5e1;">Tarih:
-                                <input type="text" id="fEntryEvilTarih" class="form-control" style="width:110px; display:inline-block;" value="30.11.2026">
+                                <input type="text" id="fEntryEvilTarih" class="form-control" style="width:110px; display:inline-block;" value="10.12.2026">
                             </label>
                             <label style="font-size:0.85rem; color:#cbd5e1;">İtem:
                                 <select id="fComboEvilItem" class="form-control" style="width:145px; display:inline-block;">
@@ -2328,7 +2252,6 @@
             </div>
         </div>
 
-        <!-- 4. BİLGİSAYAR VE EKİPMANLAR BÖLÜMÜ -->
         <div id="secEquipments" class="portal-section hidden-section">
             <div class="section-divider">
                 <div class="section-divider-inner">
@@ -2364,7 +2287,6 @@
             <div class="equipments-grid" id="equipmentsContainer"></div>
         </div>
 
-        <!-- 4. WHATSAPP GRUPLARI -->
         <div id="secWhatsapp" class="portal-section hidden-section">
             <div class="section-divider">
                 <div class="section-divider-inner">
@@ -2381,7 +2303,6 @@
             </div>
         </div>
 
-        <!-- 5. YAYIN VE YOUTUBERLAR BÖLÜMÜ -->
         <div id="secStreamers" class="portal-section hidden-section">
             <div class="section-divider">
                 <div class="section-divider-inner">
@@ -2411,7 +2332,7 @@
             </div>
 
             <div class="yt-filter-box">
-                <button onclick="switchYtSort('popular')" id="btnYtSortPopular" class="yt-filter-btn active" style="flex:unset; width:100%;">
+                <button type="button" onclick="switchYtSort('popular')" id="btnYtSortPopular" class="yt-filter-btn active" style="flex:unset; width:100%;">
                     <i class="fa-solid fa-fire"></i> YouTuber Listesi (Abone Sıralı)
                 </button>
             </div>
@@ -2421,18 +2342,17 @@
             </div>
         </div>
 
-        <!-- 6. ÇEKİLİŞ VE ÇARK BÖLÜMÜ -->
         <div id="secGiveaway" class="portal-section hidden-section">
-            <button onclick="openGiveawayModal()" class="open-giveaway-trigger-btn">
+            <button type="button" onclick="openGiveawayModal()" class="open-giveaway-trigger-btn">
                 <i class="fa-solid fa-gift" style="font-size: 1.4rem;"></i> YOUTUBE ÇEKİLİŞ VE ÇARK ALANINI AÇ
             </button>
         </div>
     </div>
 
-    <!-- TEK HESAP / GİRİŞ / KAYIT OL MODALI (HEM ÜYELER HEM YÖNETİCİ İÇİN) -->
+    <!-- HESAP GİRİŞ & KAYIT MODALI -->
     <div id="accountModalOverlay" class="custom-modal-overlay">
         <div class="custom-modal-box">
-            <button onclick="closeAccountModal()" class="close-modal-btn"><i class="fa-solid fa-xmark"></i></button>
+            <button type="button" onclick="closeAccountModal()" class="close-modal-btn"><i class="fa-solid fa-xmark"></i></button>
             <div class="custom-modal-title" id="accountModalTitle">
                 <i class="fa-solid fa-shield-halved"></i> HESAP GİRİŞ & KAYIT
             </div>
@@ -2464,7 +2384,7 @@
     <!-- EVIL GÜN DETAY MODALI -->
     <div id="evilDetailModalOverlay" class="custom-modal-overlay">
         <div class="custom-modal-box" style="max-width: 680px;">
-            <button onclick="closeEvilDetailModal()" class="close-modal-btn"><i class="fa-solid fa-xmark"></i></button>
+            <button type="button" onclick="closeEvilDetailModal()" class="close-modal-btn"><i class="fa-solid fa-xmark"></i></button>
             <div class="custom-modal-title" id="evilDetailTitle">GÜN DETAY RAPORU</div>
             <div id="evilDetailSummary" style="font-size:0.88rem; color:#f5b041; font-weight:700;"></div>
             <div class="farm-table-wrap" style="max-height:280px; overflow-y:auto;">
@@ -2481,14 +2401,14 @@
                     <tbody id="evilDetailBody"></tbody>
                 </table>
             </div>
-            <button onclick="closeEvilDetailModal()" class="btn-gold" style="width:100%;">Kapat</button>
+            <button type="button" onclick="closeEvilDetailModal()" class="btn-gold" style="width:100%;">Kapat</button>
         </div>
     </div>
 
-    <!-- MODALLAR (ÇARK & ALERT) -->
+    <!-- ÇEKİLİŞ & ÇARK MODALI -->
     <div id="giveawayModalOverlay" class="custom-modal-overlay">
         <div class="giveaway-card">
-            <button onclick="closeGiveawayModal()" class="close-modal-btn"><i class="fa-solid fa-xmark"></i></button>
+            <button type="button" onclick="closeGiveawayModal()" class="close-modal-btn"><i class="fa-solid fa-xmark"></i></button>
 
             <div class="giveaway-header">
                 <h2><i class="fa-solid fa-dharmachakra" style="color: var(--gold-primary);"></i> CANLI ÇEKİLİŞ & ŞANS ÇARKI ALANI</h2>
@@ -2496,10 +2416,10 @@
             </div>
 
             <div class="tab-toggle-box">
-                <button onclick="switchGiveawayMethod('link')" id="btnMethodLink" class="tab-toggle-btn active">
+                <button type="button" onclick="switchGiveawayMethod('link')" id="btnMethodLink" class="tab-toggle-btn active">
                     <i class="fa-brands fa-youtube" style="color: var(--youtube-color);"></i> YouTube Çekilişi
                 </button>
-                <button onclick="switchGiveawayMethod('manual')" id="btnMethodManual" class="tab-toggle-btn">
+                <button type="button" onclick="switchGiveawayMethod('manual')" id="btnMethodManual" class="tab-toggle-btn">
                     <i class="fa-brands fa-twitch" style="color: var(--twitch-color);"></i> Twitch Çarkı
                 </button>
             </div>
@@ -2511,7 +2431,7 @@
                             <label style="font-size:0.85rem; color:var(--gold-primary);"><i class="fa-brands fa-youtube"></i> YouTube Video Linki:</label>
                             <div class="giveaway-input-group">
                                 <input type="text" id="ytVideoUrl" class="form-control" placeholder="https://www.youtube.com/watch?v=XXXXXX">
-                                <button onclick="fetchYoutubeComments()" id="btnFetchComments" class="btn-gold" style="max-width: 150px; padding: 8px 12px; font-size: 0.85rem;">
+                                <button type="button" onclick="fetchYoutubeComments()" id="btnFetchComments" class="btn-gold" style="max-width: 150px; padding: 8px 12px; font-size: 0.85rem;">
                                     <i class="fa-solid fa-comments"></i> Yorum Çek
                                 </button>
                             </div>
@@ -2522,9 +2442,9 @@
                         <div class="form-group">
                             <label style="font-size:0.85rem; color:var(--gold-primary);"><i class="fa-brands fa-twitch" style="color: var(--twitch-color);"></i> Katılımcı Listesi (Her Satıra Bir İsim):</label>
                             <textarea id="manualCommentsText" class="form-control" style="height: 120px; resize: vertical;" placeholder="İzleyici1&#10;İzleyici2&#10;Moderatör&#10;Abone3"></textarea>
-                            
+
                             <div style="display: flex; gap: 8px; margin-top: 8px;">
-                                <button onclick="loadManualComments()" class="btn-gold" style="flex: 1; padding: 8px 12px; font-size: 0.85rem;">
+                                <button type="button" onclick="loadManualComments()" class="btn-gold" style="flex: 1; padding: 8px 12px; font-size: 0.85rem;">
                                     <i class="fa-solid fa-list-check"></i> Listeyi Yükle & Çarka Aktar
                                 </button>
                             </div>
@@ -2552,7 +2472,7 @@
                     <div id="participantsContainer" class="participants-box" style="display: none; margin-top: 10px;"></div>
 
                     <div style="display: flex; gap: 10px; margin-top: 15px;">
-                        <button onclick="startGiveawayDraw()" id="btnStartDraw" class="btn-gold" style="flex: 1; font-size: 1rem; padding: 12px;" disabled>
+                        <button type="button" onclick="startGiveawayDraw()" id="btnStartDraw" class="btn-gold" style="flex: 1; font-size: 1rem; padding: 12px;" disabled>
                             <i class="fa-solid fa-trophy"></i> LİSTEDEN ÇEKİLİŞ YAP
                         </button>
                     </div>
@@ -2562,7 +2482,7 @@
                     <div style="font-family: 'Cinzel', serif; font-weight: 700; color: var(--gold-primary); font-size: 0.95rem; margin-bottom: 5px;">
                         <i class="fa-solid fa-dharmachakra"></i> CANLI ŞANS ÇARKI
                     </div>
-                    
+
                     <div class="wheel-container">
                         <div class="wheel-pointer"></div>
                         <canvas id="luckyWheelCanvas" class="wheel-canvas" width="300" height="300"></canvas>
@@ -2570,7 +2490,7 @@
                     </div>
 
                     <div style="display: flex; gap: 8px; width: 100%; margin-top: 10px;">
-                        <button onclick="spinTheWheel()" id="btnSpinWheel" class="btn-gold" style="flex: 1; padding: 10px; font-size: 0.85rem;">
+                        <button type="button" onclick="spinTheWheel()" id="btnSpinWheel" class="btn-gold" style="flex: 1; padding: 10px; font-size: 0.85rem;">
                             <i class="fa-solid fa-play"></i> ÇARKI ÇEVİR
                         </button>
                     </div>
@@ -2590,7 +2510,7 @@
         <div class="custom-modal-box">
             <div class="custom-modal-title" id="customAlertTitle"><i class="fa-solid fa-circle-info"></i> BİLGİLENDİRME</div>
             <div class="custom-modal-msg" id="customAlertMsg">Mesaj içeriği</div>
-            <button onclick="closeCustomAlert()" class="btn-gold" style="width: 100%; margin-top: 10px; padding: 10px;">Tamam</button>
+            <button type="button" onclick="closeCustomAlert()" class="btn-gold" style="width: 100%; margin-top: 10px; padding: 10px;">Tamam</button>
         </div>
     </div>
 
@@ -2609,8 +2529,6 @@
         const db = firebase.firestore();
         const auth = firebase.auth();
 
-        // Tek yetkili yönetici hesabı: Firebase Authentication UID
-        // Firestore güvenlik kuralları da aynı UID ile korunmalıdır.
         const ADMIN_UID = "h6dkLUGyioWet1jszC07PrFawqG2";
 
         let currentMemberUser = null;
@@ -2631,7 +2549,6 @@
         let currentAngle = 0;
         let isSpinning = false;
 
-        // FARM NOTLARI / HESAP KİTAP STATE
         let farmState = {
             islemler: [],
             stok_itemler: [],
@@ -2650,6 +2567,7 @@
         let farmSecimMap = {};
 
         window.addEventListener('DOMContentLoaded', () => {
+            initHoverVideos();
             loadSettings();
             loadDataFromFirebase();
             loadStreamers();
@@ -2665,6 +2583,34 @@
                 }
             }, 300000);
         });
+
+        function initHoverVideos() {
+            const heroVid = document.querySelector('.mr-hero-banner-media');
+            if (heroVid && heroVid.tagName === 'VIDEO') {
+                heroVid.play().catch(() => {});
+            }
+
+            document.querySelectorAll('.mr-category-card').forEach(card => {
+                const vid = card.querySelector('.mr-hover-video');
+                if (!vid) return;
+
+                const startPlay = () => {
+                    card.classList.add('is-playing');
+                    vid.play().catch(() => {});
+                };
+
+                const stopPlay = () => {
+                    card.classList.remove('is-playing');
+                    vid.pause();
+                    try { vid.currentTime = 0; } catch (e) {}
+                };
+
+                card.addEventListener('mouseenter', startPlay);
+                card.addEventListener('mouseleave', stopPlay);
+                card.addEventListener('pointerdown', startPlay);
+                card.addEventListener('pointercancel', stopPlay);
+            });
+        }
 
         function switchPortalTab(tabKey) {
             const secs = {
@@ -2689,6 +2635,7 @@
             Object.values(secs).forEach(section => section && section.classList.add('hidden-section'));
             if (homeShowcase) homeShowcase.classList.remove('mr-hero-hidden');
             if (homeCategories) homeCategories.classList.remove('mr-hero-hidden');
+
             const selected = secs[tabKey];
             if (selected) {
                 selected.classList.remove('hidden-section');
@@ -2895,13 +2842,8 @@
 
             currentMemberUser = user;
             let nick = user.email ? user.email.split('@')[0] : "Üye";
-
-            // Yönetici yetkisini users/{uid} belgesindeki role alanına
-            // bağımlı bırakma. UID eşleşmesi, Firestore Rules ile de doğrulanır.
             isAdminLoggedIn = user.uid === ADMIN_UID;
 
-            // Profil bilgisi sadece görünen kullanıcı adı içindir.
-            // Okuma izni yoksa yönetici yetkisi bundan etkilenmez.
             try {
                 const userDoc = await db.collection("users").doc(user.uid).get();
                 if (userDoc.exists) {
@@ -3478,7 +3420,7 @@
             }
             const tarih = document.getElementById('fEntryEvilTarih').value.trim();
             if (!tarih) {
-                showCustomAlert("Lütfen tarih girin (örnek: 30.11.2026).", "UYARI");
+                showCustomAlert("Lütfen tarih girin (örnek: 10.12.2026).", "UYARI");
                 return;
             }
 
@@ -3712,7 +3654,7 @@
 
             const totalSlices = wheelSlices.length;
             const sliceAngle = (2 * Math.PI) / totalSlices;
-            
+
             const winningIndex = Math.floor(Math.random() * totalSlices);
             const targetSliceCenterAngle = winningIndex * sliceAngle + sliceAngle / 2;
             const extraSpins = 4 + Math.floor(Math.random() * 3);
@@ -3741,9 +3683,10 @@
                     document.getElementById('wheelWinnerDisplay').innerHTML = `🎉 KAZANAN: <span style="color:var(--gold-primary); font-size:1.1rem;">${escapeHtml(winnerName)}</span>`;
 
                     finalParticipantsPool = finalParticipantsPool.filter(p => (typeof p === 'object' ? p.author : p) !== winnerName);
-                    
+
                     if (currentGiveawayMethod === 'manual') {
-                        document.getElementById('manualCommentsText').value = finalParticipantsPool.map(p => typeof p === 'object' ? p.author : p).join('\n');
+                        document.getElementById('manualCommentsText').value = finalParticipantsPool.map(p => typeof p === 'object' ? p.author : p).join('
+');
                     }
 
                     updateParticipantsUIAndPool();
@@ -3769,7 +3712,7 @@
             container.innerHTML = listHtml;
             container.style.display = finalParticipantsPool.length > 0 ? 'flex' : 'none';
             document.getElementById('giveawayStatus').innerHTML = `✅ Kalan Katılımcı: <b>${finalParticipantsPool.length} Kişi</b>`;
-            
+
             updateWheelData(finalParticipantsPool);
         }
 
@@ -3786,10 +3729,10 @@
         function safeUrl(url) {
             if (!url) return '#';
             const trimmed = String(url).trim();
-            if (trimmed.startsWith('http://') || trimmed.startsWith('https://')) {
+            if (trimmed.startsWith('http://') || trimmed.startsWith('https://') || trimmed.startsWith('data:image/')) {
                 return escapeHtml(trimmed);
             }
-            return '#';
+            return escapeHtml(trimmed);
         }
 
         function showCustomAlert(msg, title = "BİLGİLENDİRME") {
@@ -3816,13 +3759,13 @@
             document.querySelectorAll('.admin-nav-btn').forEach(el => el.classList.remove('active'));
 
             const targetTab = document.getElementById(tabId);
-            if(targetTab) targetTab.classList.add('active');
-            
-            if(tabId === 'tabLogo') document.getElementById('btnTabLogo').classList.add('active');
-            if(tabId === 'tabStreamer') document.getElementById('btnTabStreamer').classList.add('active');
-            if(tabId === 'tabStreamerManage') document.getElementById('btnTabStreamerManage').classList.add('active');
-            if(tabId === 'tabItem') document.getElementById('btnTabItem').classList.add('active');
-            if(tabId === 'tabApi') document.getElementById('btnTabApi').classList.add('active');
+            if (targetTab) targetTab.classList.add('active');
+
+            if (tabId === 'tabLogo') document.getElementById('btnTabLogo').classList.add('active');
+            if (tabId === 'tabStreamer') document.getElementById('btnTabStreamer').classList.add('active');
+            if (tabId === 'tabStreamerManage') document.getElementById('btnTabStreamerManage').classList.add('active');
+            if (tabId === 'tabItem') document.getElementById('btnTabItem').classList.add('active');
+            if (tabId === 'tabApi') document.getElementById('btnTabApi').classList.add('active');
         }
 
         function switchGame(gameKey) {
@@ -3879,7 +3822,7 @@
                 }).catch(() => {});
                 return;
             }
-            
+
             db.runTransaction((transaction) => {
                 return transaction.get(statsRef).then((doc) => {
                     let newCount = 1;
@@ -3937,7 +3880,7 @@
 
             const updateData = {};
             let processed = 0;
-            let totalToProcess = (knightFile ? 1 : 0) + (riseFile ? 1 : 0);
+            const totalToProcess = (knightFile ? 1 : 0) + (riseFile ? 1 : 0);
 
             const checkAndSave = () => {
                 processed++;
@@ -3952,7 +3895,7 @@
             if (knightFile) {
                 const r1 = new FileReader();
                 r1.readAsDataURL(knightFile);
-                r1.onload = function() {
+                r1.onload = function () {
                     updateData.knightImg = r1.result;
                     document.getElementById('knightTabImg').src = r1.result;
                     checkAndSave();
@@ -3962,7 +3905,7 @@
             if (riseFile) {
                 const r2 = new FileReader();
                 r2.readAsDataURL(riseFile);
-                r2.onload = function() {
+                r2.onload = function () {
                     updateData.riseImg = r2.result;
                     document.getElementById('riseTabImg').src = r2.result;
                     checkAndSave();
@@ -3998,17 +3941,16 @@
                         if (twData && twData.streams) {
                             twitchStatuses = twData.streams;
                         }
-                    } catch(e) { console.error("Cloudflare Worker Twitch hatası", e); }
+                    } catch (e) { console.error("Cloudflare Worker Twitch hatası", e); }
                 }
 
-                for (let data of globalStreamersData) {
+                for (const data of globalStreamersData) {
                     if (data.game === currentSelectedGame || data.game === 'both' || (!data.game && currentSelectedGame === 'knight')) {
-                        
                         let isLive = false;
                         let viewerCount = 0;
 
                         if (data.platform === 'twitch') {
-                            const lowerName = data.name.toLowerCase();
+                            const lowerName = (data.name || '').toLowerCase();
                             if (twitchStatuses[lowerName] !== undefined && twitchStatuses[lowerName] !== null) {
                                 const streamInfo = twitchStatuses[lowerName];
                                 if (typeof streamInfo === 'object') {
@@ -4038,16 +3980,15 @@
                     }
                 }
 
-                let onlineTwitch = twitchList.filter(s => s.isLive);
+                const onlineTwitch = twitchList.filter(s => s.isLive);
                 onlineTwitch.sort((a, b) => b.viewerCount - a.viewerCount);
-
                 youtubeList.sort((a, b) => b.followers - a.followers);
 
                 let twitchOnlineHtml = "";
                 onlineTwitch.forEach(data => {
                     twitchOnlineHtml += `
                         <div style="display: flex; flex-direction: column; align-items: center; gap: 4px;">
-                            <a href="${safeUrl(data.url)}" target="_blank" class="streamer-card twitch">
+                            <a href="${safeUrl(data.url)}" target="_blank" rel="noopener" class="streamer-card twitch">
                                 <div class="streamer-avatar-frame" style="border: 2px solid #25d366; box-shadow: 0 0 15px #25d366;">
                                     <img src="${safeUrl(data.imageUrl)}" alt="${escapeHtml(data.name)}" class="streamer-avatar">
                                     <div class="platform-badge twitch-badge">
@@ -4065,7 +4006,7 @@
                 youtubeList.forEach(data => {
                     youtubeHtml += `
                         <div style="display: flex; flex-direction: column; align-items: center; gap: 4px;">
-                            <a href="${safeUrl(data.url)}" target="_blank" class="streamer-card youtube">
+                            <a href="${safeUrl(data.url)}" target="_blank" rel="noopener" class="streamer-card youtube">
                                 <div class="streamer-avatar-frame">
                                     <img src="${safeUrl(data.imageUrl)}" alt="${escapeHtml(data.name)}" class="streamer-avatar">
                                     <div class="platform-badge youtube-badge">
@@ -4095,15 +4036,15 @@
                         <div class="admin-streamer-info">
                             <img src="${safeUrl(s.imageUrl)}" alt="${escapeHtml(s.name)}">
                             <div>
-                                <strong>${escapeHtml(s.name)}</strong> 
+                                <strong>${escapeHtml(s.name)}</strong>
                                 <span class="status-pill ${s.platform === 'twitch' ? (s.isLive ? 'online' : 'offline') : 'online'}">
                                     ${s.platform === 'twitch' ? (s.isLive ? `🔴 CANLI (${s.viewerCount} İzleyici)` : '⚫ OFFLINE') : `▶️ YOUTUBE`}
                                 </span>
                             </div>
                         </div>
                         <div style="display:flex; gap:6px;">
-                            <button class="admin-edit-btn" data-id="${escapeHtml(s.id)}" data-name="${escapeHtml(s.name)}" data-url="${escapeHtml(s.url)}" data-followers="${escapeHtml(s.followers)}" style="display:inline-block;">Düzenle</button>
-                            <button class="admin-delete-btn" data-id="${escapeHtml(s.id)}" style="display:inline-block; background: #7f1d1d; color: #fca5a5; border: 1px solid #991b1b; padding:2px 6px; border-radius:4px; cursor:pointer;">Sil</button>
+                            <button type="button" class="admin-edit-btn" data-id="${escapeHtml(s.id)}" data-name="${escapeHtml(s.name)}" data-url="${escapeHtml(s.url)}" data-followers="${escapeHtml(s.followers)}" style="display:inline-block;">Düzenle</button>
+                            <button type="button" class="admin-delete-btn" data-id="${escapeHtml(s.id)}" style="display:inline-block; background: #7f1d1d; color: #fca5a5; border: 1px solid #991b1b; padding:2px 6px; border-radius:4px; cursor:pointer;">Sil</button>
                         </div>
                     </div>
                 `;
@@ -4223,14 +4164,14 @@
             const query = document.getElementById('searchInput').value.toLowerCase().trim();
             const sortChecked = document.getElementById('sortPriceCheck').checked;
 
-            let filteredItems = globalItemsData.filter(item => 
+            const filteredItems = globalItemsData.filter(item =>
                 (item.game === currentSelectedGame || item.game === 'both' || (!item.game && currentSelectedGame === 'knight')) &&
-                (item.title.toLowerCase().includes(query) || (item.price && item.price.toLowerCase().includes(query)))
+                ((item.title || '').toLowerCase().includes(query) || (item.price && item.price.toLowerCase().includes(query)))
             );
 
-            let filteredEq = globalEquipmentsData.filter(eq => 
+            const filteredEq = globalEquipmentsData.filter(eq =>
                 (eq.game === currentSelectedGame || eq.game === 'both' || (!eq.game && currentSelectedGame === 'knight')) &&
-                (eq.title.toLowerCase().includes(query) || (eq.specs && eq.specs.toLowerCase().includes(query)) || (eq.price && eq.price.toLowerCase().includes(query)))
+                ((eq.title || '').toLowerCase().includes(query) || (eq.specs && eq.specs.toLowerCase().includes(query)) || (eq.price && eq.price.toLowerCase().includes(query)))
             );
 
             if (sortChecked) {
@@ -4268,163 +4209,118 @@
         function createItemCard(item) {
             const cardEl = document.createElement('div');
             cardEl.className = 'item-card-container';
-
-            const escapedTitle = escapeHtml(item.title);
-            const escapedPrice = escapeHtml(item.price);
-            const escapedImage = safeUrl(item.imageUrl);
-            const waText = encodeURIComponent(`Merhaba MusaRUZGAR, ${item.title} ürününü satın almak istiyorum.`);
-
+            const waText = encodeURIComponent(`Merhaba, "${item.title || ''}" (${item.price || ''}) ilanı hakkında bilgi almak istiyorum.`);
             cardEl.innerHTML = `
                 <div class="item-img-box">
-                    <img src="${escapedImage}" alt="${escapedTitle}">
+                    <img src="${safeUrl(item.imageUrl)}" alt="${escapeHtml(item.title || '')}">
                 </div>
-                <div class="item-title">${escapedTitle}</div>
-                <div class="item-price">${escapedPrice}</div>
+                <div class="item-title">${escapeHtml(item.title || '')}</div>
+                <div class="item-price">${escapeHtml(item.price || 'Fiyat Sorunuz')}</div>
                 <div class="item-actions">
-                    <a href="https://wa.me/905393112169?text=${waText}" target="_blank" class="action-btn btn-wa">
-                        <i class="fa-brands fa-whatsapp"></i> WhatsApp ile Al
+                    <a href="https://wa.me/905393112169?text=${waText}" target="_blank" rel="noopener" class="action-btn btn-wa">
+                        <i class="fa-brands fa-whatsapp"></i> WhatsApp İletişim
                     </a>
-                    <a href="https://www.sonteklif.com" target="_blank" class="action-btn btn-st">
-                        <i class="fa-solid fa-shopping-cart"></i> SonTeklif İlanı
-                    </a>
-                    <a href="https://www.bynogame.com" target="_blank" class="action-btn btn-bng">
-                        <i class="fa-solid fa-store"></i> ByNoGame İlanı
-                    </a>
-                    <button class="action-btn btn-edit-action item-edit-btn" data-id="${escapeHtml(item.id)}" data-title="${escapedTitle}" data-price="${escapedPrice}" style="display: ${isAdminLoggedIn ? 'flex' : 'none'};">
-                        <i class="fa-solid fa-pen-to-square"></i> Düzenle
-                    </button>
-                    <button class="action-btn btn-delete item-delete-btn" data-id="${escapeHtml(item.id)}" style="display: ${isAdminLoggedIn ? 'flex' : 'none'};">
-                        <i class="fa-solid fa-trash"></i> İlanı Kaldır
-                    </button>
                 </div>
             `;
             return cardEl;
         }
 
-        document.addEventListener('click', (e) => {
-            if (!isAdminLoggedIn) return;
-            const editBtn = e.target.closest('.item-edit-btn');
-            const deleteBtn = e.target.closest('.item-delete-btn');
-            const eqEditBtn = e.target.closest('.eq-edit-btn');
-            const eqDeleteBtn = e.target.closest('.eq-delete-btn');
-
-            if (editBtn) {
-                editItem(editBtn.getAttribute('data-id'), editBtn.getAttribute('data-title'), editBtn.getAttribute('data-price'));
-            }
-            if (deleteBtn) {
-                deleteItem(deleteBtn.getAttribute('data-id'));
-            }
-            if (eqEditBtn) {
-                const id = eqEditBtn.getAttribute('data-id');
-                const eqObj = globalEquipmentsData.find(x => x.id === id);
-                if (eqObj) {
-                    editEquipment(eqObj.id, eqObj.title, eqObj.price || '', eqObj.stock || '', eqObj.specs || '');
-                }
-            }
-            if (eqDeleteBtn) {
-                deleteEquipment(eqDeleteBtn.getAttribute('data-id'));
-            }
-        });
-
         function renderEquipments(equipments) {
-            const compContainer = document.getElementById('computersContainer');
-            const tabletContainer = document.getElementById('tabletsContainer');
-            const eqContainer = document.getElementById('equipmentsContainer');
+            const compCont = document.getElementById('computersContainer');
+            const tabCont = document.getElementById('tabletsContainer');
+            const eqCont = document.getElementById('equipmentsContainer');
+            if (compCont) compCont.innerHTML = "";
+            if (tabCont) tabCont.innerHTML = "";
+            if (eqCont) eqCont.innerHTML = "";
 
-            compContainer.innerHTML = "";
-            tabletContainer.innerHTML = "";
-            eqContainer.innerHTML = "";
-
-            let comps = [];
-            let tablets = [];
-            let generalEqs = [];
-
-            equipments.forEach(eq => {
-                if (!eq.category || eq.category === 'computer') {
-                    comps.push(eq);
-                } else if (eq.category === 'tablet') {
-                    tablets.push(eq);
-                } else if (eq.category === 'equipment' || eq.category === 'computer_equipment') {
-                    generalEqs.push(eq);
-                }
+            (equipments || []).forEach(eq => {
+                const card = document.createElement('div');
+                card.className = 'eq-card-container';
+                card.innerHTML = `
+                    <div class="eq-card-inner">
+                        <div class="eq-card-front">
+                            <h3>${escapeHtml(eq.title || '')}</h3>
+                            <img src="${safeUrl(eq.imageUrl)}" alt="${escapeHtml(eq.title || '')}">
+                            <div class="front-eq-price">${escapeHtml(eq.price || '')}</div>
+                            ${eq.stock ? `<div class="item-stock">${escapeHtml(eq.stock)}</div>` : ''}
+                            <button type="button" class="btn-detail-toggle" onclick="this.closest('.eq-card-inner').classList.toggle('flipped')">Detay</button>
+                        </div>
+                        <div class="eq-card-back">
+                            <div class="eq-card-back-content">
+                                <h3>ÖZELLİKLER</h3>
+                                <div style="font-size:0.8rem; white-space:pre-line; width:100%;">${escapeHtml(eq.specs || 'Detay belirtilmedi.')}</div>
+                            </div>
+                            <button type="button" class="btn-detail-toggle" onclick="this.closest('.eq-card-inner').classList.toggle('flipped')">Geri</button>
+                        </div>
+                    </div>
+                `;
+                if (eq.category === 'computer' && compCont) compCont.appendChild(card);
+                else if (eq.category === 'tablet' && tabCont) tabCont.appendChild(card);
+                else if (eqCont) eqCont.appendChild(card);
             });
-
-            if (comps.length === 0) compContainer.innerHTML = '<div style="width: 100%; text-align:center; color:var(--text-muted); font-size:0.85rem;">Bilgisayar bulunamadı.</div>';
-            else comps.forEach((eq, idx) => compContainer.appendChild(createEqCard(eq, 'comp_' + idx)));
-
-            if (tablets.length === 0) tabletContainer.innerHTML = '<div style="width: 100%; text-align:center; color:var(--text-muted); font-size:0.85rem;">Tablet bulunamadı.</div>';
-            else tablets.forEach((eq, idx) => tabletContainer.appendChild(createEqCard(eq, 'tab_' + idx)));
-
-            if (generalEqs.length === 0) eqContainer.innerHTML = '<div style="width: 100%; text-align:center; color:var(--text-muted); font-size:0.85rem;">Ekipman bulunamadı.</div>';
-            else generalEqs.forEach((eq, idx) => eqContainer.appendChild(createEqCard(eq, 'geneq_' + idx)));
         }
 
-        function createEqCard(eq, indexKey) {
-            let specsHtml = '';
-            if (eq.specs) {
-                const lines = eq.specs.split('\n');
-                lines.forEach(line => {
-                    if (line.includes(':')) {
-                        const parts = line.split(':');
-                        specsHtml += `<li><span class="spec-label">${escapeHtml(parts[0].trim())}:</span><span class="spec-val">${escapeHtml(parts[1].trim())}</span></li>`;
-                    } else if (line.trim() !== '') {
-                        specsHtml += `<li><span class="spec-val" style="width:100%; text-align:center;">${escapeHtml(line.trim())}</span></li>`;
-                    }
+        function sendOffer() {
+            const txt = (document.getElementById('offerText')?.value || '').trim();
+            if (!txt) {
+                showCustomAlert('Lütfen sipariş veya teklif mesajını yazın.', 'UYARI');
+                return;
+            }
+            window.open(`https://wa.me/905393112169?text=${encodeURIComponent(txt)}`, '_blank', 'noopener');
+        }
+
+        function switchGiveawayMethod(method) {
+            currentGiveawayMethod = method;
+            document.getElementById('btnMethodLink').classList.toggle('active', method === 'link');
+            document.getElementById('btnMethodManual').classList.toggle('active', method === 'manual');
+            document.getElementById('methodLinkBox').style.display = method === 'link' ? 'block' : 'none';
+            document.getElementById('methodManualBox').style.display = method === 'manual' ? 'block' : 'none';
+        }
+
+        function loadManualComments() {
+            const lines = (document.getElementById('manualCommentsText')?.value || '')
+                .split('
+').map(s => s.trim()).filter(Boolean);
+            rawCommentsList = lines.map(name => ({ author: name, text: '' }));
+            processParticipantsList();
+        }
+
+        function processParticipantsList() {
+            const uniqueOnly = document.getElementById('uniqueUserCheck')?.checked;
+            let list = [...rawCommentsList];
+            if (uniqueOnly) {
+                const seen = new Set();
+                list = list.filter(item => {
+                    const key = String(item.author || '').toLowerCase();
+                    if (seen.has(key)) return false;
+                    seen.add(key);
+                    return true;
                 });
             }
-
-            const stockText = escapeHtml(eq.stock ? eq.stock : "1 Adet");
-            const innerId = `eqCardInner_${indexKey}`;
-            const escapedTitle = escapeHtml(eq.title);
-            const escapedPrice = escapeHtml(eq.price || '');
-            const escapedImage = safeUrl(eq.imageUrl);
-            const waText = encodeURIComponent(`Merhaba MusaRUZGAR, ${eq.title} ürününü satın almak istiyorum.`);
-
-            const eqCard = document.createElement('div');
-            eqCard.className = 'eq-card-container';
-            eqCard.innerHTML = `
-                <div class="eq-card-inner" id="${innerId}">
-                    <div class="eq-card-front">
-                        <h3>${escapedTitle}</h3>
-                        <img src="${escapedImage}" alt="${escapedTitle}">
-                        <div class="front-eq-price">${escapedPrice}</div>
-                        <div class="item-stock">Stok: ${stockText}</div>
-                        <button onclick="toggleCardFlip('${innerId}')" class="btn-detail-toggle">Ürün Detayı</button>
-                    </div>
-                    <div class="eq-card-back">
-                        <div class="eq-card-back-content">
-                            <h3>${escapedTitle} ÖZELLİKLERİ</h3>
-                            <ul class="eq-specs-list">${specsHtml || '<li style="color:var(--text-muted); font-size:0.75rem; text-align:center;">Özellik eklenmemiş.</li>'}</ul>
-                        </div>
-                        <div style="width: 100%; margin-top: auto;">
-                            <div class="item-price" style="margin-bottom: 4px; font-size: 0.9rem; text-align:center;">${escapedPrice}</div>
-                            <div class="item-stock" style="margin-bottom: 4px; text-align:center;">Stok: ${stockText}</div>
-                            <div class="item-actions">
-                                <a href="https://wa.me/905393112169?text=${waText}" target="_blank" class="action-btn btn-wa">
-                                    <i class="fa-brands fa-whatsapp"></i> WhatsApp ile Al
-                                </a>
-                            </div>
-                            <button onclick="toggleCardFlip('${innerId}')" class="action-btn" style="background: rgba(212,159,23,0.2); color:var(--gold-primary); margin-top: 4px; border:1px solid var(--gold-secondary);">
-                                <i class="fa-solid fa-arrow-rotate-left"></i> Geri Dön
-                            </button>
-                            <button class="action-btn btn-edit-action eq-edit-btn" data-id="${escapeHtml(eq.id)}" style="display: ${isAdminLoggedIn ? 'flex' : 'none'}; margin-top: 4px;">
-                                <i class="fa-solid fa-pen-to-square"></i> Düzenle
-                            </button>
-                            <button class="action-btn btn-delete eq-delete-btn" data-id="${escapeHtml(eq.id)}" style="display: ${isAdminLoggedIn ? 'flex' : 'none'}; margin-top: 2px;">
-                                <i class="fa-solid fa-trash"></i> Kaldır
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            `;
-            return eqCard;
+            finalParticipantsPool = list;
+            updateParticipantsUIAndPool();
+            const btnDraw = document.getElementById('btnStartDraw');
+            if (btnDraw) btnDraw.disabled = finalParticipantsPool.length === 0;
         }
 
-        function toggleCardFlip(innerId) {
-            const innerEl = document.getElementById(innerId);
-            if (innerEl) {
-                innerEl.classList.toggle('flipped');
+        function startGiveawayDraw() {
+            if (!finalParticipantsPool.length) {
+                showCustomAlert('Çekiliş için katılımcı listesi boş.', 'UYARI');
+                return;
             }
+            const idx = Math.floor(Math.random() * finalParticipantsPool.length);
+            const winner = finalParticipantsPool[idx];
+            const name = typeof winner === 'object' ? winner.author : winner;
+            document.getElementById('winnerDisplayBox').style.display = 'flex';
+            document.getElementById('winnerList').innerHTML = `<div class="participant-item"><strong>🏆 Kazanan:</strong> <span>${escapeHtml(name)}</span></div>`;
+        }
+
+        function fetchYoutubeComments() {
+            showCustomAlert('YouTube yorum çekme için API bağlantısı veya manuel liste kullanabilirsiniz.', 'BİLGİ');
+        }
+
+        function switchYtSort() {
+            renderStreamersWithApiCheck();
         }
 
         function uploadNewRecord() {
@@ -4435,282 +4331,38 @@
             const price = document.getElementById('newItemPrice').value.trim();
             const stock = document.getElementById('newItemStock').value.trim();
             const specs = document.getElementById('newEqSpecs').value.trim();
-            const mainFile = document.getElementById('newItemImage').files[0];
-            const uploadBtn = document.getElementById('uploadBtn');
+            const file = document.getElementById('newItemImage').files[0];
 
-            if (!title || !mainFile) {
-                showCustomAlert('Lütfen başlık yazın ve bir görsel seçin.', 'UYARI');
+            if (!title) {
+                showCustomAlert('Lütfen başlık girin.', 'UYARI');
                 return;
             }
 
-            uploadBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Yükleniyor...';
-            uploadBtn.disabled = true;
+            const saveDoc = (imageUrl) => {
+                const isEq = ['computer', 'tablet', 'equipment'].includes(category);
+                const col = isEq ? 'equipments' : 'items';
+                const payload = isEq
+                    ? { game, category, title, price, stock, specs, imageUrl, createdAt: firebase.firestore.FieldValue.serverTimestamp() }
+                    : { game, category, title, price, imageUrl, createdAt: firebase.firestore.FieldValue.serverTimestamp() };
 
-            const readerMain = new FileReader();
-            readerMain.readAsDataURL(mainFile);
-            readerMain.onload = function () {
-                const base64Main = readerMain.result;
-
-                if (category === 'own' || category === 'consignment') {
-                    db.collection("items").add({
-                        game, category, title, price, imageUrl: base64Main,
-                        createdAt: firebase.firestore.FieldValue.serverTimestamp()
-                    }).then(() => finishUpload()).catch(err => {
-                        showCustomAlert("Yükleme hatası: " + err.message, "HATA");
-                        uploadBtn.innerHTML = '<i class="fa-solid fa-cloud-arrow-up"></i> Seçilen Alana Ekle';
-                        uploadBtn.disabled = false;
-                    });
-                } else {
-                    db.collection("equipments").add({
-                        game, category, title, price, stock, specs, imageUrl: base64Main,
-                        createdAt: firebase.firestore.FieldValue.serverTimestamp()
-                    }).then(() => finishUpload()).catch(err => {
-                        showCustomAlert("Yükleme hatası: " + err.message, "HATA");
-                        uploadBtn.innerHTML = '<i class="fa-solid fa-cloud-arrow-up"></i> Seçilen Alana Ekle';
-                        uploadBtn.disabled = false;
-                    });
-                }
+                db.collection(col).add(payload).then(() => {
+                    showCustomAlert('Kayıt eklendi!', 'BAŞARILI');
+                    document.getElementById('newItemTitle').value = '';
+                    document.getElementById('newItemPrice').value = '';
+                    document.getElementById('newItemStock').value = '';
+                    document.getElementById('newEqSpecs').value = '';
+                    document.getElementById('newItemImage').value = '';
+                    loadDataFromFirebase();
+                }).catch(err => showCustomAlert('Hata: ' + err.message, 'HATA'));
             };
-        }
 
-        function finishUpload() {
-            showCustomAlert('Başarıyla eklendi!', 'BAŞARILI');
-            document.getElementById('newItemTitle').value = '';
-            document.getElementById('newItemPrice').value = '';
-            document.getElementById('newItemStock').value = '';
-            document.getElementById('newEqSpecs').value = '';
-            document.getElementById('newItemImage').value = '';
-            document.getElementById('uploadBtn').innerHTML = '<i class="fa-solid fa-cloud-arrow-up"></i> Seçilen Alana Ekle';
-            document.getElementById('uploadBtn').disabled = false;
-            loadDataFromFirebase();
-        }
-
-        function editItem(docId, oldTitle, oldPrice) {
-            if (!isAdminLoggedIn) return;
-            const newTitle = prompt("Yeni Başlık / İtem Adı:", oldTitle);
-            if (newTitle === null) return;
-            const newPrice = prompt("Yeni Fiyat:", oldPrice);
-            if (newPrice === null) return;
-
-            db.collection("items").doc(docId).update({
-                title: newTitle,
-                price: newPrice
-            }).then(() => {
-                showCustomAlert("İlan güncellendi!", "BAŞARILI");
-                loadDataFromFirebase();
-            }).catch(err => showCustomAlert("Hata: " + err.message, "HATA"));
-        }
-
-        function editEquipment(docId, oldTitle, oldPrice, oldStock, oldSpecs) {
-            if (!isAdminLoggedIn) return;
-            const newTitle = prompt("Yeni Başlık:", oldTitle);
-            if (newTitle === null) return;
-            const newPrice = prompt("Yeni Fiyat:", oldPrice);
-            if (newPrice === null) return;
-            const newStock = prompt("Yeni Stok Adedi:", oldStock);
-            if (newStock === null) return;
-            const newSpecs = prompt("Yeni Özellikler:", oldSpecs);
-            if (newSpecs === null) return;
-
-            db.collection("equipments").doc(docId).update({
-                title: newTitle,
-                price: newPrice,
-                stock: newStock,
-                specs: newSpecs
-            }).then(() => {
-                showCustomAlert("Bilgiler güncellendi!", "BAŞARILI");
-                loadDataFromFirebase();
-            }).catch(err => showCustomAlert("Hata: " + err.message, "HATA"));
-        }
-
-        function deleteItem(docId) {
-            if (!isAdminLoggedIn) return;
-            if (!confirm('İlanı silmek istediğinize emin misiniz?')) return;
-            db.collection("items").doc(docId).delete().then(() => loadDataFromFirebase()).catch(err => showCustomAlert("Hata: " + err.message, "HATA"));
-        }
-
-        function deleteEquipment(docId) {
-            if (!isAdminLoggedIn) return;
-            if (!confirm('Kaldırmak istediğinize emin misiniz?')) return;
-            db.collection("equipments").doc(docId).delete().then(() => loadDataFromFirebase()).catch(err => showCustomAlert("Hata: " + err.message, "HATA"));
-        }
-
-        function sendOffer() {
-            const offerMsg = document.getElementById('offerText').value.trim();
-            const phone = "905393112169";
-            
-            if (!offerMsg) {
-                showCustomAlert('Lütfen sipariş/teklif mesajınızı yazınız.', 'UYARI');
-                return;
-            }
-
-            const text = encodeURIComponent(`Merhaba MusaRUZGAR, teklif/sipariş mesajım (${currentSelectedGame === 'knight' ? 'Knight Online' : 'Rise Online'}): \n\n${offerMsg}`);
-            window.open(`https://wa.me/${phone}?text=${text}`, '_blank');
-        }
-
-        function switchGiveawayMethod(method) {
-            currentGiveawayMethod = method;
-            const linkBox = document.getElementById('methodLinkBox');
-            const manualBox = document.getElementById('methodManualBox');
-            const btnLink = document.getElementById('btnMethodLink');
-            const btnManual = document.getElementById('btnMethodManual');
-            const participantsContainer = document.getElementById('participantsContainer');
-
-            if (method === 'link') {
-                linkBox.style.display = 'block';
-                manualBox.style.display = 'none';
-                btnLink.classList.add('active');
-                btnManual.classList.remove('active');
-                if (finalParticipantsPool.length > 0) participantsContainer.style.display = 'flex';
+            if (file) {
+                const reader = new FileReader();
+                reader.readAsDataURL(file);
+                reader.onload = () => saveDoc(reader.result);
             } else {
-                linkBox.style.display = 'none';
-                manualBox.style.display = 'block';
-                btnLink.classList.remove('active');
-                btnManual.classList.add('active');
-                participantsContainer.style.display = 'none';
+                saveDoc('anasayfa.jpg');
             }
-        }
-
-        function extractVideoId(url) {
-            const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/;
-            const match = url.match(regExp);
-            return (match && match[2].length === 11) ? match[2] : null;
-        }
-
-        async function fetchYoutubeComments() {
-            const urlInput = document.getElementById('ytVideoUrl').value.trim();
-            const statusMsg = document.getElementById('giveawayStatus');
-            const btnFetch = document.getElementById('btnFetchComments');
-
-            if (!urlInput) {
-                showCustomAlert("Lütfen geçerli bir YouTube video linki yazın.", "UYARI");
-                return;
-            }
-
-            const videoId = extractVideoId(urlInput);
-            if (!videoId) {
-                showCustomAlert("YouTube Video ID'si bulunamadı. Lütfen geçerli bir link girin.", "UYARI");
-                return;
-            }
-
-            btnFetch.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Çekiliyor...';
-            btnFetch.disabled = true;
-            statusMsg.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Yorumlar toplanıyor...';
-
-            rawCommentsList = [];
-
-            try {
-                const workerUrl = `https://youtube-yorum-calisani.musaruzgar04.workers.dev/?videoId=${videoId}`;
-                const res = await fetch(workerUrl);
-                if (!res.ok) throw new Error("Yorum servisine erişilemedi.");
-                
-                const data = await res.json();
-                if (data.error) throw new Error(data.error);
-
-                if (data.comments && data.comments.length > 0) {
-                    data.comments.forEach(c => {
-                        rawCommentsList.push({
-                            author: c.author || "Kullanıcı",
-                            text: c.text || ""
-                        });
-                    });
-                } else {
-                    throw new Error("Yorum bulunamadı veya video yoruma kapalı.");
-                }
-
-                processParticipantsList();
-
-            } catch (err) {
-                console.error(err);
-                statusMsg.innerHTML = `<span style="color:#ef4444;">❌ Hata: ${escapeHtml(err.message)}</span>`;
-                showCustomAlert("Yorumlar çekilemedi.", "BİLGİ");
-            } finally {
-                btnFetch.innerHTML = '<i class="fa-solid fa-comments"></i> Yorum Çek';
-                btnFetch.disabled = false;
-            }
-        }
-
-        function loadManualComments() {
-            const text = document.getElementById('manualCommentsText').value.trim();
-
-            if (!text) {
-                showCustomAlert("Lütfen listeye en az bir isim yazın.", "UYARI");
-                return;
-            }
-
-            const lines = text.split('\n').map(l => l.trim()).filter(l => l.length > 0);
-            rawCommentsList = lines.map(line => ({
-                author: line,
-                text: "Manuel Liste Katılımcısı"
-            }));
-
-            processParticipantsList();
-            showCustomAlert("Liste yüklendi ve çarka aktarıldı!", "BAŞARILI");
-        }
-
-        function processParticipantsList() {
-            const isUnique = document.getElementById('uniqueUserCheck').checked;
-            const statusMsg = document.getElementById('giveawayStatus');
-            const container = document.getElementById('participantsContainer');
-            const btnDraw = document.getElementById('btnStartDraw');
-
-            if (rawCommentsList.length === 0) return;
-
-            finalParticipantsPool = [];
-
-            if (isUnique) {
-                const uniqueAuthors = new Set();
-                rawCommentsList.forEach(c => {
-                    if (!uniqueAuthors.has(c.author)) {
-                        uniqueAuthors.add(c.author);
-                        finalParticipantsPool.push(c);
-                    }
-                });
-            } else {
-                finalParticipantsPool = [...rawCommentsList];
-            }
-
-            statusMsg.innerHTML = `✅ Katılımcı Listesi Yüklendi: <b>${finalParticipantsPool.length} Kişi/Hak</b>`;
-
-            let listHtml = "";
-            finalParticipantsPool.forEach((p, idx) => {
-                listHtml += `
-                    <div class="participant-item">
-                        <span><strong>${idx + 1}.</strong> ${escapeHtml(p.author)}</span>
-                        <span class="comment-text">${escapeHtml(p.text)}</span>
-                    </div>
-                `;
-            });
-            container.innerHTML = listHtml;
-            container.style.display = 'flex';
-
-            btnDraw.disabled = false;
-            updateWheelData(finalParticipantsPool);
-        }
-
-        function startGiveawayDraw() {
-            const durationSec = parseInt(document.getElementById('drawDurationSec').value) || 4;
-            const statusMsg = document.getElementById('giveawayStatus');
-            const winnerBox = document.getElementById('winnerDisplayBox');
-            const winnerListEl = document.getElementById('winnerList');
-            const btnDraw = document.getElementById('btnStartDraw');
-
-            if (finalParticipantsPool.length === 0) {
-                showCustomAlert("Çekiliş yapılacak katılımcı listesi boş!", "UYARI");
-                return;
-            }
-
-            btnDraw.disabled = true;
-            winnerBox.style.display = 'none';
-            winnerListEl.innerHTML = "";
-
-            statusMsg.innerHTML = `<i class="fa-solid fa-spinner fa-spin" style="color:var(--gold-primary);"></i> Çark dönüyor...`;
-            
-            spinTheWheel();
-
-            setTimeout(() => {
-                btnDraw.disabled = false;
-            }, durationSec * 1000 + 500);
         }
     </script>
 </body>
