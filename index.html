@@ -949,6 +949,7 @@
             width: 80px;
             height: 80px;
             border-radius: 10px;
+            border: none;
             background: #08070a;
             display: flex;
             align-items: center;
@@ -1012,6 +1013,13 @@
 
         .btn-wa { background: #25d366; color: #000; }
         .btn-wa:hover { background: #1eb855; }
+        .btn-st { background: #e67e22; color: #fff; }
+        .btn-st:hover { background: #d35400; }
+        .btn-bng { background: #e74c3c; color: #fff; }
+        .btn-bng:hover { background: #c0392b; }
+
+        .btn-edit-action { background: #1d4ed8; color: #fff; display: none; }
+        .btn-delete { background: #7f1d1d; color: #fca5a5; border: 1px solid #991b1b; display: none; }
 
         .eq-card-container {
             background-color: transparent;
@@ -1080,6 +1088,7 @@
             border-radius: 8px;
             background: #000;
             padding: 2px;
+            border: none;
         }
 
         .eq-card-front .front-eq-price {
@@ -1145,6 +1154,26 @@
             text-align: center;
             font-family: 'Cinzel', serif;
         }
+
+        .eq-specs-list {
+            list-style: none;
+            width: 100%;
+            font-size: 0.8rem;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .eq-specs-list li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px dashed rgba(243, 195, 68, 0.3);
+            padding-bottom: 2px;
+        }
+
+        .eq-specs-list span.spec-label { color: #94a3b8; font-weight: 700; font-size: 0.7rem; }
+        .eq-specs-list span.spec-val { color: #ffffff; font-weight: 800; font-size: 0.75rem; }
 
         .admin-panel {
             display: none;
@@ -1586,7 +1615,7 @@
             cursor: pointer;
         }
 
-        /* MUSA RUZGAR - ANA SAYFA VITRINI VE VIDEO KARTLARI */
+        /* MUSA RUZGAR - 1. DOSYADAN ANA SAYFA VITRINI VE VIDEO KARTLARI */
         .mr-home-hero{width:100%;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(280px,.72fr);gap:18px;align-items:stretch;margin:2px 0 4px;}
         .mr-hero-main{position:relative;isolation:isolate;overflow:hidden;min-height:390px;border:1.5px solid rgba(243,195,68,.75);border-radius:20px;background:#0c0b10;box-shadow:0 12px 34px rgba(0,0,0,.55),0 0 22px rgba(243,195,68,.16);display:flex;align-items:flex-end;justify-content:flex-start;padding:24px;}
         .mr-hero-banner-media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:-1;pointer-events:none;}
@@ -1738,7 +1767,7 @@
                         </select>
                     </div>
                     <div class="form-group">
-                        <label>Yayıncı / Kanal Adı</label>
+                        <label>Yayıncı / Kanal Adı (Twitch için kullanıcı adı, YouTube için Kanal Kimliği / Adı)</label>
                         <input type="text" id="newStreamerName" class="form-control" placeholder="Örn: milchmann veya UCxxxxxx">
                     </div>
                     <div class="form-group">
@@ -1802,7 +1831,7 @@
                         <input type="text" id="newItemStock" class="form-control" placeholder="Örn: 8 Adet">
                     </div>
                     <div class="form-group" id="specsGroup">
-                        <label>Detay Özellikler</label>
+                        <label>Detay Özellikler (Örn: İŞLEMCİ: i5&#10;RAM: 16 GB)</label>
                         <textarea id="newEqSpecs" class="form-control" style="height: 70px; resize: none;" placeholder="İŞLEMCİ: i5&#10;RAM: 16 GB"></textarea>
                     </div>
                     <div class="form-group" id="mainImgGroup">
@@ -1827,6 +1856,7 @@
             </div>
         </div>
 
+        <!-- İSTATİSTİK SAYACI -->
         <div class="stats-container">
             <div class="stat-card">
                 <i class="fa-solid fa-users"></i>
@@ -1835,6 +1865,7 @@
             </div>
         </div>
 
+        <!-- OYUN SEÇİM SEKMESİ -->
         <div class="game-tabs-container">
             <button type="button" onclick="switchGame('knight')" id="knightTabBtn" class="game-tab-btn active">
                 <img id="knightTabImg" src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=100&auto=format&fit=crop" class="game-tab-img" alt="Knight Online">
@@ -1846,6 +1877,7 @@
             </button>
         </div>
 
+        <!-- 1. PAZAR ALANI BÖLÜMÜ -->
         <div id="secPazar" class="portal-section hidden-section">
             <a href="https://www.enucuzgb.com/rise-online/gb?d=1" target="_blank" rel="noopener" class="gb-banner-btn">
                 <i class="fa-solid fa-coins" style="font-size: 1.2rem;"></i> GB FİYATLARI VE PİYASA TAKİBİ İÇİN TIKLAYIN
@@ -1918,6 +1950,7 @@
             </div>
         </div>
 
+        <!-- 3. FARM NOTLARI BÖLÜMÜ -->
         <div id="secFarm" class="portal-section hidden-section">
             <div class="section-divider">
                 <div class="section-divider-inner">
@@ -1948,6 +1981,7 @@
                     </div>
                 </div>
 
+                <!-- 1. MODÜL: GB HAVUZU -->
                 <div id="farmPaneGb" class="farm-module-pane active">
                     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
                         <span style="font-size:0.85rem; color:#94a3b8; font-style:italic;">
@@ -2034,6 +2068,7 @@
                     </div>
                 </div>
 
+                <!-- 2. MODÜL: İTEM PAZAR -->
                 <div id="farmPanePazar" class="farm-module-pane">
                     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
                         <span style="font-size:0.85rem; color:#94a3b8; font-style:italic;">
@@ -2144,6 +2179,7 @@
                     </div>
                 </div>
 
+                <!-- 3. MODÜL: EVIL WIZARD -->
                 <div id="farmPaneEvil" class="farm-module-pane">
                     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
                         <span style="font-size:0.85rem; color:#94a3b8; font-style:italic;">
@@ -2251,6 +2287,7 @@
             </div>
         </div>
 
+        <!-- 2. BİLGİSAYAR VE EKİPMANLAR BÖLÜMÜ -->
         <div id="secEquipments" class="portal-section hidden-section">
             <div class="section-divider">
                 <div class="section-divider-inner">
@@ -2286,6 +2323,7 @@
             <div class="equipments-grid" id="equipmentsContainer"></div>
         </div>
 
+        <!-- 4. WHATSAPP GRUPLARI -->
         <div id="secWhatsapp" class="portal-section hidden-section">
             <div class="section-divider">
                 <div class="section-divider-inner">
@@ -2302,6 +2340,7 @@
             </div>
         </div>
 
+        <!-- 5. YAYIN VE YOUTUBERLAR BÖLÜMÜ -->
         <div id="secStreamers" class="portal-section hidden-section">
             <div class="section-divider">
                 <div class="section-divider-inner">
@@ -2341,6 +2380,7 @@
             </div>
         </div>
 
+        <!-- 6. ÇEKİLİŞ VE ÇARK BÖLÜMÜ -->
         <div id="secGiveaway" class="portal-section hidden-section">
             <button type="button" onclick="openGiveawayModal()" class="open-giveaway-trigger-btn">
                 <i class="fa-solid fa-gift" style="font-size: 1.4rem;"></i> YOUTUBE ÇEKİLİŞ VE ÇARK ALANINI AÇ
@@ -3675,25 +3715,67 @@
                 } else {
                     currentAngle = finalAngle;
                     drawWheel(wheelSlices);
-
-                    const winnerName = wheelSlices[winningIndex];
-                    document.getElementById('wheelWinnerDisplay').innerText = `KAZANAN: ${winnerName}`;
-
                     isSpinning = false;
                     document.getElementById('btnSpinWheel').disabled = false;
+
+                    const winnerName = wheelSlices[winningIndex];
+                    document.getElementById('wheelWinnerDisplay').innerHTML = `🎉 KAZANAN: <span style="color:var(--gold-primary); font-size:1.1rem;">${escapeHtml(winnerName)}</span>`;
+
+                    finalParticipantsPool = finalParticipantsPool.filter(p => (typeof p === 'object' ? p.author : p) !== winnerName);
+
+                    if (currentGiveawayMethod === 'manual') {
+                        document.getElementById('manualCommentsText').value = finalParticipantsPool.map(p => typeof p === 'object' ? p.author : p).join('\n');
+                    }
+
+                    updateParticipantsUIAndPool();
                 }
             }
 
             requestAnimationFrame(animateSpin);
         }
 
-        auth.onAuthStateChanged(async (user) => {
-            await refreshUserAndRoleUI(user);
-        });
+        function updateParticipantsUIAndPool() {
+            const container = document.getElementById('participantsContainer');
+            let listHtml = "";
+            finalParticipantsPool.forEach((p, idx) => {
+                const authorName = typeof p === 'object' ? p.author : p;
+                const commentText = typeof p === 'object' ? p.text : '';
+                listHtml += `
+                    <div class="participant-item">
+                        <span><strong>${idx + 1}.</strong> ${escapeHtml(authorName)}</span>
+                        <span class="comment-text">${escapeHtml(commentText)}</span>
+                    </div>
+                `;
+            });
+            container.innerHTML = listHtml;
+            container.style.display = finalParticipantsPool.length > 0 ? 'flex' : 'none';
+            document.getElementById('giveawayStatus').innerHTML = `✅ Kalan Katılımcı: <b>${finalParticipantsPool.length} Kişi</b>`;
+
+            updateWheelData(finalParticipantsPool);
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        function safeUrl(url) {
+            if (!url) return '#';
+            const trimmed = String(url).trim();
+            if (trimmed.startsWith('http://') || trimmed.startsWith('https://')) {
+                return escapeHtml(trimmed);
+            }
+            return '#';
+        }
 
         function showCustomAlert(msg, title = "BİLGİLENDİRME") {
-            document.getElementById('customAlertTitle').innerHTML = `<i class="fa-solid fa-circle-info"></i> ${title}`;
-            document.getElementById('customAlertMsg').innerHTML = msg;
+            document.getElementById('customAlertTitle').innerHTML = `<i class="fa-solid fa-bell"></i> ${escapeHtml(title)}`;
+            document.getElementById('customAlertMsg').innerText = msg;
             document.getElementById('customAlertOverlay').style.display = 'flex';
         }
 
@@ -3701,31 +3783,43 @@
             document.getElementById('customAlertOverlay').style.display = 'none';
         }
 
-        function escapeHtml(text) {
-            if (!text) return '';
-            const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' };
-            return String(text).replace(/[&<>"']/g, function(m) { return map[m]; });
+        function openGiveawayModal() {
+            document.getElementById('giveawayModalOverlay').style.display = 'flex';
+            setTimeout(() => { initWheelCanvas(); }, 100);
         }
 
-        function formatCompactNumber(num) {
-            if (!num || isNaN(num)) return '';
-            num = parseInt(num, 10);
-            if (num >= 1000000) return (num / 1000000).toFixed(1).replace('.', ',') + 'M';
-            if (num >= 1000) return (num / 1000).toFixed(1).replace('.', ',') + 'K';
-            return num.toString();
+        function closeGiveawayModal() {
+            document.getElementById('giveawayModalOverlay').style.display = 'none';
         }
 
-        function switchGame(game) {
-            currentSelectedGame = game;
-            const kBtn = document.getElementById('knightTabBtn');
-            const rBtn = document.getElementById('riseTabBtn');
+        function showAdminTab(tabId) {
+            document.querySelectorAll('.admin-tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.admin-nav-btn').forEach(el => el.classList.remove('active'));
 
-            if (game === 'knight') {
-                kBtn.classList.add('active');
-                rBtn.classList.remove('active');
+            const targetTab = document.getElementById(tabId);
+            if (targetTab) targetTab.classList.add('active');
+
+            if (tabId === 'tabLogo') document.getElementById('btnTabLogo').classList.add('active');
+            if (tabId === 'tabStreamer') document.getElementById('btnTabStreamer').classList.add('active');
+            if (tabId === 'tabStreamerManage') document.getElementById('btnTabStreamerManage').classList.add('active');
+            if (tabId === 'tabItem') document.getElementById('btnTabItem').classList.add('active');
+            if (tabId === 'tabApi') document.getElementById('btnTabApi').classList.add('active');
+        }
+
+        function switchGame(gameKey) {
+            currentSelectedGame = gameKey;
+            document.getElementById('knightTabBtn').classList.toggle('active', gameKey === 'knight');
+            document.getElementById('riseTabBtn').classList.toggle('active', gameKey === 'rise');
+
+            const searchInput = document.getElementById('searchInput');
+            const offerText = document.getElementById('offerText');
+
+            if (gameKey === 'rise') {
+                searchInput.placeholder = "Örnek: Vixen +9";
+                offerText.placeholder = "Örn: 7 Rogue Radiant Set +2 Blue Dragon Ring...";
             } else {
-                rBtn.classList.add('active');
-                kBtn.classList.remove('active');
+                searchInput.placeholder = "Örnek: Raptor(+9)";
+                offerText.placeholder = "Örn: Mythril Pad +1 (Reverse), Blue Dragon Necklace +2...";
             }
 
             filterAndSortAll();
@@ -3738,811 +3832,896 @@
                 return;
             }
             const panel = document.getElementById('adminPanel');
-            panel.style.display = (panel.style.display === 'block') ? 'none' : 'block';
-        }
-
-        function showAdminTab(tabId) {
-            document.querySelectorAll('.admin-tab-content').forEach(el => el.classList.remove('active'));
-            document.querySelectorAll('.admin-nav-btn').forEach(el => el.classList.remove('active'));
-
-            document.getElementById(tabId).classList.add('active');
-
-            if (tabId === 'tabLogo') document.getElementById('btnTabLogo').classList.add('active');
-            if (tabId === 'tabStreamer') document.getElementById('btnTabStreamer').classList.add('active');
-            if (tabId === 'tabStreamerManage') {
-                document.getElementById('btnTabStreamerManage').classList.add('active');
-                renderAdminStreamersList();
+            if (panel) {
+                if (panel.style.display === 'block') {
+                    panel.style.display = 'none';
+                } else {
+                    panel.style.display = 'block';
+                    panel.scrollIntoView({ behavior: 'smooth' });
+                }
             }
-            if (tabId === 'tabItem') document.getElementById('btnTabItem').classList.add('active');
-            if (tabId === 'tabApi') document.getElementById('btnTabApi').classList.add('active');
         }
 
-        async function loadSettings() {
-            try {
-                const doc = await db.collection("settings").doc("portal").get();
+        auth.onAuthStateChanged(async (user) => {
+            await refreshUserAndRoleUI(user);
+            filterAndSortAll();
+            loadStreamers();
+        });
+
+        function incrementAndGetVisitorStats() {
+            const statsRef = db.collection("settings").doc("visitorStats");
+            const sessionKey = "musaruzgar_visited";
+
+            if (sessionStorage.getItem(sessionKey)) {
+                statsRef.get().then((doc) => {
+                    if (doc.exists) {
+                        document.getElementById('totalVisitsCount').innerText = (doc.data().totalVisits || 0).toLocaleString('tr-TR');
+                    }
+                }).catch(() => {});
+                return;
+            }
+
+            db.runTransaction((transaction) => {
+                return transaction.get(statsRef).then((doc) => {
+                    let newCount = 1;
+                    if (doc.exists) {
+                        newCount = (doc.data().totalVisits || 0) + 1;
+                    }
+                    transaction.set(statsRef, { totalVisits: newCount }, { merge: true });
+                    return newCount;
+                });
+            }).then((total) => {
+                sessionStorage.setItem(sessionKey, "true");
+                document.getElementById('totalVisitsCount').innerText = total.toLocaleString('tr-TR');
+            }).catch((error) => {
+                console.error("Ziyaretçi sayaç hatası:", error);
+                document.getElementById('totalVisitsCount').innerText = "1";
+            });
+        }
+
+        function loadSettings() {
+            db.collection("settings").doc("portalSettings").get().then((doc) => {
                 if (doc.exists) {
                     const data = doc.data();
                     if (data.knightImg) document.getElementById('knightTabImg').src = data.knightImg;
                     if (data.riseImg) document.getElementById('riseTabImg').src = data.riseImg;
                     if (data.twitchWorkerUrl) {
-                        storedTwitchWorkerUrl = data.twitchWorkerUrl.trim();
-                        document.getElementById('twitchWorkerUrlInput').value = storedTwitchWorkerUrl;
+                        storedTwitchWorkerUrl = data.twitchWorkerUrl;
+                        document.getElementById('twitchWorkerUrlInput').value = data.twitchWorkerUrl;
                     }
                 }
-            } catch (e) {
-                console.error("Ayarlar yüklenemedi:", e);
-            }
+            }).catch((error) => console.error("Ayarlar yükleme hatası:", error));
         }
 
-        async function saveApiKeys() {
-            if (!isAdminLoggedIn) {
-                showCustomAlert("Bu işlem için yetkili girişi gereklidir.", "YETKİ GEREKLİ");
-                return;
-            }
-            const wUrl = document.getElementById('twitchWorkerUrlInput').value.trim();
+        function saveApiKeys() {
+            if (!isAdminLoggedIn) return;
+            const twWorker = document.getElementById('twitchWorkerUrlInput').value.trim();
 
-            try {
-                await db.collection("settings").doc("portal").set({
-                    twitchWorkerUrl: wUrl
-                }, { merge: true });
-                storedTwitchWorkerUrl = wUrl;
-                showCustomAlert("Cloudflare Worker URL ayarları kaydedildi!", "BAŞARILI");
+            db.collection("settings").doc("portalSettings").set({
+                twitchWorkerUrl: twWorker
+            }, { merge: true }).then(() => {
+                storedTwitchWorkerUrl = twWorker;
+                showCustomAlert("API Ayarları başarıyla kaydedildi!", "BAŞARILI");
                 loadStreamers();
-            } catch (e) {
-                showCustomAlert("Kaydetme hatası: " + e.message, "HATA");
+            }).catch(err => showCustomAlert("Kayıt hatası: " + err.message, "HATA"));
+        }
+
+        function updateGameTabImages() {
+            if (!isAdminLoggedIn) return;
+            const knightFile = document.getElementById('knightImgFile').files[0];
+            const riseFile = document.getElementById('riseImgFile').files[0];
+
+            if (!knightFile && !riseFile) {
+                showCustomAlert('En az bir oyun görseli seçin.', 'UYARI');
+                return;
+            }
+
+            const updateData = {};
+            let processed = 0;
+            let totalToProcess = (knightFile ? 1 : 0) + (riseFile ? 1 : 0);
+
+            const checkAndSave = () => {
+                processed++;
+                if (processed === totalToProcess) {
+                    db.collection("settings").doc("portalSettings").set(updateData, { merge: true }).then(() => {
+                        showCustomAlert('Oyun buton görselleri güncellendi!', 'BAŞARILI');
+                        loadSettings();
+                    });
+                }
+            };
+
+            if (knightFile) {
+                const r1 = new FileReader();
+                r1.readAsDataURL(knightFile);
+                r1.onload = function() {
+                    updateData.knightImg = r1.result;
+                    document.getElementById('knightTabImg').src = r1.result;
+                    checkAndSave();
+                };
+            }
+
+            if (riseFile) {
+                const r2 = new FileReader();
+                r2.readAsDataURL(riseFile);
+                r2.onload = function() {
+                    updateData.riseImg = r2.result;
+                    document.getElementById('riseTabImg').src = r2.result;
+                    checkAndSave();
+                };
             }
         }
 
-        async function updateGameTabImages() {
-            if (!isAdminLoggedIn) {
-                showCustomAlert("Bu işlem için yetkili girişi gereklidir.", "YETKİ GEREKLİ");
-                return;
-            }
-            const kFile = document.getElementById('knightImgFile').files[0];
-            const rFile = document.getElementById('riseImgFile').files[0];
-            if (!kFile && !rFile) {
-                showCustomAlert("Lütfen en az bir görsel seçin.", "UYARI");
-                return;
-            }
+        function loadStreamers() {
+            db.collection("streamers").orderBy("createdAt", "desc").get().then((snapshot) => {
+                globalStreamersData = [];
+                snapshot.forEach(doc => {
+                    globalStreamersData.push({ id: doc.id, ...doc.data() });
+                });
+                renderStreamersWithApiCheck();
+            });
+        }
 
-            const btn = document.getElementById('uploadGameImgsBtn');
-            btn.disabled = true;
-            btn.innerText = "Yükleniyor...";
+        async function renderStreamersWithApiCheck() {
+            const twitchOnlineContainer = document.getElementById('twitchOnlineContainer');
+            const youtubeContainer = document.getElementById('youtubeContainer');
+            const adminStreamersList = document.getElementById('adminStreamersList');
+
+            let twitchList = [];
+            let youtubeList = [];
+            let allStreamersWithStatus = [];
 
             try {
-                const updateObj = {};
-                if (kFile) {
-                    const kBase64 = await toBase64(kFile);
-                    updateObj.knightImg = kBase64;
-                    document.getElementById('knightTabImg').src = kBase64;
+                let twitchStatuses = {};
+                if (storedTwitchWorkerUrl) {
+                    try {
+                        const twRes = await fetch(storedTwitchWorkerUrl);
+                        const twData = await twRes.json();
+                        if (twData && twData.streams) {
+                            twitchStatuses = twData.streams;
+                        }
+                    } catch(e) { console.error("Cloudflare Worker Twitch hatası", e); }
                 }
-                if (rFile) {
-                    const rBase64 = await toBase64(rFile);
-                    updateObj.riseImg = rBase64;
-                    document.getElementById('riseTabImg').src = rBase64;
+
+                for (let data of globalStreamersData) {
+                    if (data.game === currentSelectedGame || data.game === 'both' || (!data.game && currentSelectedGame === 'knight')) {
+                        let isLive = false;
+                        let viewerCount = 0;
+
+                        if (data.platform === 'twitch') {
+                            const lowerName = data.name.toLowerCase();
+                            if (twitchStatuses[lowerName] !== undefined && twitchStatuses[lowerName] !== null) {
+                                const streamInfo = twitchStatuses[lowerName];
+                                if (typeof streamInfo === 'object') {
+                                    isLive = streamInfo.isLive || false;
+                                    viewerCount = Number(streamInfo.viewerCount) || 0;
+                                } else if (typeof streamInfo === 'number') {
+                                    isLive = true;
+                                    viewerCount = streamInfo;
+                                }
+                            }
+                        }
+
+                        const streamerObj = {
+                            ...data,
+                            followers: parseInt(data.followers) || 0,
+                            viewerCount: viewerCount,
+                            isLive: isLive
+                        };
+
+                        allStreamersWithStatus.push(streamerObj);
+
+                        if (data.platform === 'twitch') {
+                            twitchList.push(streamerObj);
+                        } else if (data.platform === 'youtube') {
+                            youtubeList.push(streamerObj);
+                        }
+                    }
                 }
-                await db.collection("settings").doc("portal").set(updateObj, { merge: true });
-                showCustomAlert("Oyun görselleri güncellendi!", "BAŞARILI");
-            } catch (e) {
-                showCustomAlert("Hata: " + e.message, "HATA");
-            } finally {
-                btn.disabled = false;
-                btn.innerHTML = '<i class="fa-solid fa-upload"></i> Oyun Logolarını Güncelle';
+
+                let onlineTwitch = twitchList.filter(s => s.isLive);
+                onlineTwitch.sort((a, b) => b.viewerCount - a.viewerCount);
+
+                youtubeList.sort((a, b) => b.followers - a.followers);
+
+                let twitchOnlineHtml = "";
+                onlineTwitch.forEach(data => {
+                    twitchOnlineHtml += `
+                        <div style="display: flex; flex-direction: column; align-items: center; gap: 4px;">
+                            <a href="${safeUrl(data.url)}" target="_blank" rel="noopener" class="streamer-card twitch">
+                                <div class="streamer-avatar-frame" style="border: 2px solid #25d366; box-shadow: 0 0 15px #25d366;">
+                                    <img src="${safeUrl(data.imageUrl)}" alt="${escapeHtml(data.name)}" class="streamer-avatar">
+                                    <div class="platform-badge twitch-badge">
+                                        <i class="fa-brands fa-twitch"></i>
+                                    </div>
+                                </div>
+                                <div class="streamer-name">${escapeHtml(data.name)}</div>
+                            </a>
+                            <div class="viewer-count-badge"><i class="fa-solid fa-eye"></i> ${Number(data.viewerCount || 0).toLocaleString('tr-TR')} izleyici</div>
+                        </div>
+                    `;
+                });
+
+                let youtubeHtml = "";
+                youtubeList.forEach(data => {
+                    youtubeHtml += `
+                        <div style="display: flex; flex-direction: column; align-items: center; gap: 4px;">
+                            <a href="${safeUrl(data.url)}" target="_blank" rel="noopener" class="streamer-card youtube">
+                                <div class="streamer-avatar-frame">
+                                    <img src="${safeUrl(data.imageUrl)}" alt="${escapeHtml(data.name)}" class="streamer-avatar">
+                                    <div class="platform-badge youtube-badge">
+                                        <i class="fa-brands fa-youtube"></i>
+                                    </div>
+                                </div>
+                                <div class="streamer-name">${escapeHtml(data.name)}</div>
+                            </a>
+                            <div class="yt-sub-badge"><i class="fa-solid fa-users"></i> ${data.followers.toLocaleString('tr-TR')} Abone</div>
+                        </div>
+                    `;
+                });
+
+                twitchOnlineContainer.innerHTML = onlineTwitch.length > 0 ? twitchOnlineHtml : '<div style="color: var(--text-muted); font-size: 0.9rem;">Şu an aktif canlı yayında olan yayıncı yok.</div>';
+                youtubeContainer.innerHTML = youtubeList.length > 0 ? youtubeHtml : '<div style="color: var(--text-muted); font-size: 0.9rem;">Henüz YouTuber eklenmedi.</div>';
+
+            } catch (err) {
+                console.error("Render error:", err);
+                twitchOnlineContainer.innerHTML = '<div style="color: #ef4444; font-size: 0.9rem;">Yayınlar yüklenemedi.</div>';
+                youtubeContainer.innerHTML = '<div style="color: #ef4444; font-size: 0.9rem;">YouTuberlar yüklenemedi.</div>';
+            }
+
+            let adminListHtml = "";
+            allStreamersWithStatus.forEach(s => {
+                adminListHtml += `
+                    <div class="admin-streamer-item">
+                        <div class="admin-streamer-info">
+                            <img src="${safeUrl(s.imageUrl)}" alt="${escapeHtml(s.name)}">
+                            <div>
+                                <strong>${escapeHtml(s.name)}</strong>
+                                <span class="status-pill ${s.platform === 'twitch' ? (s.isLive ? 'online' : 'offline') : 'online'}">
+                                    ${s.platform === 'twitch' ? (s.isLive ? `🔴 CANLI (${s.viewerCount} İzleyici)` : '⚫ OFFLINE') : `▶️ YOUTUBE`}
+                                </span>
+                            </div>
+                        </div>
+                        <div style="display:flex; gap:6px;">
+                            <button type="button" class="admin-edit-btn" data-id="${escapeHtml(s.id)}" data-name="${escapeHtml(s.name)}" data-url="${escapeHtml(s.url)}" data-followers="${escapeHtml(s.followers)}" style="display:inline-block;">Düzenle</button>
+                            <button type="button" class="admin-delete-btn" data-id="${escapeHtml(s.id)}" style="display:inline-block; background: #7f1d1d; color: #fca5a5; border: 1px solid #991b1b; padding:2px 6px; border-radius:4px; cursor:pointer;">Sil</button>
+                        </div>
+                    </div>
+                `;
+            });
+            if (adminStreamersList) {
+                adminStreamersList.innerHTML = adminListHtml || '<div style="color:var(--text-muted); text-align:center;">Ekli yayıncı bulunmuyor.</div>';
             }
         }
 
-        async function uploadNewStreamer() {
-            if (!isAdminLoggedIn) {
-                showCustomAlert("Bu işlem için yetkili girişi gereklidir.", "YETKİ GEREKLİ");
-                return;
+        document.addEventListener('click', (e) => {
+            if (!isAdminLoggedIn) return;
+            if (e.target.classList.contains('admin-edit-btn')) {
+                const id = e.target.getAttribute('data-id');
+                const name = e.target.getAttribute('data-name');
+                const url = e.target.getAttribute('data-url');
+                const followers = e.target.getAttribute('data-followers');
+                editStreamer(id, name, url, followers);
             }
+            if (e.target.classList.contains('admin-delete-btn')) {
+                const id = e.target.getAttribute('data-id');
+                deleteStreamer(id);
+            }
+        });
+
+        function renderStreamers() {
+            renderStreamersWithApiCheck();
+        }
+
+        function uploadNewStreamer() {
+            if (!isAdminLoggedIn) return;
             const game = document.getElementById('newStreamerGame').value;
             const platform = document.getElementById('newStreamerPlatform').value;
             const name = document.getElementById('newStreamerName').value.trim();
             const url = document.getElementById('newStreamerUrl').value.trim();
-            const followers = parseInt(document.getElementById('newStreamerFollowers').value) || 0;
+            const followers = document.getElementById('newStreamerFollowers').value.trim() || "0";
             const imageUrlInput = document.getElementById('newStreamerImageUrl').value.trim();
-            const file = document.getElementById('newStreamerImage').files[0];
+            const imageFile = document.getElementById('newStreamerImage').files[0];
 
-            if (!name || !url) {
-                showCustomAlert("Lütfen yayıncı adı ve kanal linkini girin.", "UYARI");
+            if (!name || !url || (!imageUrlInput && !imageFile)) {
+                showCustomAlert('Lütfen bilgileri eksiksiz doldurun.', 'UYARI');
                 return;
             }
 
-            const btn = document.getElementById('uploadStreamerBtn');
-            btn.disabled = true;
-            btn.innerText = "Kaydediliyor...";
-
-            try {
-                let imageData = "https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=100&auto=format&fit=crop";
-                if (file) {
-                    imageData = await toBase64(file);
-                } else if (imageUrlInput) {
-                    imageData = imageUrlInput;
-                }
-
-                await db.collection("streamers").add({
-                    game: game,
-                    platform: platform,
-                    name: name,
-                    url: url,
-                    followers: followers,
-                    image: imageData,
-                    isLive: false,
-                    viewerCount: 0,
+            const saveStreamer = (finalImgUrl) => {
+                db.collection("streamers").add({
+                    game, platform, name, url, followers, imageUrl: finalImgUrl,
                     createdAt: firebase.firestore.FieldValue.serverTimestamp()
-                });
+                }).then(() => {
+                    showCustomAlert('Yayıncı eklendi!', 'BAŞARILI');
+                    document.getElementById('newStreamerName').value = '';
+                    document.getElementById('newStreamerUrl').value = '';
+                    document.getElementById('newStreamerFollowers').value = '';
+                    document.getElementById('newStreamerImageUrl').value = '';
+                    document.getElementById('newStreamerImage').value = '';
+                    loadStreamers();
+                }).catch(err => showCustomAlert("Hata: " + err.message, "HATA"));
+            };
 
-                document.getElementById('newStreamerName').value = "";
-                document.getElementById('newStreamerUrl').value = "";
-                document.getElementById('newStreamerFollowers').value = "";
-                document.getElementById('newStreamerImageUrl').value = "";
-                document.getElementById('newStreamerImage').value = "";
-
-                showCustomAlert(`${name} yayıncı listesine eklendi!`, "BAŞARILI");
-                loadStreamers();
-            } catch (e) {
-                showCustomAlert("Hata: " + e.message, "HATA");
-            } finally {
-                btn.disabled = false;
-                btn.innerHTML = '<i class="fa-solid fa-user-plus"></i> Yayıncıyı Kaydet';
-            }
-        }
-
-        async function loadStreamers() {
-            try {
-                const snapshot = await db.collection("streamers").get();
-                globalStreamersData = [];
-                snapshot.forEach(doc => {
-                    const data = doc.data();
-                    globalStreamersData.push({
-                        id: doc.id,
-                        game: data.game || "knight",
-                        platform: data.platform || "twitch",
-                        name: data.name || "Yayıncı",
-                        url: data.url || "#",
-                        followers: data.followers || 0,
-                        image: data.image || "https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=100&auto=format&fit=crop",
-                        isLive: Boolean(data.isLive),
-                        viewerCount: parseInt(data.viewerCount) || 0
-                    });
-                });
-
-                if (storedTwitchWorkerUrl) {
-                    const twitchUsers = globalStreamersData.filter(s => s.platform === 'twitch');
-                    if (twitchUsers.length > 0) {
-                        const logins = twitchUsers.map(u => {
-                            let uName = u.name.trim().toLowerCase();
-                            if (u.url && u.url.includes('twitch.tv/')) {
-                                const parts = u.url.split('twitch.tv/')[1].split('/')[0].split('?')[0];
-                                if (parts) uName = parts.toLowerCase();
-                            }
-                            return uName;
-                        }).filter(Boolean);
-
-                        if (logins.length > 0) {
-                            await fetchTwitchLiveViaWorker(logins);
-                        }
-                    }
-                }
-
-                renderStreamers();
-                if (isAdminLoggedIn) {
-                    renderAdminStreamersList();
-                }
-            } catch (e) {
-                console.error("Yayıncı listesi çekilemedi:", e);
-            }
-        }
-
-        async function fetchTwitchLiveViaWorker(userLogins) {
-            try {
-                const cleanUrl = storedTwitchWorkerUrl.endsWith('/') ? storedTwitchWorkerUrl.slice(0, -1) : storedTwitchWorkerUrl;
-                const response = await fetch(`${cleanUrl}/streams?users=${encodeURIComponent(userLogins.join(','))}`);
-                if (!response.ok) return;
-
-                const data = await response.json();
-                const liveStreamsMap = new Map();
-
-                if (data.streams && Array.isArray(data.streams)) {
-                    data.streams.forEach(st => {
-                        if (st.user_login) {
-                            liveStreamsMap.set(st.user_login.toLowerCase(), {
-                                viewer_count: st.viewer_count || 0
-                            });
-                        }
-                    });
-                }
-
-                globalStreamersData.forEach(s => {
-                    if (s.platform === 'twitch') {
-                        let uName = s.name.trim().toLowerCase();
-                        if (s.url && s.url.includes('twitch.tv/')) {
-                            const parts = s.url.split('twitch.tv/')[1].split('/')[0].split('?')[0];
-                            if (parts) uName = parts.toLowerCase();
-                        }
-
-                        if (liveStreamsMap.has(uName)) {
-                            const streamInfo = liveStreamsMap.get(uName);
-                            s.isLive = true;
-                            s.viewerCount = streamInfo.viewer_count;
-                        } else {
-                            s.isLive = false;
-                            s.viewerCount = 0;
-                        }
-                    }
-                });
-            } catch (err) {
-                console.warn("Worker Twitch API hatası:", err);
-            }
-        }
-
-        function switchYtSort() {
-            document.getElementById('btnYtSortPopular').classList.add('active');
-            renderStreamers();
-        }
-
-        function renderStreamers() {
-            const twitchOnlineContainer = document.getElementById('twitchOnlineContainer');
-            const youtubeContainer = document.getElementById('youtubeContainer');
-
-            twitchOnlineContainer.innerHTML = "";
-            youtubeContainer.innerHTML = "";
-
-            const gameStreamers = globalStreamersData.filter(s => s.game === currentSelectedGame || s.game === 'both');
-
-            let twitchLiveList = gameStreamers.filter(s => s.platform === 'twitch' && s.isLive);
-            let ytList = gameStreamers.filter(s => s.platform === 'youtube');
-
-            twitchLiveList.sort((a, b) => (parseInt(b.viewerCount) || 0) - (parseInt(a.viewerCount) || 0));
-            ytList.sort((a, b) => (parseInt(b.followers) || 0) - (parseInt(a.followers) || 0));
-
-            if (twitchLiveList.length === 0) {
-                twitchOnlineContainer.innerHTML = `<div style="color:var(--text-muted); font-size:0.9rem;">Şu an aktif Twitch yayını bulunmuyor.</div>`;
+            if (imageUrlInput) {
+                saveStreamer(imageUrlInput);
             } else {
-                twitchLiveList.forEach(s => {
-                    const card = document.createElement('a');
-                    card.href = s.url;
-                    card.target = "_blank";
-                    card.rel = "noopener";
-                    card.className = "streamer-card twitch";
-                    card.innerHTML = `
-                        <div class="streamer-avatar-frame">
-                            <img src="${escapeHtml(s.image)}" alt="${escapeHtml(s.name)}" class="streamer-avatar" onerror="this.src='https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=100&auto=format&fit=crop'">
-                        </div>
-                        <div class="platform-badge twitch-badge"><i class="fa-brands fa-twitch"></i></div>
-                        <div class="streamer-name">${escapeHtml(s.name)}</div>
-                        <div class="viewer-count-badge">${escapeHtml(formatCompactNumber(s.viewerCount))} İzleyici</div>
-                    `;
-                    twitchOnlineContainer.appendChild(card);
-                });
-            }
-
-            if (ytList.length === 0) {
-                youtubeContainer.innerHTML = `<div style="color:var(--text-muted); font-size:0.9rem;">Henüz YouTube içerik üreticisi eklenmedi.</div>`;
-            } else {
-                ytList.forEach(s => {
-                    const card = document.createElement('a');
-                    card.href = s.url;
-                    card.target = "_blank";
-                    card.rel = "noopener";
-                    card.className = "streamer-card youtube";
-                    const subLabel = s.followers ? `${formatCompactNumber(s.followers)} Abone` : 'YouTube';
-                    card.innerHTML = `
-                        <div class="streamer-avatar-frame">
-                            <img src="${escapeHtml(s.image)}" alt="${escapeHtml(s.name)}" class="streamer-avatar" onerror="this.src='https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=100&auto=format&fit=crop'">
-                        </div>
-                        <div class="platform-badge youtube-badge"><i class="fa-brands fa-youtube"></i></div>
-                        <div class="streamer-name">${escapeHtml(s.name)}</div>
-                        <div class="yt-sub-badge">${escapeHtml(subLabel)}</div>
-                    `;
-                    youtubeContainer.appendChild(card);
-                });
+                const reader = new FileReader();
+                reader.readAsDataURL(imageFile);
+                reader.onload = function () { saveStreamer(reader.result); };
             }
         }
 
-        function renderAdminStreamersList() {
-            const listEl = document.getElementById('adminStreamersList');
-            listEl.innerHTML = "";
+        function editStreamer(docId, oldName, oldUrl, oldFollowers) {
+            if (!isAdminLoggedIn) return;
+            const newName = prompt("Yayıncı Adını Güncelleyin:", oldName);
+            if (newName === null) return;
+            const newUrl = prompt("Kanal Linkini Güncelleyin:", oldUrl);
+            if (newUrl === null) return;
+            const newFollowers = prompt("Takipçi/Abone Sayısını Güncelleyin:", oldFollowers || "0");
+            if (newFollowers === null) return;
 
-            if (globalStreamersData.length === 0) {
-                listEl.innerHTML = `<div style="color:var(--text-muted); text-align:center;">Yayıncı bulunamadı.</div>`;
-                return;
-            }
-
-            globalStreamersData.forEach(s => {
-                const item = document.createElement('div');
-                item.className = "admin-streamer-item";
-                const statusBadge = s.platform === 'twitch'
-                    ? (s.isLive
-                        ? `<span class="status-pill online">CANLI (${formatCompactNumber(s.viewerCount)})</span>`
-                        : `<span class="status-pill offline">ÇEVRİMDIŞI</span>`)
-                    : `<span class="status-pill offline">${formatCompactNumber(s.followers) || 'YT'}</span>`;
-
-                item.innerHTML = `
-                    <div class="admin-streamer-info">
-                        <img src="${escapeHtml(s.image)}" alt="">
-                        <div>
-                            <div style="font-weight:bold;">${escapeHtml(s.name)} <span style="font-size:0.75rem; color:var(--gold-primary);">[${s.platform.toUpperCase()} - ${s.game.toUpperCase()}]</span></div>
-                            <div style="margin-top:2px;">${statusBadge}</div>
-                        </div>
-                    </div>
-                    <button type="button" onclick="deleteStreamer('${s.id}')" class="farm-mini-btn" style="background:#ef4444; color:#fff;">Sil</button>
-                `;
-                listEl.appendChild(item);
-            });
-        }
-
-        async function deleteStreamer(id) {
-            if (!isAdminLoggedIn) {
-                showCustomAlert("Bu işlem için yetkili girişi gereklidir.", "YETKİ GEREKLİ");
-                return;
-            }
-            try {
-                await db.collection("streamers").doc(id).delete();
-                showCustomAlert("Yayıncı silindi.", "BİLGİ");
+            db.collection("streamers").doc(docId).update({
+                name: newName,
+                url: newUrl,
+                followers: newFollowers
+            }).then(() => {
+                showCustomAlert("Yayıncı bilgileri güncellendi!", "BAŞARILI");
                 loadStreamers();
-            } catch (e) {
-                showCustomAlert("Silme hatası: " + e.message, "HATA");
-            }
+            }).catch(err => showCustomAlert("Hata: " + err.message, "HATA"));
         }
 
-        async function loadDataFromFirebase() {
-            try {
-                const itemsSnap = await db.collection("items").get();
+        function deleteStreamer(docId) {
+            if (!isAdminLoggedIn) return;
+            if (!confirm('Silmek istediğinize emin misiniz?')) return;
+            db.collection("streamers").doc(docId).delete().then(() => loadStreamers()).catch(err => showCustomAlert("Hata: " + err.message, "HATA"));
+        }
+
+        function loadDataFromFirebase() {
+            Promise.all([
+                db.collection("items").orderBy("createdAt", "desc").get(),
+                db.collection("equipments").orderBy("createdAt", "desc").get()
+            ]).then(([itemsSnap, eqSnap]) => {
                 globalItemsData = [];
-                itemsSnap.forEach(doc => {
-                    const data = doc.data();
-                    globalItemsData.push({
-                        id: doc.id,
-                        game: data.game || "knight",
-                        category: data.category || "own",
-                        title: data.title || "",
-                        price: data.price || "",
-                        image: data.image || ""
-                    });
-                });
+                itemsSnap.forEach(doc => globalItemsData.push({ id: doc.id, ...doc.data() }));
 
-                const eqSnap = await db.collection("equipments").get();
                 globalEquipmentsData = [];
-                eqSnap.forEach(doc => {
-                    const data = doc.data();
-                    globalEquipmentsData.push({
-                        id: doc.id,
-                        game: data.game || "knight",
-                        category: data.category || "equipment",
-                        title: data.title || "",
-                        price: data.price || "",
-                        stock: data.stock || "",
-                        specs: data.specs || "",
-                        image: data.image || ""
-                    });
-                });
+                eqSnap.forEach(doc => globalEquipmentsData.push({ id: doc.id, ...doc.data() }));
 
                 filterAndSortAll();
-            } catch (e) {
-                console.error("Veri çekilirken hata:", e);
-            }
+            }).catch(err => console.error("Veri çekme hatası:", err));
         }
 
-        function extractPriceNumber(priceStr) {
-            if (!priceStr) return 999999999;
-            const cleaned = priceStr.replace(/[^0-9,.]/g, '').replace(',', '.');
-            const num = parseFloat(cleaned);
-            return isNaN(num) ? 999999999 : num;
+        function parsePrice(priceStr) {
+            if (!priceStr) return 0;
+            let clean = priceStr.replace(/[^\d,.-]/g, '');
+            clean = clean.replace(/\./g, '').replace(',', '.');
+            const num = parseFloat(clean);
+            return isNaN(num) ? 0 : num;
         }
 
         function filterAndSortAll() {
-            const searchQuery = document.getElementById('searchInput').value.toLowerCase().trim();
-            const isSorted = document.getElementById('sortPriceCheck').checked;
+            const query = document.getElementById('searchInput').value.toLowerCase().trim();
+            const sortChecked = document.getElementById('sortPriceCheck').checked;
 
-            let filteredItems = globalItemsData.filter(item => {
-                const matchGame = (item.game === currentSelectedGame || item.game === 'both');
-                const matchSearch = item.title.toLowerCase().includes(searchQuery) || item.price.toLowerCase().includes(searchQuery);
-                return matchGame && matchSearch;
-            });
+            let filteredItems = globalItemsData.filter(item =>
+                (item.game === currentSelectedGame || item.game === 'both' || (!item.game && currentSelectedGame === 'knight')) &&
+                (item.title.toLowerCase().includes(query) || (item.price && item.price.toLowerCase().includes(query)))
+            );
 
-            if (isSorted) {
-                filteredItems.sort((a, b) => extractPriceNumber(a.price) - extractPriceNumber(b.price));
+            let filteredEq = globalEquipmentsData.filter(eq =>
+                (eq.game === currentSelectedGame || eq.game === 'both' || (!eq.game && currentSelectedGame === 'knight')) &&
+                (eq.title.toLowerCase().includes(query) || (eq.specs && eq.specs.toLowerCase().includes(query)) || (eq.price && eq.price.toLowerCase().includes(query)))
+            );
+
+            if (sortChecked) {
+                filteredItems.sort((a, b) => parsePrice(a.price) - parsePrice(b.price));
+                filteredEq.sort((a, b) => parsePrice(a.price) - parsePrice(b.price));
             }
 
-            renderFilteredItems(filteredItems);
-
-            let filteredEqs = globalEquipmentsData.filter(eq => {
-                const matchGame = (eq.game === currentSelectedGame || eq.game === 'both');
-                const matchSearch = eq.title.toLowerCase().includes(searchQuery) || eq.price.toLowerCase().includes(searchQuery) || eq.specs.toLowerCase().includes(searchQuery);
-                return matchGame && matchSearch;
-            });
-
-            if (isSorted) {
-                filteredEqs.sort((a, b) => extractPriceNumber(a.price) - extractPriceNumber(b.price));
-            }
-
-            renderFilteredEquipments(filteredEqs);
+            renderItems(filteredItems);
+            renderEquipments(filteredEq);
         }
 
-        function renderFilteredItems(itemsArray) {
-            const ownContainer = document.getElementById('itemsContainer');
-            const consContainer = document.getElementById('consignmentContainer');
-            ownContainer.innerHTML = "";
-            consContainer.innerHTML = "";
+        function renderItems(items) {
+            const itemsContainer = document.getElementById('itemsContainer');
+            const consignmentContainer = document.getElementById('consignmentContainer');
 
-            const ownItems = itemsArray.filter(i => i.category === 'own' || !i.category);
-            const consItems = itemsArray.filter(i => i.category === 'consignment');
+            itemsContainer.innerHTML = "";
+            consignmentContainer.innerHTML = "";
+
+            const ownItems = items.filter(i => !i.category || i.category === 'own');
+            const consignmentItems = items.filter(i => i.category === 'consignment');
 
             if (ownItems.length === 0) {
-                ownContainer.innerHTML = `<div style="color:var(--text-muted); font-size:0.9rem;">Aramanıza uygun eşya bulunamadı.</div>`;
+                itemsContainer.innerHTML = '<div style="width: 100%; text-align:center; color:var(--text-muted);">Elimde bulunan eşya yok.</div>';
             } else {
-                ownItems.forEach(item => {
-                    ownContainer.appendChild(createItemCard(item));
-                });
+                ownItems.forEach(item => itemsContainer.appendChild(createItemCard(item)));
             }
 
-            if (consItems.length === 0) {
-                consContainer.innerHTML = `<div style="color:var(--text-muted); font-size:0.9rem;">Konsinye eşya bulunamadı.</div>`;
+            if (consignmentItems.length === 0) {
+                consignmentContainer.innerHTML = '<div style="width: 100%; text-align:center; color:var(--text-muted);">Konsinye eşya bulunmuyor.</div>';
             } else {
-                consItems.forEach(item => {
-                    consContainer.appendChild(createItemCard(item));
-                });
+                consignmentItems.forEach(item => consignmentContainer.appendChild(createItemCard(item)));
             }
         }
 
         function createItemCard(item) {
-            const card = document.createElement('div');
-            card.className = "item-card-container";
+            const cardEl = document.createElement('div');
+            cardEl.className = 'item-card-container';
 
-            const waMessage = `Merhaba, *${item.title}* (${item.price}) ilanı için yazıyorum.`;
-            const waUrl = `https://wa.me/905393112169?text=${encodeURIComponent(waMessage)}`;
+            const escapedTitle = escapeHtml(item.title);
+            const escapedPrice = escapeHtml(item.price);
+            const escapedImage = safeUrl(item.imageUrl);
+            const waText = encodeURIComponent(`Merhaba MusaRUZGAR, ${item.title} ürününü satın almak istiyorum.`);
 
-            let adminDeleteHtml = "";
-            if (isAdminLoggedIn) {
-                adminDeleteHtml = `<button type="button" onclick="deleteRecord('items', '${item.id}')" class="farm-mini-btn" style="background:#ef4444; color:#fff; width:100%;">İlanı Sil</button>`;
-            }
-
-            card.innerHTML = `
+            cardEl.innerHTML = `
                 <div class="item-img-box">
-                    <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" onerror="this.src='https://via.placeholder.com/100x100/121016/d49f17?text=ITEM'">
+                    <img src="${escapedImage}" alt="${escapedTitle}">
                 </div>
-                <div class="item-title">${escapeHtml(item.title)}</div>
-                <div class="item-price">${escapeHtml(item.price)}</div>
+                <div class="item-title">${escapedTitle}</div>
+                <div class="item-price">${escapedPrice}</div>
                 <div class="item-actions">
-                    <a href="${waUrl}" target="_blank" rel="noopener" class="action-btn btn-wa">
-                        <i class="fa-brands fa-whatsapp"></i> WhatsApp İle Al
+                    <a href="https://wa.me/905393112169?text=${waText}" target="_blank" rel="noopener" class="action-btn btn-wa">
+                        <i class="fa-brands fa-whatsapp"></i> WhatsApp ile Al
                     </a>
-                    ${adminDeleteHtml}
+                    <a href="https://www.sonteklif.com" target="_blank" rel="noopener" class="action-btn btn-st">
+                        <i class="fa-solid fa-shopping-cart"></i> SonTeklif İlanı
+                    </a>
+                    <a href="https://www.bynogame.com" target="_blank" rel="noopener" class="action-btn btn-bng">
+                        <i class="fa-solid fa-store"></i> ByNoGame İlanı
+                    </a>
+                    <button type="button" class="action-btn btn-edit-action item-edit-btn" data-id="${escapeHtml(item.id)}" data-title="${escapedTitle}" data-price="${escapedPrice}" style="display: ${isAdminLoggedIn ? 'flex' : 'none'};">
+                        <i class="fa-solid fa-pen-to-square"></i> Düzenle
+                    </button>
+                    <button type="button" class="action-btn btn-delete item-delete-btn" data-id="${escapeHtml(item.id)}" style="display: ${isAdminLoggedIn ? 'flex' : 'none'};">
+                        <i class="fa-solid fa-trash"></i> İlanı Kaldır
+                    </button>
                 </div>
             `;
-            return card;
+            return cardEl;
         }
 
-        function renderFilteredEquipments(eqArray) {
+        document.addEventListener('click', (e) => {
+            if (!isAdminLoggedIn) return;
+            const editBtn = e.target.closest('.item-edit-btn');
+            const deleteBtn = e.target.closest('.item-delete-btn');
+            const eqEditBtn = e.target.closest('.eq-edit-btn');
+            const eqDeleteBtn = e.target.closest('.eq-delete-btn');
+
+            if (editBtn) {
+                editItem(editBtn.getAttribute('data-id'), editBtn.getAttribute('data-title'), editBtn.getAttribute('data-price'));
+            }
+            if (deleteBtn) {
+                deleteItem(deleteBtn.getAttribute('data-id'));
+            }
+            if (eqEditBtn) {
+                const id = eqEditBtn.getAttribute('data-id');
+                const eqObj = globalEquipmentsData.find(x => x.id === id);
+                if (eqObj) {
+                    editEquipment(eqObj.id, eqObj.title, eqObj.price || '', eqObj.stock || '', eqObj.specs || '');
+                }
+            }
+            if (eqDeleteBtn) {
+                deleteEquipment(eqDeleteBtn.getAttribute('data-id'));
+            }
+        });
+
+        function renderEquipments(equipments) {
             const compContainer = document.getElementById('computersContainer');
-            const tabContainer = document.getElementById('tabletsContainer');
+            const tabletContainer = document.getElementById('tabletsContainer');
             const eqContainer = document.getElementById('equipmentsContainer');
 
             compContainer.innerHTML = "";
-            tabContainer.innerHTML = "";
+            tabletContainer.innerHTML = "";
             eqContainer.innerHTML = "";
 
-            const comps = eqArray.filter(e => e.category === 'computer');
-            const tabs = eqArray.filter(e => e.category === 'tablet');
-            const eqs = eqArray.filter(e => e.category === 'equipment' || !e.category);
+            let comps = [];
+            let tablets = [];
+            let generalEqs = [];
 
-            if (comps.length === 0) compContainer.innerHTML = `<div style="color:var(--text-muted); font-size:0.9rem;">Bilgisayar bulunamadı.</div>`;
-            else comps.forEach(eq => compContainer.appendChild(createEquipmentCard(eq)));
+            equipments.forEach(eq => {
+                if (!eq.category || eq.category === 'computer') {
+                    comps.push(eq);
+                } else if (eq.category === 'tablet') {
+                    tablets.push(eq);
+                } else if (eq.category === 'equipment' || eq.category === 'computer_equipment') {
+                    generalEqs.push(eq);
+                }
+            });
 
-            if (tabs.length === 0) tabContainer.innerHTML = `<div style="color:var(--text-muted); font-size:0.9rem;">Tablet bulunamadı.</div>`;
-            else tabs.forEach(eq => tabContainer.appendChild(createEquipmentCard(eq)));
+            if (comps.length === 0) compContainer.innerHTML = '<div style="width: 100%; text-align:center; color:var(--text-muted); font-size:0.85rem;">Bilgisayar bulunamadı.</div>';
+            else comps.forEach((eq, idx) => compContainer.appendChild(createEqCard(eq, 'comp_' + idx)));
 
-            if (eqs.length === 0) eqContainer.innerHTML = `<div style="color:var(--text-muted); font-size:0.9rem;">Ekipman bulunamadı.</div>`;
-            else eqs.forEach(eq => eqContainer.appendChild(createEquipmentCard(eq)));
+            if (tablets.length === 0) tabletContainer.innerHTML = '<div style="width: 100%; text-align:center; color:var(--text-muted); font-size:0.85rem;">Tablet bulunamadı.</div>';
+            else tablets.forEach((eq, idx) => tabletContainer.appendChild(createEqCard(eq, 'tab_' + idx)));
+
+            if (generalEqs.length === 0) eqContainer.innerHTML = '<div style="width: 100%; text-align:center; color:var(--text-muted); font-size:0.85rem;">Ekipman bulunamadı.</div>';
+            else generalEqs.forEach((eq, idx) => eqContainer.appendChild(createEqCard(eq, 'geneq_' + idx)));
         }
 
-        function createEquipmentCard(eq) {
-            const container = document.createElement('div');
-            container.className = "eq-card-container";
-
-            const waMessage = `Merhaba, *${eq.title}* (${eq.price}) ürünü için yazıyorum.`;
-            const waUrl = `https://wa.me/905393112169?text=${encodeURIComponent(waMessage)}`;
-
-            let adminDeleteHtml = "";
-            if (isAdminLoggedIn) {
-                adminDeleteHtml = `<button type="button" onclick="deleteRecord('equipments', '${eq.id}')" class="farm-mini-btn" style="background:#ef4444; color:#fff; width:100%;">Ürünü Sil</button>`;
+        function createEqCard(eq, indexKey) {
+            let specsHtml = '';
+            if (eq.specs) {
+                const lines = eq.specs.split('\n');
+                lines.forEach(line => {
+                    if (line.includes(':')) {
+                        const parts = line.split(':');
+                        specsHtml += `<li><span class="spec-label">${escapeHtml(parts[0].trim())}:</span><span class="spec-val">${escapeHtml(parts[1].trim())}</span></li>`;
+                    } else if (line.trim() !== '') {
+                        specsHtml += `<li><span class="spec-val" style="width:100%; text-align:center;">${escapeHtml(line.trim())}</span></li>`;
+                    }
+                });
             }
 
-            let stockHtml = eq.stock ? `<div class="item-stock">Stok: ${escapeHtml(eq.stock)}</div>` : '';
+            const stockText = escapeHtml(eq.stock ? eq.stock : "1 Adet");
+            const innerId = `eqCardInner_${indexKey}`;
+            const escapedTitle = escapeHtml(eq.title);
+            const escapedPrice = escapeHtml(eq.price || '');
+            const escapedImage = safeUrl(eq.imageUrl);
+            const waText = encodeURIComponent(`Merhaba MusaRUZGAR, ${eq.title} ürününü satın almak istiyorum.`);
 
-            container.innerHTML = `
-                <div class="eq-card-inner" id="eqCard-${eq.id}">
+            const eqCard = document.createElement('div');
+            eqCard.className = 'eq-card-container';
+            eqCard.innerHTML = `
+                <div class="eq-card-inner" id="${innerId}">
                     <div class="eq-card-front">
-                        <h3>${escapeHtml(eq.title)}</h3>
-                        <img src="${escapeHtml(eq.image)}" alt="${escapeHtml(eq.title)}" onerror="this.src='https://via.placeholder.com/150x150/121016/d49f17?text=URUN'">
-                        <div class="front-eq-price">${escapeHtml(eq.price)}</div>
-                        ${stockHtml}
-                        <div class="item-actions" style="margin-top: 6px;">
-                            <a href="${waUrl}" target="_blank" rel="noopener" class="action-btn btn-wa">
-                                <i class="fa-brands fa-whatsapp"></i> WhatsApp İle Al
-                            </a>
-                            ${adminDeleteHtml}
-                        </div>
-                        <button type="button" class="btn-detail-toggle" onclick="flipEqCard('${eq.id}')">
-                            <i class="fa-solid fa-rotate"></i> Detay
-                        </button>
+                        <h3>${escapedTitle}</h3>
+                        <img src="${escapedImage}" alt="${escapedTitle}">
+                        <div class="front-eq-price">${escapedPrice}</div>
+                        <div class="item-stock">Stok: ${stockText}</div>
+                        <button type="button" onclick="toggleCardFlip('${innerId}')" class="btn-detail-toggle">Ürün Detayı</button>
                     </div>
                     <div class="eq-card-back">
                         <div class="eq-card-back-content">
-                            <h3>${escapeHtml(eq.title)}</h3>
-                            <p style="font-size: 0.8rem; color: #e2e8f0; white-space: pre-line; line-height: 1.4;">${escapeHtml(eq.specs || 'Özellik belirtilmedi.')}</p>
+                            <h3>${escapedTitle} ÖZELLİKLERİ</h3>
+                            <ul class="eq-specs-list">${specsHtml || '<li style="color:var(--text-muted); font-size:0.75rem; text-align:center;">Özellik eklenmemiş.</li>'}</ul>
                         </div>
-                        <button type="button" class="btn-detail-toggle" onclick="flipEqCard('${eq.id}')">
-                            <i class="fa-solid fa-rotate"></i> Ön Yüz
-                        </button>
+                        <div style="width: 100%; margin-top: auto;">
+                            <div class="item-price" style="margin-bottom: 4px; font-size: 0.9rem; text-align:center;">${escapedPrice}</div>
+                            <div class="item-stock" style="margin-bottom: 4px; text-align:center;">Stok: ${stockText}</div>
+                            <div class="item-actions">
+                                <a href="https://wa.me/905393112169?text=${waText}" target="_blank" rel="noopener" class="action-btn btn-wa">
+                                    <i class="fa-brands fa-whatsapp"></i> WhatsApp ile Al
+                                </a>
+                            </div>
+                            <button type="button" onclick="toggleCardFlip('${innerId}')" class="action-btn" style="background: rgba(212,159,23,0.2); color:var(--gold-primary); margin-top: 4px; border:1px solid var(--gold-secondary);">
+                                <i class="fa-solid fa-arrow-rotate-left"></i> Geri Dön
+                            </button>
+                            <button type="button" class="action-btn btn-edit-action eq-edit-btn" data-id="${escapeHtml(eq.id)}" style="display: ${isAdminLoggedIn ? 'flex' : 'none'}; margin-top: 4px;">
+                                <i class="fa-solid fa-pen-to-square"></i> Düzenle
+                            </button>
+                            <button type="button" class="action-btn btn-delete eq-delete-btn" data-id="${escapeHtml(eq.id)}" style="display: ${isAdminLoggedIn ? 'flex' : 'none'}; margin-top: 2px;">
+                                <i class="fa-solid fa-trash"></i> Kaldır
+                            </button>
+                        </div>
                     </div>
                 </div>
             `;
-            return container;
+            return eqCard;
         }
 
-        function flipEqCard(id) {
-            const cardInner = document.getElementById(`eqCard-${id}`);
-            if (cardInner) {
-                cardInner.classList.toggle('flipped');
+        function toggleCardFlip(innerId) {
+            const innerEl = document.getElementById(innerId);
+            if (innerEl) {
+                innerEl.classList.toggle('flipped');
             }
         }
 
-        function toBase64(file) {
-            return new Promise((resolve, reject) => {
-                const reader = new FileReader();
-                reader.readAsDataURL(file);
-                reader.onload = () => resolve(reader.result);
-                reader.onerror = error => reject(error);
-            });
-        }
-
-        async function uploadNewRecord() {
-            if (!isAdminLoggedIn) {
-                showCustomAlert("Bu işlem için yetkili girişi gereklidir.", "YETKİ GEREKLİ");
-                return;
-            }
+        function uploadNewRecord() {
+            if (!isAdminLoggedIn) return;
             const game = document.getElementById('targetGame').value;
             const category = document.getElementById('newItemCategory').value;
             const title = document.getElementById('newItemTitle').value.trim();
             const price = document.getElementById('newItemPrice').value.trim();
             const stock = document.getElementById('newItemStock').value.trim();
             const specs = document.getElementById('newEqSpecs').value.trim();
-            const file = document.getElementById('newItemImage').files[0];
+            const mainFile = document.getElementById('newItemImage').files[0];
+            const uploadBtn = document.getElementById('uploadBtn');
 
-            if (!title || !price) {
-                showCustomAlert("Lütfen başlık ve fiyat alanlarını doldurun.", "UYARI");
+            if (!title || !mainFile) {
+                showCustomAlert('Lütfen başlık yazın ve bir görsel seçin.', 'UYARI');
                 return;
             }
 
-            const btn = document.getElementById('uploadBtn');
-            btn.disabled = true;
-            btn.innerText = "Yükleniyor...";
+            uploadBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Yükleniyor...';
+            uploadBtn.disabled = true;
 
-            try {
-                let imageData = "https://via.placeholder.com/150x150/121016/d49f17?text=URUN";
-                if (file) {
-                    imageData = await toBase64(file);
-                }
+            const readerMain = new FileReader();
+            readerMain.readAsDataURL(mainFile);
+            readerMain.onload = function () {
+                const base64Main = readerMain.result;
 
                 if (category === 'own' || category === 'consignment') {
-                    await db.collection("items").add({
-                        game, category, title, price, image: imageData,
+                    db.collection("items").add({
+                        game, category, title, price, imageUrl: base64Main,
                         createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                    }).then(() => finishUpload()).catch(err => {
+                        showCustomAlert("Yükleme hatası: " + err.message, "HATA");
+                        uploadBtn.innerHTML = '<i class="fa-solid fa-cloud-arrow-up"></i> Seçilen Alana Ekle';
+                        uploadBtn.disabled = false;
                     });
                 } else {
-                    await db.collection("equipments").add({
-                        game, category, title, price, stock, specs, image: imageData,
+                    db.collection("equipments").add({
+                        game, category, title, price, stock, specs, imageUrl: base64Main,
                         createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                    }).then(() => finishUpload()).catch(err => {
+                        showCustomAlert("Yükleme hatası: " + err.message, "HATA");
+                        uploadBtn.innerHTML = '<i class="fa-solid fa-cloud-arrow-up"></i> Seçilen Alana Ekle';
+                        uploadBtn.disabled = false;
                     });
                 }
-
-                document.getElementById('newItemTitle').value = "";
-                document.getElementById('newItemPrice').value = "";
-                document.getElementById('newItemStock').value = "";
-                document.getElementById('newEqSpecs').value = "";
-                document.getElementById('newItemImage').value = "";
-
-                showCustomAlert("Yeni kayıt başarıyla eklendi!", "BAŞARILI");
-                loadDataFromFirebase();
-            } catch (e) {
-                showCustomAlert("Kayıt hatası: " + e.message, "HATA");
-            } finally {
-                btn.disabled = false;
-                btn.innerHTML = '<i class="fa-solid fa-cloud-arrow-up"></i> Seçilen Alana Ekle';
-            }
+            };
         }
 
-        async function deleteRecord(collectionName, id) {
-            if (!isAdminLoggedIn) {
-                showCustomAlert("Bu işlem için yetkili girişi gereklidir.", "YETKİ GEREKLİ");
-                return;
-            }
-            try {
-                await db.collection(collectionName).doc(id).delete();
-                showCustomAlert("Kayıt silindi.", "BİLGİ");
+        function finishUpload() {
+            showCustomAlert('Başarıyla eklendi!', 'BAŞARILI');
+            document.getElementById('newItemTitle').value = '';
+            document.getElementById('newItemPrice').value = '';
+            document.getElementById('newItemStock').value = '';
+            document.getElementById('newEqSpecs').value = '';
+            document.getElementById('newItemImage').value = '';
+            document.getElementById('uploadBtn').innerHTML = '<i class="fa-solid fa-cloud-arrow-up"></i> Seçilen Alana Ekle';
+            document.getElementById('uploadBtn').disabled = false;
+            loadDataFromFirebase();
+        }
+
+        function editItem(docId, oldTitle, oldPrice) {
+            if (!isAdminLoggedIn) return;
+            const newTitle = prompt("Yeni Başlık / İtem Adı:", oldTitle);
+            if (newTitle === null) return;
+            const newPrice = prompt("Yeni Fiyat:", oldPrice);
+            if (newPrice === null) return;
+
+            db.collection("items").doc(docId).update({
+                title: newTitle,
+                price: newPrice
+            }).then(() => {
+                showCustomAlert("İlan güncellendi!", "BAŞARILI");
                 loadDataFromFirebase();
-            } catch (e) {
-                showCustomAlert("Silme hatası: " + e.message, "HATA");
-            }
+            }).catch(err => showCustomAlert("Hata: " + err.message, "HATA"));
+        }
+
+        function editEquipment(docId, oldTitle, oldPrice, oldStock, oldSpecs) {
+            if (!isAdminLoggedIn) return;
+            const newTitle = prompt("Yeni Başlık:", oldTitle);
+            if (newTitle === null) return;
+            const newPrice = prompt("Yeni Fiyat:", oldPrice);
+            if (newPrice === null) return;
+            const newStock = prompt("Yeni Stok Adedi:", oldStock);
+            if (newStock === null) return;
+            const newSpecs = prompt("Yeni Özellikler:", oldSpecs);
+            if (newSpecs === null) return;
+
+            db.collection("equipments").doc(docId).update({
+                title: newTitle,
+                price: newPrice,
+                stock: newStock,
+                specs: newSpecs
+            }).then(() => {
+                showCustomAlert("Bilgiler güncellendi!", "BAŞARILI");
+                loadDataFromFirebase();
+            }).catch(err => showCustomAlert("Hata: " + err.message, "HATA"));
+        }
+
+        function deleteItem(docId) {
+            if (!isAdminLoggedIn) return;
+            if (!confirm('İlanı silmek istediğinize emin misiniz?')) return;
+            db.collection("items").doc(docId).delete().then(() => loadDataFromFirebase()).catch(err => showCustomAlert("Hata: " + err.message, "HATA"));
+        }
+
+        function deleteEquipment(docId) {
+            if (!isAdminLoggedIn) return;
+            if (!confirm('Kaldırmak istediğinize emin misiniz?')) return;
+            db.collection("equipments").doc(docId).delete().then(() => loadDataFromFirebase()).catch(err => showCustomAlert("Hata: " + err.message, "HATA"));
         }
 
         function sendOffer() {
-            const text = document.getElementById('offerText').value.trim();
-            if (!text) {
-                showCustomAlert("Lütfen sipariş veya teklif istediğiniz itemleri yazın.", "UYARI");
+            const offerMsg = document.getElementById('offerText').value.trim();
+            const phone = "905393112169";
+
+            if (!offerMsg) {
+                showCustomAlert('Lütfen sipariş/teklif mesajınızı yazınız.', 'UYARI');
                 return;
             }
-            const waMsg = `Merhaba, aşağıdaki itemler için teklif / sipariş oluşturmak istiyorum:
 
-${text}`;
-            window.open(`https://wa.me/905393112169?text=${encodeURIComponent(waMsg)}`, '_blank', 'noopener');
+            const text = encodeURIComponent(`Merhaba MusaRUZGAR, teklif/sipariş mesajım (${currentSelectedGame === 'knight' ? 'Knight Online' : 'Rise Online'}): \n\n${offerMsg}`);
+            window.open(`https://wa.me/${phone}?text=${text}`, '_blank', 'noopener');
         }
 
-        async function incrementAndGetVisitorStats() {
-            const countEl = document.getElementById('totalVisitsCount');
-            const statsRef = db.collection("stats").doc("visits");
+        function incrementAndGetVisitorStats() {
+            const statsRef = db.collection("settings").doc("visitorStats");
+            const sessionKey = "musaruzgar_visited";
 
-            try {
-                if (!sessionStorage.getItem("mr_visited_session")) {
-                    await statsRef.set({ total: firebase.firestore.FieldValue.increment(1) }, { merge: true });
-                    sessionStorage.setItem("mr_visited_session", "1");
-                }
-                const doc = await statsRef.get();
-                if (doc.exists && doc.data().total !== undefined) {
-                    countEl.innerText = Number(doc.data().total).toLocaleString('tr-TR');
-                } else {
-                    countEl.innerText = "0";
-                }
-            } catch (e) {
-                console.warn("Ziyaretçi sayacı okunamadı:", e);
-                countEl.innerText = "Aktif";
+            if (sessionStorage.getItem(sessionKey)) {
+                statsRef.get().then((doc) => {
+                    if (doc.exists) {
+                        document.getElementById('totalVisitsCount').innerText = (doc.data().totalVisits || 0).toLocaleString('tr-TR');
+                    }
+                }).catch(() => {});
+                return;
             }
-        }
 
-        function openGiveawayModal() {
-            document.getElementById('giveawayModalOverlay').style.display = 'flex';
-            initWheelCanvas();
-        }
-
-        function closeGiveawayModal() {
-            document.getElementById('giveawayModalOverlay').style.display = 'none';
+            db.runTransaction((transaction) => {
+                return transaction.get(statsRef).then((doc) => {
+                    let newCount = 1;
+                    if (doc.exists) {
+                        newCount = (doc.data().totalVisits || 0) + 1;
+                    }
+                    transaction.set(statsRef, { totalVisits: newCount }, { merge: true });
+                    return newCount;
+                });
+            }).then((total) => {
+                sessionStorage.setItem(sessionKey, "true");
+                document.getElementById('totalVisitsCount').innerText = total.toLocaleString('tr-TR');
+            }).catch((error) => {
+                console.error("Ziyaretçi sayaç hatası:", error);
+                document.getElementById('totalVisitsCount').innerText = "1";
+            });
         }
 
         function switchGiveawayMethod(method) {
             currentGiveawayMethod = method;
-            document.getElementById('btnMethodLink').classList.toggle('active', method === 'link');
-            document.getElementById('btnMethodManual').classList.toggle('active', method === 'manual');
-            document.getElementById('methodLinkBox').style.display = method === 'link' ? 'block' : 'none';
-            document.getElementById('methodManualBox').style.display = method === 'manual' ? 'block' : 'none';
+            const linkBox = document.getElementById('methodLinkBox');
+            const manualBox = document.getElementById('methodManualBox');
+            const btnLink = document.getElementById('btnMethodLink');
+            const btnManual = document.getElementById('btnMethodManual');
+            const participantsContainer = document.getElementById('participantsContainer');
+
+            if (method === 'link') {
+                linkBox.style.display = 'block';
+                manualBox.style.display = 'none';
+                btnLink.classList.add('active');
+                btnManual.classList.remove('active');
+                if (finalParticipantsPool.length > 0) participantsContainer.style.display = 'flex';
+            } else {
+                linkBox.style.display = 'none';
+                manualBox.style.display = 'block';
+                btnLink.classList.remove('active');
+                btnManual.classList.add('active');
+                participantsContainer.style.display = 'none';
+            }
         }
 
-        function extractYoutubeVideoId(url) {
-            if (!url) return null;
+        function extractVideoId(url) {
             const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/;
             const match = url.match(regExp);
             return (match && match[2].length === 11) ? match[2] : null;
         }
 
         async function fetchYoutubeComments() {
-            const url = document.getElementById('ytVideoUrl').value.trim();
-            const videoId = extractYoutubeVideoId(url);
-            if (!videoId) {
-                showCustomAlert("Geçerli bir YouTube video bağlantısı girin.", "UYARI");
+            const urlInput = document.getElementById('ytVideoUrl').value.trim();
+            const statusMsg = document.getElementById('giveawayStatus');
+            const btnFetch = document.getElementById('btnFetchComments');
+
+            if (!urlInput) {
+                showCustomAlert("Lütfen geçerli bir YouTube video linki yazın.", "UYARI");
                 return;
             }
 
-            const btn = document.getElementById('btnFetchComments');
-            const statusEl = document.getElementById('giveawayStatus');
-            btn.disabled = true;
-            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Çekiliyor...';
-            statusEl.innerText = "YouTube yorumları çekiliyor...";
+            const videoId = extractVideoId(urlInput);
+            if (!videoId) {
+                showCustomAlert("YouTube Video ID'si bulunamadı. Lütfen geçerli bir link girin.", "UYARI");
+                return;
+            }
+
+            btnFetch.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Çekiliyor...';
+            btnFetch.disabled = true;
+            statusMsg.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Yorumlar toplanıyor...';
+
+            rawCommentsList = [];
 
             try {
-                const workerBase = storedTwitchWorkerUrl
-                    ? (storedTwitchWorkerUrl.endsWith('/') ? storedTwitchWorkerUrl.slice(0, -1) : storedTwitchWorkerUrl)
-                    : "";
+                const workerUrl = `https://youtube-yorum-calisani.musaruzgar04.workers.dev/?videoId=${videoId}`;
+                const res = await fetch(workerUrl);
+                if (!res.ok) throw new Error("Yorum servisine erişilemedi.");
 
-                if (!workerBase) {
-                    showCustomAlert("YouTube yorum çekme API bağlantısı tanımlı değil. İsterseniz Twitch Çarkı sekmesinden manuel liste girebilirsiniz.", "BİLGİ");
-                    return;
+                const data = await res.json();
+                if (data.error) throw new Error(data.error);
+
+                if (data.comments && data.comments.length > 0) {
+                    data.comments.forEach(c => {
+                        rawCommentsList.push({
+                            author: c.author || "Kullanıcı",
+                            text: c.text || ""
+                        });
+                    });
+                } else {
+                    throw new Error("Yorum bulunamadı veya video yoruma kapalı.");
                 }
 
-                const resp = await fetch(`${workerBase}/yt-comments?videoId=${encodeURIComponent(videoId)}`);
-                if (!resp.ok) throw new Error("Yorum servisi yanıt vermedi");
-                const data = await resp.json();
-
-                rawCommentsList = Array.isArray(data.comments) ? data.comments : [];
                 processParticipantsList();
+
             } catch (err) {
-                showCustomAlert("Yorum çekilemedi: " + err.message, "HATA");
-                statusEl.innerText = "Yorum çekme başarısız oldu.";
+                console.error(err);
+                statusMsg.innerHTML = `<span style="color:#ef4444;">❌ Hata: ${escapeHtml(err.message)}</span>`;
+                showCustomAlert("Yorumlar çekilemedi.", "BİLGİ");
             } finally {
-                btn.disabled = false;
-                btn.innerHTML = '<i class="fa-solid fa-comments"></i> Yorum Çek';
+                btnFetch.innerHTML = '<i class="fa-solid fa-comments"></i> Yorum Çek';
+                btnFetch.disabled = false;
             }
         }
 
         function loadManualComments() {
-            const rawText = document.getElementById('manualCommentsText').value;
-            const lines = rawText.split(/
-?
-/).map(l => l.trim()).filter(Boolean);
-            if (lines.length === 0) {
-                showCustomAlert("Lütfen en az bir katılımcı adı girin.", "UYARI");
+            const text = document.getElementById('manualCommentsText').value.trim();
+
+            if (!text) {
+                showCustomAlert("Lütfen listeye en az bir isim yazın.", "UYARI");
                 return;
             }
-            rawCommentsList = lines.map(name => ({ author: name, comment: "Manuel Katılımcı" }));
+
+            const lines = text.split('\n').map(l => l.trim()).filter(l => l.length > 0);
+            rawCommentsList = lines.map(line => ({
+                author: line,
+                text: "Manuel Liste Katılımcısı"
+            }));
+
             processParticipantsList();
+            showCustomAlert("Liste yüklendi ve çarka aktarıldı!", "BAŞARILI");
         }
 
         function processParticipantsList() {
-            const uniqueOnly = document.getElementById('uniqueUserCheck').checked;
-            const statusEl = document.getElementById('giveawayStatus');
-            const listBox = document.getElementById('participantsContainer');
-            const drawBtn = document.getElementById('btnStartDraw');
+            const isUnique = document.getElementById('uniqueUserCheck').checked;
+            const statusMsg = document.getElementById('giveawayStatus');
+            const container = document.getElementById('participantsContainer');
+            const btnDraw = document.getElementById('btnStartDraw');
 
-            if (!rawCommentsList.length) {
-                finalParticipantsPool = [];
-                listBox.style.display = 'none';
-                drawBtn.disabled = true;
-                updateWheelData([]);
-                statusEl.innerText = "Henüz katılımcı yüklenmedi.";
-                return;
-            }
+            if (rawCommentsList.length === 0) return;
 
-            if (uniqueOnly) {
-                const seen = new Set();
-                finalParticipantsPool = rawCommentsList.filter(item => {
-                    const key = String(item.author || '').trim().toLowerCase();
-                    if (!key || seen.has(key)) return false;
-                    seen.add(key);
-                    return true;
+            finalParticipantsPool = [];
+
+            if (isUnique) {
+                const uniqueAuthors = new Set();
+                rawCommentsList.forEach(c => {
+                    if (!uniqueAuthors.has(c.author)) {
+                        uniqueAuthors.add(c.author);
+                        finalParticipantsPool.push(c);
+                    }
                 });
             } else {
                 finalParticipantsPool = [...rawCommentsList];
             }
 
-            statusEl.innerText = `Toplam ${finalParticipantsPool.length} katılımcı hazır.`;
-            drawBtn.disabled = finalParticipantsPool.length === 0;
-            updateWheelData(finalParticipantsPool);
+            statusMsg.innerHTML = `✅ Katılımcı Listesi Yüklendi: <b>${finalParticipantsPool.length} Kişi/Hak</b>`;
 
-            listBox.innerHTML = "";
+            let listHtml = "";
             finalParticipantsPool.forEach((p, idx) => {
-                const div = document.createElement('div');
-                div.className = "participant-item";
-                div.innerHTML = `
-                    <span><strong>${idx + 1}.</strong> ${escapeHtml(p.author)}</span>
-                    <span class="comment-text">${escapeHtml(p.comment || '')}</span>
+                listHtml += `
+                    <div class="participant-item">
+                        <span><strong>${idx + 1}.</strong> ${escapeHtml(p.author)}</span>
+                        <span class="comment-text">${escapeHtml(p.text)}</span>
+                    </div>
                 `;
-                listBox.appendChild(div);
             });
-            listBox.style.display = 'flex';
+            container.innerHTML = listHtml;
+            container.style.display = 'flex';
+
+            btnDraw.disabled = false;
+            updateWheelData(finalParticipantsPool);
         }
 
         function startGiveawayDraw() {
-            if (!finalParticipantsPool.length) {
-                showCustomAlert("Çekiliş için katılımcı bulunmuyor.", "UYARI");
+            const durationSec = parseInt(document.getElementById('drawDurationSec').value) || 4;
+            const statusMsg = document.getElementById('giveawayStatus');
+            const winnerBox = document.getElementById('winnerDisplayBox');
+            const winnerListEl = document.getElementById('winnerList');
+            const btnDraw = document.getElementById('btnStartDraw');
+
+            if (finalParticipantsPool.length === 0) {
+                showCustomAlert("Çekiliş yapılacak katılımcı listesi boş!", "UYARI");
                 return;
             }
 
-            const winnerIndex = Math.floor(Math.random() * finalParticipantsPool.length);
-            const winner = finalParticipantsPool[winnerIndex];
+            btnDraw.disabled = true;
+            winnerBox.style.display = 'none';
+            winnerListEl.innerHTML = "";
 
-            const box = document.getElementById('winnerDisplayBox');
-            const winList = document.getElementById('winnerList');
-            const backupList = document.getElementById('backupList');
-            backupList.innerHTML = "";
+            statusMsg.innerHTML = `<i class="fa-solid fa-spinner fa-spin" style="color:var(--gold-primary);"></i> Çark dönüyor...`;
 
-            winList.innerHTML = `
-                <div style="background: rgba(243, 195, 68, 0.15); border: 1px solid var(--gold-primary); border-radius: 10px; padding: 12px;">
-                    <div style="font-size: 1.15rem; font-weight: 800; color: #fff;">🏆 ${escapeHtml(winner.author)}</div>
-                    ${winner.comment ? `<div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 4px;">${escapeHtml(winner.comment)}</div>` : ''}
-                </div>
-            `;
-            box.style.display = 'flex';
+            spinTheWheel();
+
+            setTimeout(() => {
+                btnDraw.disabled = false;
+            }, durationSec * 1000 + 500);
         }
     </script>
 </body>
