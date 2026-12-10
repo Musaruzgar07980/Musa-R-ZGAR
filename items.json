@@ -1,0 +1,110 @@
+[
+  {
+    "id": 1,
+    "name": "Raptor +9",
+    "baseName": "Raptor",
+    "grade": "+9",
+    "game": "Knight Online",
+    "server": "Yeni Server",
+    "category": "Elimde Bulunan Eşyalar",
+    "price": 150000,
+    "currency": "TL",
+    "image": "images/raptor-9.png",
+    "links": {
+      "whatsapp": "https://wa.me/905XXXXXXXXX?text=Raptor%20%2B9%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum",
+      "sonteklif": "https://www.sonteklif.com/",
+      "bynogame": "https://www.bynogame.com/"
+    },
+    "active": true
+  },
+  {
+    "id": 2,
+    "name": "Raptor +8",
+    "baseName": "Raptor",
+    "grade": "+8",
+    "game": "Knight Online",
+    "server": "Yeni Server",
+    "category": "Elimde Bulunan Eşyalar",
+    "price": 45000,
+    "currency": "TL",
+    "image": "images/raptor-8.png",
+    "links": {
+      "whatsapp": "https://wa.me/905XXXXXXXXX?text=Raptor%20%2B8%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum",
+      "sonteklif": "https://www.sonteklif.com/",
+      "bynogame": "https://www.bynogame.com/"
+    },
+    "active": true
+  },
+  {
+    "id": 3,
+    "name": "Shard +8",
+    "baseName": "Shard",
+    "grade": "+8",
+    "game": "Knight Online",
+    "server": "Yeni Server",
+    "category": "Elimde Bulunan Eşyalar",
+    "price": 50000,
+    "currency": "TL",
+    "image": "images/shard-8.png",
+    "links": {
+      "whatsapp": "https://wa.me/905XXXXXXXXX?text=Shard%20%2B8%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum",
+      "sonteklif": "https://www.sonteklif.com/",
+      "bynogame": "https://www.bynogame.com/"
+    },
+    "active": true
+  },
+  {
+    "id": 4,
+    "name": "Shard +9",
+    "baseName": "Shard",
+    "grade": "+9",
+    "game": "Knight Online",
+    "server": "Yeni Server",
+    "category": "Elimde Bulunan Eşyalar",
+    "price": 180000,
+    "currency": "TL",
+    "image": "images/shard-9.png",
+    "links": {
+      "whatsapp": "https://wa.me/905XXXXXXXXX?text=Shard%20%2B9%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum",
+      "sonteklif": "https://www.sonteklif.com/",
+      "bynogame": "https://www.bynogame.com/"
+    },
+    "active": true
+  },
+  {
+    "id": 5,
+    "name": "Iron Bow +8",
+    "baseName": "Iron Bow",
+    "grade": "+8",
+    "game": "Knight Online",
+    "server": "Yeni Server",
+    "category": "Elimde Bulunan Eşyalar",
+    "price": 40000,
+    "currency": "TL",
+    "image": "images/iron-bow-8.png",
+    "links": {
+      "whatsapp": "https://wa.me/905XXXXXXXXX?text=Iron%20Bow%20%2B8%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum",
+      "sonteklif": "https://www.sonteklif.com/",
+      "bynogame": "https://www.bynogame.com/"
+    },
+    "active": true
+  },
+  {
+    "id": 6,
+    "name": "Iron Bow +9",
+    "baseName": "Iron Bow",
+    "grade": "+9",
+    "game": "Knight Online",
+    "server": "Yeni Server",
+    "category": "Elimde Bulunan Eşyalar",
+    "price": 140000,
+    "currency": "TL",
+    "image": "images/iron-bow-9.png",
+    "links": {
+      "whatsapp": "https://wa.me/905XXXXXXXXX?text=Iron%20Bow%20%2B9%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum",
+      "sonteklif": "https://www.sonteklif.com/",
+      "bynogame": "https://www.bynogame.com/"
+    },
+    "active": true
+  }
+]
