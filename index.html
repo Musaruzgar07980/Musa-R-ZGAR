@@ -4,7 +4,7 @@
     <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob: 'unsafe-inline' 'unsafe-eval'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.gstatic.com https://*.firebaseio.com https://*.googleapis.com; connect-src 'self' https: wss:; img-src * data: blob: http: https:; media-src 'self' https: data: blob:; style-src 'self' 'unsafe-inline' https:; upgrade-insecure-requests;">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MusaRUZGAR - Oyun Portalı & Pazar Alanı</title>
+    <title>MusaRUZGAR - Oyun Portalı &amp; Pazar Alanı</title>
 
     <link rel="icon" type="image/png" href="https://i.hizliresim.com/9tiys4o.png">
 
@@ -1564,7 +1564,29 @@
             cursor: pointer;
         }
 
-        /* MUSA RUZGAR - 1. DOSYADAN ANA SAYFA VITRINI VE VIDEO KARTLARI */
+        .btn-shuffle-wheel {
+            background: rgba(37, 99, 235, 0.22);
+            border: 1px solid #60a5fa;
+            color: #bfdbfe;
+            border-radius: 10px;
+            padding: 10px 14px;
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            font-size: 0.82rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-shuffle-wheel:hover {
+            background: rgba(37, 99, 235, 0.4);
+            color: #fff;
+        }
+
+        /* MUSA RUZGAR - ANA SAYFA VITRINI VE VIDEO KARTLARI */
         .mr-home-hero{width:100%;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(280px,.72fr);gap:18px;align-items:stretch;margin:2px 0 4px;}
         .mr-hero-main{position:relative;isolation:isolate;overflow:hidden;min-height:390px;border:1.5px solid rgba(243,195,68,.75);border-radius:20px;background:#0c0b10;box-shadow:0 12px 34px rgba(0,0,0,.55),0 0 22px rgba(243,195,68,.16);display:flex;align-items:flex-end;justify-content:flex-start;padding:24px;}
         .mr-hero-banner-media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:-1;pointer-events:none;}
@@ -1575,7 +1597,7 @@
         .mr-hero-btn:hover{transform:translateY(-3px);filter:brightness(1.12);box-shadow:0 8px 22px rgba(0,0,0,.55);}
         .mr-hero-side{background:linear-gradient(160deg,rgba(22,19,17,.97),rgba(9,10,15,.97));border:1px solid rgba(243,195,68,.5);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px;box-shadow:0 10px 28px rgba(0,0,0,.45);}
         .mr-hero-side h2{font:800 .95rem 'Cinzel',serif;letter-spacing:1px;color:var(--gold-primary);padding:2px 2px 8px;border-bottom:1px solid rgba(243,195,68,.28);}
-        .mr-feature-link{position:relative;min-height:96px;border-radius:12px;overflow:hidden;display:flex;align-items:flex-end;justify-content:space-between;padding:12px 14px;text-decoration:none;color:#fff;border:1px solid rgba(243,195,68,.55);background-size:cover;background-position:center;background-repeat:no-repeat;isolation:isolate;transition:.25s;}
+        .mr-feature-link{position:relative;min-height:96px;border-radius:12px;overflow:hidden;display:flex;align-items:flex-end;justify-content:space-between;padding:12px 14px;text-decoration:none;color:#fff;border:1px solid rgba(243,195,68,.55);background-size:cover;background-position:center;background-repeat:no-repeat;isolation:isolate;transition:.25s;cursor:pointer;}
         .mr-feature-link::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,7,11,.90) 0%,rgba(8,7,11,.55) 58%,rgba(8,7,11,.82) 100%);z-index:-1;}
         .mr-feature-link:hover{transform:translateX(3px);border-color:var(--gold-primary);box-shadow:0 0 16px rgba(243,195,68,.22);}
         .mr-feature-link strong{font:700 .92rem 'Cinzel',serif;color:#fff6df;text-shadow:0 2px 8px #000;letter-spacing:.6px;display:inline-flex;align-items:center;}
@@ -2005,14 +2027,14 @@
                                 <input type="text" id="fEntrySatisKur" class="form-control" style="width:140px;" placeholder="Örn: 310">
                             </div>
                             <button type="button" onclick="farmSatisEkle()" class="farm-mini-btn" style="background:#ea580c; color:#fff; padding:8px;">
-                                - GB Satışı Yap & Kâr Hesapla
+                                - GB Satışı Yap &amp; Kâr Hesapla
                             </button>
                         </div>
                     </div>
 
                     <div class="farm-table-wrap">
                         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-wrap:wrap; gap:8px;">
-                            <strong style="font-size:0.9rem; color:#e2e8f0;">GB ALIŞ & SATIŞ İŞLEM GEÇMİŞİ</strong>
+                            <strong style="font-size:0.9rem; color:#e2e8f0;">GB ALIŞ &amp; SATIŞ İŞLEM GEÇMİŞİ</strong>
                             <div style="display:flex; gap:6px;">
                                 <button type="button" onclick="farmSonIslemiGeriAl()" class="farm-mini-btn" style="background:#263147; color:#93c5fd;">Son İşlemi Geri Al</button>
                                 <button type="button" onclick="farmSeciliIslemiSil()" class="farm-mini-btn" style="background:#3b1d24; color:#fda4af;">Seçili İşlemi Sil</button>
@@ -2087,7 +2109,7 @@
                         </div>
 
                         <div class="farm-box-card">
-                            <div style="font-weight:800; color:#fb923c; font-size:0.95rem;">EŞYA SATIŞI YAP & PAZAR KÂRI EKLE</div>
+                            <div style="font-weight:800; color:#fb923c; font-size:0.95rem;">EŞYA SATIŞI YAP &amp; PAZAR KÂRI EKLE</div>
                             <div class="farm-row-input">
                                 <span>Satılan Eşya:</span>
                                 <select id="fComboSatisItem" class="form-control" style="width:170px;" onchange="farmSatisOnizleme()"></select>
@@ -2102,7 +2124,7 @@
                             </div>
                             <div id="fLblSatisKarOnizleme" style="font-size:0.85rem; font-weight:700; color:#fbbf24;">Tahmini Satış Kârı: 0,00 TL</div>
                             <button type="button" onclick="farmItemSatisYap()" class="farm-mini-btn" style="background:#ea580c; color:#fff; padding:8px;">
-                                - Seçili Eşyayı Sat & Kâra İşle
+                                - Seçili Eşyayı Sat &amp; Kâra İşle
                             </button>
                         </div>
                     </div>
@@ -2128,7 +2150,7 @@
 
                         <div class="farm-table-wrap">
                             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-                                <strong style="font-size:0.85rem; color:#e2e8f0;">SATIŞ & KÂR GEÇMİŞİ</strong>
+                                <strong style="font-size:0.85rem; color:#e2e8f0;">SATIŞ &amp; KÂR GEÇMİŞİ</strong>
                                 <button type="button" onclick="farmSonItemSatisiniGeriAl()" class="farm-mini-btn" style="background:#263147; color:#93c5fd;">Son Satışı Geri Al</button>
                             </div>
                             <table class="farm-table" style="min-width:360px;">
@@ -2150,7 +2172,7 @@
                 <div id="farmPaneEvil" class="farm-module-pane">
                     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
                         <span style="font-size:0.85rem; color:#94a3b8; font-style:italic;">
-                            24 saat drop & maliyet hesabını tutar. Kayda tıklayınca gün detayını açar, Düzenle ile güncelleyebilirsiniz.
+                            24 saat drop &amp; maliyet hesabını tutar. Kayda tıklayınca gün detayını açar, Düzenle ile güncelleyebilirsiniz.
                         </span>
                         <button type="button" onclick="farmEviliSifirla()" class="farm-mini-btn" style="background:#2b1d22; color:#f87171;">
                             Sadece Farm Rapor Kayıtlarını Sıfırla
@@ -2219,6 +2241,7 @@
                                 <span id="fLblEvilOnizleme" style="color:#34d399;">İtem TL Değeri: 0,00 TL</span>
                                 <span id="fLblTaslakSayisi" style="color:#fbbf24; margin-left:8px;">| Açık Gün İtemi: 0</span>
                             </div>
+                            <div id="fTaslakItemChipList" style="display:flex; flex-wrap:wrap; gap:6px; width:100%;"></div>
                             <div style="display:flex; gap:6px; flex-wrap:wrap;">
                                 <button type="button" onclick="farmEvilTaslakTemizle()" class="farm-mini-btn" style="background:#374151; color:#e5e7eb;">Açık Günü Temizle</button>
                                 <button type="button" onclick="farmEvilTaslakEkle()" class="farm-mini-btn" style="background:#2563eb; color:#fff;">+ İtemi Güne Ekle</button>
@@ -2362,7 +2385,7 @@
         <div class="custom-modal-box">
             <button type="button" onclick="closeAccountModal()" class="close-modal-btn"><i class="fa-solid fa-xmark"></i></button>
             <div class="custom-modal-title" id="accountModalTitle">
-                <i class="fa-solid fa-shield-halved"></i> HESAP GİRİŞ & KAYIT
+                <i class="fa-solid fa-shield-halved"></i> HESAP GİRİŞ &amp; KAYIT
             </div>
             <div id="accountModalDesc" style="font-size: 0.85rem; color: var(--text-muted);">
                 Farm veritabanını kullanmak için kayıt açın veya hesabınıza giriş yapın.
@@ -2400,7 +2423,7 @@
                 <div style="font-weight:800; color:var(--gold-primary); margin-bottom:8px; font-size:0.9rem;">GÜN BİLGİLERİNİ DÜZENLE</div>
                 <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
                     <label style="font-size:0.82rem; color:#cbd5e1;">Gün No:
-                        <input type="number" id="editEvilGunInput" class="form-control" style="width:70px; display:inline-block;">
+                        <input type="text" id="editEvilGunInput" class="form-control" style="width:70px; display:inline-block;">
                     </label>
                     <label style="font-size:0.82rem; color:#cbd5e1;">Tarih:
                         <input type="text" id="editEvilTarihInput" class="form-control" style="width:120px; display:inline-block;">
@@ -2444,7 +2467,7 @@
             <button type="button" onclick="closeGiveawayModal()" class="close-modal-btn"><i class="fa-solid fa-xmark"></i></button>
 
             <div class="giveaway-header">
-                <h2><i class="fa-solid fa-dharmachakra" style="color: var(--gold-primary);"></i> CANLI ÇEKİLİŞ & ŞANS ÇARKI ALANI</h2>
+                <h2><i class="fa-solid fa-dharmachakra" style="color: var(--gold-primary);"></i> CANLI ÇEKİLİŞ &amp; ŞANS ÇARKI ALANI</h2>
                 <p>YouTube video yorumlarını çekin veya Twitch listesiyle çarkı çevirin!</p>
             </div>
 
@@ -2478,7 +2501,7 @@
 
                             <div style="display: flex; gap: 8px; margin-top: 8px;">
                                 <button type="button" onclick="loadManualComments()" class="btn-gold" style="flex: 1; padding: 8px 12px; font-size: 0.85rem;">
-                                    <i class="fa-solid fa-list-check"></i> Listeyi Yükle & Çarka Aktar
+                                    <i class="fa-solid fa-list-check"></i> Listeyi Yükle &amp; Çarka Aktar
                                 </button>
                             </div>
                         </div>
@@ -2493,7 +2516,7 @@
                         <div class="giveaway-numbers">
                             <div class="giveaway-number-input">
                                 <label for="drawDurationSec" style="color:var(--gold-primary);">Süre (sn):</label>
-                                <input type="number" id="drawDurationSec" class="form-control" value="4" min="1" max="60" style="width: 55px;">
+                                <input type="number" id="drawDurationSec" class="form-control" value="5" min="2" max="60" style="width: 55px;">
                             </div>
                         </div>
                     </div>
@@ -2523,6 +2546,9 @@
                     </div>
 
                     <div style="display: flex; gap: 8px; width: 100%; margin-top: 10px;">
+                        <button type="button" onclick="shuffleWheelParticipants()" id="btnShuffleWheel" class="btn-shuffle-wheel" title="Çarktaki isimlerin sırasını rastgele karıştır">
+                            <i class="fa-solid fa-shuffle"></i> KARIŞTIR
+                        </button>
                         <button type="button" onclick="spinTheWheel()" id="btnSpinWheel" class="btn-gold" style="flex: 1; padding: 10px; font-size: 0.85rem;">
                             <i class="fa-solid fa-play"></i> ÇARKI ÇEVİR
                         </button>
@@ -2666,22 +2692,38 @@
             const homeShowcase = document.getElementById('mrHomeShowcase');
             const homeCategories = document.getElementById('mrHomeCategories');
 
+            Object.values(secs).forEach(section => {
+                if (section) section.classList.add('hidden-section');
+            });
+
             if (tabKey === 'all') {
-                Object.values(secs).forEach(section => section && section.classList.add('hidden-section'));
                 if (homeShowcase) homeShowcase.classList.remove('mr-hero-hidden');
                 if (homeCategories) homeCategories.classList.remove('mr-hero-hidden');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
                 return;
             }
 
-            Object.values(secs).forEach(section => section && section.classList.add('hidden-section'));
             if (homeShowcase) homeShowcase.classList.remove('mr-hero-hidden');
             if (homeCategories) homeCategories.classList.remove('mr-hero-hidden');
 
             const selected = secs[tabKey];
             if (selected) {
                 selected.classList.remove('hidden-section');
-                setTimeout(() => selected.scrollIntoView({ behavior: 'smooth', block: 'start' }), 40);
+                if (tabKey === 'farm') {
+                    farmHavuzuYenidenHesapla();
+                    farmPazariYenidenHesapla();
+                    farmEvilListeyiYenile();
+                } else if (tabKey === 'pazar') {
+                    filterAndSortAll();
+                } else if (tabKey === 'whatsapp') {
+                    renderWhatsappGroups();
+                } else if (tabKey === 'streamers') {
+                    renderStreamersWithApiCheck();
+                }
+                setTimeout(() => {
+                    const topOffset = selected.getBoundingClientRect().top + window.scrollY - 16;
+                    window.scrollTo({ top: Math.max(0, topOffset), behavior: 'smooth' });
+                }, 40);
             }
         }
 
@@ -3001,10 +3043,9 @@
 
         function parseFarmNum(val) {
             if (val === null || val === undefined) return NaN;
-            let clean = String(val).trim();
+            let clean = String(val).trim().replace(/\s+/g, '');
             if (!clean) return NaN;
-            // Türkçe binlik ayırıcı (1.000) veya virgül (1.000,50 / 2,5) desteği
-            if (/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(clean)) {
+            if (/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(clean)) {
                 clean = clean.replace(/\./g, '').replace(',', '.');
             } else {
                 clean = clean.replace(',', '.');
@@ -3414,6 +3455,29 @@
             document.getElementById('fLblEvilOnizleme').innerText = `İtem TL Değeri: ${formatFarmTl(tl)}`;
         }
 
+        function renderTaslakItemChips() {
+            const chipBox = document.getElementById('fTaslakItemChipList');
+            if (!chipBox) return;
+            if (!farmState.evil_taslak_itemler.length) {
+                chipBox.innerHTML = "";
+                return;
+            }
+            chipBox.innerHTML = farmState.evil_taslak_itemler.map((it, idx) => `
+                <span style="display:inline-flex; align-items:center; gap:6px; background:#232a3b; border:1px solid rgba(243,195,68,0.4); color:#fff; padding:3px 9px; border-radius:999px; font-size:0.78rem;">
+                    ${Number(it.adet || 0)}x ${escapeHtml(it.item || "")} (${formatFarmTl(it.tl_deger || 0)})
+                    <button type="button" onclick="farmEvilTaslakSil(${idx})" style="background:none; border:none; color:#f87171; cursor:pointer; font-weight:800;">×</button>
+                </span>
+            `).join('');
+        }
+
+        function farmEvilTaslakSil(idx) {
+            if (!requireMemberForWrite()) return;
+            if (idx < 0 || idx >= farmState.evil_taslak_itemler.length) return;
+            farmState.evil_taslak_itemler.splice(idx, 1);
+            farmTaslakOzetGuncelle();
+            saveMemberFarmData();
+        }
+
         function farmTaslakOzetGuncelle() {
             const dropTop = farmState.evil_taslak_itemler.reduce((acc, x) => acc + Number(x.tl_deger || 0), 0);
             const malInput = parseFarmNum(document.getElementById('fEntryEvilMaliyet').value);
@@ -3425,6 +3489,7 @@
             const netEl = document.getElementById('fLblEvilTaslakNet');
             netEl.innerText = formatFarmTl(net, true);
             netEl.style.color = net >= 0 ? "#34d399" : "#f87171";
+            renderTaslakItemChips();
         }
 
         function farmEvilTaslakEkle() {
@@ -3542,9 +3607,9 @@
             document.getElementById('evilDetailSummary').innerText =
                 `Drop: ${formatFarmTl(dropTl)}  |  Maliyet: ${formatFarmTl(maliyetTl)}  |  Net: ${formatFarmTl(netKar, true)}`;
 
-            document.getElementById('evilEditGunInput').value = Number(hedef.gun || 1);
-            document.getElementById('evilEditTarihInput').value = hedef.tarih || "";
-            document.getElementById('evilEditMaliyetInput').value = String(maliyetTl);
+            document.getElementById('editEvilGunInput').value = Number(hedef.gun || 1);
+            document.getElementById('editEvilTarihInput').value = hedef.tarih || "";
+            document.getElementById('editEvilMaliyetInput').value = String(maliyetTl);
 
             const body = document.getElementById('evilDetailBody');
             body.innerHTML = "";
@@ -3894,6 +3959,50 @@
             drawWheel(wheelSlices);
         }
 
+        function shuffleArrayInPlace(arr) {
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        function shuffleWheelParticipants() {
+            if (isSpinning) {
+                showCustomAlert("Çark dönerken karıştırma yapılamaz.", "UYARI");
+                return;
+            }
+            if (!finalParticipantsPool || finalParticipantsPool.length < 2) {
+                showCustomAlert("Karıştırmak için çarkta en az 2 katılımcı olmalıdır.", "UYARI");
+                return;
+            }
+
+            shuffleArrayInPlace(finalParticipantsPool);
+            if (currentGiveawayMethod === 'manual') {
+                document.getElementById('manualCommentsText').value = finalParticipantsPool
+                    .map(p => typeof p === 'object' ? p.author : p)
+                    .join('\n');
+            }
+
+            const container = document.getElementById('participantsContainer');
+            let listHtml = "";
+            finalParticipantsPool.forEach((p, idx) => {
+                const authorName = typeof p === 'object' ? p.author : p;
+                const commentText = typeof p === 'object' ? p.text : '';
+                listHtml += `
+                    <div class="participant-item">
+                        <span><strong>${idx + 1}.</strong> ${escapeHtml(authorName)}</span>
+                        <span class="comment-text">${escapeHtml(commentText)}</span>
+                    </div>
+                `;
+            });
+            container.innerHTML = listHtml;
+            container.style.display = 'flex';
+
+            updateWheelData(finalParticipantsPool);
+            document.getElementById('wheelWinnerDisplay').innerHTML = `<span style="color:#60a5fa;">🔀 Çarktaki katılımcılar rastgele karıştırıldı!</span>`;
+        }
+
         function spinTheWheel() {
             if (isSpinning) return;
             if (!wheelSlices || wheelSlices.length === 0) {
@@ -3901,30 +4010,42 @@
                 return;
             }
 
-            const durationSec = parseInt(document.getElementById('drawDurationSec').value) || 4;
+            const durationSec = Math.max(2, parseInt(document.getElementById('drawDurationSec').value) || 5);
             isSpinning = true;
-            document.getElementById('wheelWinnerDisplay').innerText = "Çark dönüyor...";
+            document.getElementById('wheelWinnerDisplay').innerText = "Çark sola doğru dönüyor...";
             document.getElementById('btnSpinWheel').disabled = true;
+            const btnShuffle = document.getElementById('btnShuffleWheel');
+            if (btnShuffle) btnShuffle.disabled = true;
 
             const totalSlices = wheelSlices.length;
             const sliceAngle = (2 * Math.PI) / totalSlices;
+            const pointerAngle = 1.5 * Math.PI; // Üstteki kırmızı ok (12 yönü)
 
             const winningIndex = Math.floor(Math.random() * totalSlices);
-            const targetSliceCenterAngle = winningIndex * sliceAngle + sliceAngle / 2;
-            const extraSpins = 4 + Math.floor(Math.random() * 3);
-            const finalAngle = (2 * Math.PI * extraSpins) + ((3 * Math.PI / 2) - targetSliceCenterAngle);
+            const sliceCenterOffset = winningIndex * sliceAngle + sliceAngle / 2;
 
+            // Sola doğru (saat yönünün tersi = negatif açı yönünde) en az 5 tam tur + yavaşlama
+            const minSpins = 5 + Math.floor(Math.random() * 2);
+            const normalizedCurrent = ((currentAngle % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+            const targetMod = (((pointerAngle - sliceCenterOffset) % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+
+            let deltaLeft = normalizedCurrent - targetMod;
+            if (deltaLeft < 0) deltaLeft += 2 * Math.PI;
+
+            const totalLeftRotation = (2 * Math.PI * minSpins) + deltaLeft;
             const startAngle = currentAngle;
-            const distance = finalAngle - startAngle;
+            const finalAngle = startAngle - totalLeftRotation;
+
             const startTime = performance.now();
             const durationMs = durationSec * 1000;
 
             function animateSpin(currentTime) {
                 const elapsed = currentTime - startTime;
                 if (elapsed < durationMs) {
-                    const progress = elapsed / durationMs;
-                    const easeProgress = 1 - Math.pow(1 - progress, 3);
-                    currentAngle = startAngle + distance * easeProgress;
+                    const t = elapsed / durationMs;
+                    // Hızlı başlayıp sonlara doğru yumuşak yavaşlayan eğri
+                    const easeOutCubic = 1 - Math.pow(1 - t, 3);
+                    currentAngle = startAngle - totalLeftRotation * easeOutCubic;
                     drawWheel(wheelSlices);
                     requestAnimationFrame(animateSpin);
                 } else {
@@ -3932,6 +4053,7 @@
                     drawWheel(wheelSlices);
                     isSpinning = false;
                     document.getElementById('btnSpinWheel').disabled = false;
+                    if (btnShuffle) btnShuffle.disabled = false;
 
                     const winnerName = wheelSlices[winningIndex];
                     document.getElementById('wheelWinnerDisplay').innerHTML = `🎉 KAZANAN: <span style="color:var(--gold-primary); font-size:1.1rem;">${escapeHtml(winnerName)}</span>`;
@@ -3939,8 +4061,7 @@
                     finalParticipantsPool = finalParticipantsPool.filter(p => (typeof p === 'object' ? p.author : p) !== winnerName);
 
                     if (currentGiveawayMethod === 'manual') {
-                        document.getElementById('manualCommentsText').value = finalParticipantsPool.map(p => typeof p === 'object' ? p.author : p).join('
-');
+                        document.getElementById('manualCommentsText').value = finalParticipantsPool.map(p => typeof p === 'object' ? p.author : p).join('\n');
                     }
 
                     updateParticipantsUIAndPool();
@@ -4540,8 +4661,7 @@
         function createEqCard(eq, indexKey) {
             let specsHtml = '';
             if (eq.specs) {
-                const lines = eq.specs.split('
-');
+                const lines = eq.specs.split('\n');
                 lines.forEach(line => {
                     if (line.includes(':')) {
                         const parts = line.split(':');
@@ -4723,9 +4843,7 @@
                 return;
             }
 
-            const text = encodeURIComponent(`Merhaba MusaRUZGAR, teklif/sipariş mesajım (${currentSelectedGame === 'knight' ? 'Knight Online' : 'Rise Online'}): 
-
-${offerMsg}`);
+            const text = encodeURIComponent(`Merhaba MusaRUZGAR, teklif/sipariş mesajım (${currentSelectedGame === 'knight' ? 'Knight Online' : 'Rise Online'}):\n\n${offerMsg}`);
             window.open(`https://wa.me/${phone}?text=${text}`, '_blank', 'noopener');
         }
 
@@ -4819,8 +4937,7 @@ ${offerMsg}`);
                 return;
             }
 
-            const lines = text.split('
-').map(l => l.trim()).filter(l => l.length > 0);
+            const lines = text.split('\n').map(l => l.trim()).filter(l => l.length > 0);
             rawCommentsList = lines.map(line => ({
                 author: line,
                 text: "Manuel Liste Katılımcısı"
@@ -4856,10 +4973,12 @@ ${offerMsg}`);
 
             let listHtml = "";
             finalParticipantsPool.forEach((p, idx) => {
+                const authorName = typeof p === 'object' ? p.author : p;
+                const commentText = typeof p === 'object' ? p.text : '';
                 listHtml += `
                     <div class="participant-item">
-                        <span><strong>${idx + 1}.</strong> ${escapeHtml(p.author)}</span>
-                        <span class="comment-text">${escapeHtml(p.text)}</span>
+                        <span><strong>${idx + 1}.</strong> ${escapeHtml(authorName)}</span>
+                        <span class="comment-text">${escapeHtml(commentText)}</span>
                     </div>
                 `;
             });
@@ -4871,7 +4990,7 @@ ${offerMsg}`);
         }
 
         function startGiveawayDraw() {
-            const durationSec = parseInt(document.getElementById('drawDurationSec').value) || 4;
+            const durationSec = parseInt(document.getElementById('drawDurationSec').value) || 5;
             const statusMsg = document.getElementById('giveawayStatus');
             const winnerBox = document.getElementById('winnerDisplayBox');
             const winnerListEl = document.getElementById('winnerList');
