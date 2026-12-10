@@ -540,57 +540,6 @@
             text-shadow: 0 0 4px rgba(37, 211, 102, 0.5);
         }
 
-        .section-subtitle {
-            font-size: 0.85rem;
-            color: #e2c06b;
-            font-weight: 700;
-            letter-spacing: 1.2px;
-            text-transform: uppercase;
-            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
-        }
-
-        .stats-container {
-            display: flex;
-            justify-content: center;
-            width: 100%;
-            max-width: 300px;
-        }
-
-        .stat-card {
-            width: 100%;
-            background: rgba(14, 12, 18, 0.85);
-            border: 1px solid var(--card-border);
-            border-radius: 10px;
-            padding: 12px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-            backdrop-filter: blur(5px);
-            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
-        }
-
-        .stat-card i {
-            color: var(--gold-primary);
-            font-size: 1.2rem;
-            margin-bottom: 5px;
-        }
-
-        .stat-title {
-            font-size: 0.75rem;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 2px;
-        }
-
-        .stat-value {
-            font-size: 1.2rem;
-            font-weight: 700;
-            color: #fff;
-            font-family: 'Cinzel', serif;
-        }
-
         .filter-container {
             display: flex;
             gap: 12px;
@@ -1680,7 +1629,7 @@
                 <video src="anasayfa.mp4" poster="anasayfa.jpg" class="mr-hero-banner-media" autoplay muted loop playsinline preload="metadata"></video>
                 <div class="mr-hero-actions">
                     <button type="button" class="mr-hero-btn primary" onclick="openAccountModal('login')"><i class="fa-solid fa-user-shield"></i> HESAPLARIM</button>
-                    <a href="https://www.youtube.com/@MusaRuzgar" target="_blank" rel="noopener noreferrer" class="mr-hero-btn secondary"><i class="fa-brands fa-youtube"></i> YOUTUBE</a>
+                    <a href="https://www.youtube.com/@MusaR%C3%BCzgar/videos" target="_blank" rel="noopener noreferrer" class="mr-hero-btn secondary"><i class="fa-brands fa-youtube"></i> YOUTUBE</a>
                     <a href="https://www.instagram.com/musaruzgar/" target="_blank" rel="noopener noreferrer" class="mr-hero-btn secondary"><i class="fa-brands fa-instagram"></i> INSTAGRAM</a>
                     <a href="https://wa.me/905393112169" target="_blank" rel="noopener noreferrer" class="mr-hero-btn secondary"><i class="fa-brands fa-whatsapp"></i> WHATSAPP</a>
                 </div>
@@ -1741,17 +1690,18 @@
                     <button type="button" onclick="showAdminTab('tabStreamer')" id="btnTabStreamer" class="admin-nav-btn">Yayıncı Ekle</button>
                     <button type="button" onclick="showAdminTab('tabStreamerManage')" id="btnTabStreamerManage" class="admin-nav-btn">Yayıncı Listesi</button>
                     <button type="button" onclick="showAdminTab('tabItem')" id="btnTabItem" class="admin-nav-btn">İlan Ekle</button>
+                    <button type="button" onclick="showAdminTab('tabWhatsapp')" id="btnTabWhatsapp" class="admin-nav-btn">WhatsApp Grupları</button>
                     <button type="button" onclick="showAdminTab('tabApi')" id="btnTabApi" class="admin-nav-btn">API Ayarları</button>
                 </div>
 
                 <div id="tabLogo" class="admin-tab-content active">
                     <h3><i class="fa-solid fa-gamepad"></i> OYUN BUTON GÖRSELLERİ</h3>
                     <div class="form-group">
-                        <label>Knight Online Görseli</label>
+                        <label>Knight Online Görseli (knight.png)</label>
                         <input type="file" id="knightImgFile" class="form-control" accept="image/*">
                     </div>
                     <div class="form-group">
-                        <label>Rise Online Görseli</label>
+                        <label>Rise Online Görseli (rise.png)</label>
                         <input type="file" id="riseImgFile" class="form-control" accept="image/*">
                     </div>
                     <button type="button" onclick="updateGameTabImages()" id="uploadGameImgsBtn" class="btn-gold" style="width: 100%; margin-top: 5px;">
@@ -1782,7 +1732,7 @@
                     </div>
                     <div class="form-group">
                         <label>Kanal Linki</label>
-                        <input type="text" id="newStreamerUrl" class="form-control" placeholder="Örn: https://www.youtube.com/@MusaRuzgar">
+                        <input type="text" id="newStreamerUrl" class="form-control" placeholder="Örn: https://www.youtube.com/@MusaR%C3%BCzgar/videos">
                     </div>
                     <div class="form-group">
                         <label>Takipçi / Abone Sayısı</label>
@@ -1853,6 +1803,24 @@
                     </button>
                 </div>
 
+                <div id="tabWhatsapp" class="admin-tab-content">
+                    <h3><i class="fa-brands fa-whatsapp" style="color: #25d366;"></i> WHATSAPP GRUP YÖNETİMİ</h3>
+                    <div class="form-group">
+                        <label>Grup / Server İsmi</label>
+                        <input type="text" id="newWaGroupTitle" class="form-control" placeholder="Örn: Rise Online Galantis">
+                    </div>
+                    <div class="form-group">
+                        <label>WhatsApp Davet Linki</label>
+                        <input type="text" id="newWaGroupLink" class="form-control" placeholder="https://chat.whatsapp.com/...">
+                    </div>
+                    <button type="button" onclick="addWhatsappGroup()" class="btn-gold" style="width: 100%; margin-top: 5px;">
+                        <i class="fa-solid fa-plus"></i> Listeye Ekle
+                    </button>
+                    <div id="adminWhatsappList" class="admin-streamer-list">
+                        <div style="color:var(--text-muted); text-align:center;">Yükleniyor...</div>
+                    </div>
+                </div>
+
                 <div id="tabApi" class="admin-tab-content">
                     <h3><i class="fa-solid fa-key"></i> API AYARLARI</h3>
                     <div class="form-group" style="margin-top: 10px;">
@@ -1866,23 +1834,14 @@
             </div>
         </div>
 
-        <!-- İSTATİSTİK SAYACI -->
-        <div class="stats-container">
-            <div class="stat-card">
-                <i class="fa-solid fa-users"></i>
-                <div class="stat-title">Toplam Ziyaretçi</div>
-                <div class="stat-value" id="totalVisitsCount">Yükleniyor...</div>
-            </div>
-        </div>
-
         <!-- OYUN SEÇİM SEKMESİ -->
         <div class="game-tabs-container">
             <button type="button" onclick="switchGame('knight')" id="knightTabBtn" class="game-tab-btn active">
-                <img id="knightTabImg" src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=100&auto=format&fit=crop" class="game-tab-img" alt="Knight Online">
+                <img id="knightTabImg" src="knight.png" class="game-tab-img" alt="Knight Online">
                 <span class="game-tab-title">Knight Online</span>
             </button>
             <button type="button" onclick="switchGame('rise')" id="riseTabBtn" class="game-tab-btn">
-                <img id="riseTabImg" src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=100&auto=format&fit=crop" class="game-tab-img" alt="Rise Online">
+                <img id="riseTabImg" src="rise.png" class="game-tab-img" alt="Rise Online">
                 <span class="game-tab-title">Rise Online</span>
             </button>
         </div>
@@ -1938,7 +1897,6 @@
                     </div>
                     <div class="divider-line"></div>
                 </div>
-                <div class="section-subtitle">(Sizin Satılık Eşyalarınız)</div>
             </div>
             <div class="items-grid" id="consignmentContainer"></div>
 
@@ -1970,7 +1928,6 @@
                     </div>
                     <div class="divider-line"></div>
                 </div>
-                <div class="section-subtitle">Farm veritabanını kullanmak için üye girişi/kayıt ile hesabınıza kaydedin</div>
             </div>
 
             <div class="farm-kitap-wrapper">
@@ -1986,8 +1943,8 @@
 
                     <div class="farm-subtabs">
                         <button type="button" id="farmSubBtnGb" onclick="switchFarmSubTab('gb')" class="farm-subtab-btn active">1. GB Havuzu</button>
-                        <button type="button" id="farmSubBtnPazar" onclick="switchFarmSubTab('pazar')" class="farm-subtab-btn">2. İtem Pazar</button>
-                        <button type="button" id="farmSubBtnEvil" onclick="switchFarmSubTab('evil')" class="farm-subtab-btn">3. Evil Wizard</button>
+                        <button type="button" id="farmSubBtnPazar" onclick="switchFarmSubTab('pazar')" class="farm-subtab-btn">2. Pazar Raporu</button>
+                        <button type="button" id="farmSubBtnEvil" onclick="switchFarmSubTab('evil')" class="farm-subtab-btn">3. Farm Rapor</button>
                     </div>
                 </div>
 
@@ -1995,7 +1952,7 @@
                 <div id="farmPaneGb" class="farm-module-pane active">
                     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
                         <span style="font-size:0.85rem; color:#94a3b8; font-style:italic;">
-                            Yalnızca GB alış/satış havuzunu hesaplar; İtem Pazar ve Evil Wizard verilerini etkilemez.
+                            Yalnızca GB alış/satış havuzunu hesaplar; Pazar Raporu ve Farm Rapor verilerini etkilemez.
                         </span>
                         <button type="button" onclick="farmHavuzuSifirla()" class="farm-mini-btn" style="background:#2b1d22; color:#f87171;">
                             Sadece GB Havuzunu Sıfırla
@@ -2078,14 +2035,14 @@
                     </div>
                 </div>
 
-                <!-- 2. MODÜL: İTEM PAZAR -->
+                <!-- 2. MODÜL: PAZAR RAPORU -->
                 <div id="farmPanePazar" class="farm-module-pane">
                     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
                         <span style="font-size:0.85rem; color:#94a3b8; font-style:italic;">
                             Yalnızca eşya alış-satış kârını hesaplar; GB havuzundaki bakiye veya kâra karışmaz.
                         </span>
                         <button type="button" onclick="farmPazariSifirla()" class="farm-mini-btn" style="background:#2b1d22; color:#f87171;">
-                            Sadece İtem Pazar'ı Sıfırla
+                            Sadece Pazar Raporu'nu Sıfırla
                         </button>
                     </div>
 
@@ -2189,14 +2146,14 @@
                     </div>
                 </div>
 
-                <!-- 3. MODÜL: EVIL WIZARD -->
+                <!-- 3. MODÜL: FARM RAPOR -->
                 <div id="farmPaneEvil" class="farm-module-pane">
                     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
                         <span style="font-size:0.85rem; color:#94a3b8; font-style:italic;">
-                            Sadece Evil Wizard 24 saat drop & maliyet hesabını tutar. Kayda tıklayınca gün detayını açar.
+                            24 saat drop & maliyet hesabını tutar. Kayda tıklayınca gün detayını açar, Düzenle ile güncelleyebilirsiniz.
                         </span>
                         <button type="button" onclick="farmEviliSifirla()" class="farm-mini-btn" style="background:#2b1d22; color:#f87171;">
-                            Sadece Evil Kayıtlarını Sıfırla
+                            Sadece Farm Rapor Kayıtlarını Sıfırla
                         </button>
                     </div>
 
@@ -2210,7 +2167,7 @@
                             <span class="farm-stat-val" id="fLblEvilTaslakNet" style="color:#60a5fa;">0,00 TL</span>
                         </div>
                         <div class="farm-stat-box">
-                            <span class="farm-stat-label">SADECE EVİL NET KÂR</span>
+                            <span class="farm-stat-label">SADECE FARM NET KÂR</span>
                             <span class="farm-stat-val" id="fLblEvilGenelNet" style="color:#fbbf24;">0,00 TL</span>
                         </div>
                         <div class="farm-stat-box">
@@ -2228,18 +2185,19 @@
                                 <input type="text" id="fEntryEvilTarih" class="form-control" style="width:110px; display:inline-block;" value="10.12.2026">
                             </label>
                             <label style="font-size:0.85rem; color:#cbd5e1;">İtem:
-                                <select id="fComboEvilItem" class="form-control" style="width:145px; display:inline-block;">
-                                    <option value="Exp Raptor">Exp Raptor</option>
+                                <select id="fComboEvilItem" class="form-control" style="width:165px; display:inline-block;">
                                     <option value="Raptor">Raptor</option>
-                                    <option value="Exp shard">Exp shard</option>
+                                    <option value="Exp Raptor">Exp Raptor</option>
                                     <option value="Shard">Shard</option>
-                                    <option value="Exp İİ">Exp İİ</option>
-                                    <option value="ii">ii</option>
-                                    <option value="Exp ib">Exp ib</option>
-                                    <option value="İb">İb</option>
+                                    <option value="Exp Shard">Exp Shard</option>
+                                    <option value="İron Bow">İron Bow</option>
+                                    <option value="Exp İron Bow">Exp İron Bow</option>
+                                    <option value="İron İmpach">İron İmpach</option>
+                                    <option value="Exp İron İmpach">Exp İron İmpach</option>
+                                    <option value="Boş Exp İtemler">Boş Exp İtemler</option>
                                     <option value="Bus">Bus</option>
                                     <option value="Bes">Bes</option>
-                                    <option value="Yan exp eşyalar">Yan exp eşyalar</option>
+                                    <option value="Coin">Coin</option>
                                 </select>
                             </label>
                             <label style="font-size:0.85rem; color:#cbd5e1;">Adet:
@@ -2252,7 +2210,7 @@
                                 <input type="text" id="fEntryEvilKur" class="form-control" style="width:75px; display:inline-block;" oninput="farmEvilOnizleme()">
                             </label>
                             <label style="font-size:0.85rem; color:#cbd5e1;">Gün Maliyet:
-                                <input type="text" id="fEntryEvilMaliyet" class="form-control" style="width:80px; display:inline-block;" value="2500" oninput="farmTaslakOzetGuncelle()">
+                                <input type="text" id="fEntryEvilMaliyet" class="form-control" style="width:90px; display:inline-block;" value="0" placeholder="Örn: 1.000" oninput="farmTaslakOzetGuncelle()">
                             </label>
                         </div>
 
@@ -2283,11 +2241,13 @@
                         <table class="farm-table">
                             <thead>
                                 <tr>
+                                    <th>Gün</th>
                                     <th>Tarih</th>
                                     <th>Çıkan İtemler (Tıkla Detay Gör)</th>
                                     <th>Drop Toplam TL</th>
                                     <th>Günlük Maliyet</th>
                                     <th>Net Kâr</th>
+                                    <th>İşlem</th>
                                 </tr>
                             </thead>
                             <tbody id="fEvilTableBody"></tbody>
@@ -2341,9 +2301,8 @@
                     <div class="section-title"><i class="fa-brands fa-whatsapp" style="color:#25d366"></i> WHATSAPP OYUNCU GRUPLARI</div>
                     <div class="divider-line"></div>
                 </div>
-                <div class="section-subtitle">Knight Online ve Rise Online topluluklarına katıl</div>
             </div>
-            <div class="wa-groups-grid">
+            <div id="waGroupsGrid" class="wa-groups-grid">
                 <a href="https://chat.whatsapp.com/GqQdDxcYNj0DfJruk4RVyO" target="_blank" rel="noopener" class="btn-group-card"><i class="fa-brands fa-whatsapp" style="font-size:1.2rem;color:#25d366"></i> Rise Galantis Tıkla</a>
                 <a href="https://chat.whatsapp.com/HEhizXzHOHX9wm26t3B4te?s=cl&p=a&mlu=4&ilr=4" target="_blank" rel="noopener" class="btn-group-card"><i class="fa-brands fa-whatsapp" style="font-size:1.2rem;color:#25d366"></i> Rise Mobil Tıkla</a>
                 <a href="https://chat.whatsapp.com/I84huNYeVwaJkigmmq8rXg?s=cl&p=a&mlu=4&ilr=4" target="_blank" rel="noopener" class="btn-group-card"><i class="fa-brands fa-whatsapp" style="font-size:1.2rem;color:#25d366"></i> Knight Yeni Server Tıkla</a>
@@ -2430,14 +2389,30 @@
         </div>
     </div>
 
-    <!-- EVIL GÜN DETAY MODALI -->
+    <!-- EVIL GÜN DETAY VE DÜZENLEME MODALI -->
     <div id="evilDetailModalOverlay" class="custom-modal-overlay">
-        <div class="custom-modal-box" style="max-width: 680px;">
+        <div class="custom-modal-box" style="max-width: 720px;">
             <button type="button" onclick="closeEvilDetailModal()" class="close-modal-btn"><i class="fa-solid fa-xmark"></i></button>
             <div class="custom-modal-title" id="evilDetailTitle">GÜN DETAY RAPORU</div>
             <div id="evilDetailSummary" style="font-size:0.88rem; color:#f5b041; font-weight:700;"></div>
+
+            <div id="evilEditControls" style="display:none; background:#141923; border:1px solid #2b364b; border-radius:10px; padding:12px; text-align:left;">
+                <div style="font-weight:800; color:var(--gold-primary); margin-bottom:8px; font-size:0.9rem;">GÜN BİLGİLERİNİ DÜZENLE</div>
+                <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+                    <label style="font-size:0.82rem; color:#cbd5e1;">Gün No:
+                        <input type="number" id="editEvilGunInput" class="form-control" style="width:70px; display:inline-block;">
+                    </label>
+                    <label style="font-size:0.82rem; color:#cbd5e1;">Tarih:
+                        <input type="text" id="editEvilTarihInput" class="form-control" style="width:120px; display:inline-block;">
+                    </label>
+                    <label style="font-size:0.82rem; color:#cbd5e1;">Günlük Maliyet (TL):
+                        <input type="text" id="editEvilMaliyetInput" class="form-control" style="width:110px; display:inline-block;" placeholder="Örn: 1.000">
+                    </label>
+                </div>
+            </div>
+
             <div class="farm-table-wrap" style="max-height:280px; overflow-y:auto;">
-                <table class="farm-table" style="min-width:460px;">
+                <table class="farm-table" style="min-width:520px;">
                     <thead>
                         <tr>
                             <th>Alınan İtem</th>
@@ -2450,7 +2425,16 @@
                     <tbody id="evilDetailBody"></tbody>
                 </table>
             </div>
-            <button type="button" onclick="closeEvilDetailModal()" class="btn-gold" style="width:100%;">Kapat</button>
+
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <button type="button" id="btnToggleEvilEdit" onclick="toggleEvilEditMode()" class="farm-mini-btn" style="flex:1; background:#1d4ed8; color:#fff; padding:10px;">
+                    <i class="fa-solid fa-pen-to-square"></i> Düzenle
+                </button>
+                <button type="button" id="btnSaveEvilEdit" onclick="saveEvilDayEdit()" class="btn-gold" style="flex:1; display:none; padding:10px;">
+                    <i class="fa-solid fa-floppy-disk"></i> Değişiklikleri Kaydet
+                </button>
+                <button type="button" onclick="closeEvilDetailModal()" class="btn-gold" style="flex:1; padding:10px;">Kapat</button>
+            </div>
         </div>
     </div>
 
@@ -2580,6 +2564,12 @@
 
         const ADMIN_UID = "h6dkLUGyioWet1jszC07PrFawqG2";
 
+        const DEFAULT_WA_GROUPS = [
+            { id: "default_1", title: "Rise Galantis Tıkla", url: "https://chat.whatsapp.com/GqQdDxcYNj0DfJruk4RVyO" },
+            { id: "default_2", title: "Rise Mobil Tıkla", url: "https://chat.whatsapp.com/HEhizXzHOHX9wm26t3B4te?s=cl&p=a&mlu=4&ilr=4" },
+            { id: "default_3", title: "Knight Yeni Server Tıkla", url: "https://chat.whatsapp.com/I84huNYeVwaJkigmmq8rXg?s=cl&p=a&mlu=4&ilr=4" }
+        ];
+
         let currentMemberUser = null;
         let isAdminLoggedIn = false;
         let memberAuthMode = 'login';
@@ -2587,6 +2577,7 @@
         let globalItemsData = [];
         let globalEquipmentsData = [];
         let globalStreamersData = [];
+        let globalWhatsappGroups = [...DEFAULT_WA_GROUPS];
         let storedTwitchWorkerUrl = "";
 
         let rawCommentsList = [];
@@ -2613,6 +2604,8 @@
         let farmSelectedGbIdx = null;
         let farmSelectedStokUid = null;
         let farmSelectedEvilUid = null;
+        let activeModalEvilUid = null;
+        let isEditingEvilModal = false;
         let farmSecimMap = {};
 
         window.addEventListener('DOMContentLoaded', () => {
@@ -2620,7 +2613,7 @@
             loadSettings();
             loadDataFromFirebase();
             loadStreamers();
-            incrementAndGetVisitorStats();
+            loadWhatsappGroups();
             initWheelCanvas();
             farmHavuzuYenidenHesapla();
             farmPazariYenidenHesapla();
@@ -2881,6 +2874,7 @@
                 farmHavuzuYenidenHesapla();
                 farmPazariYenidenHesapla();
                 farmEvilListeyiYenile();
+                renderAdminWhatsappList();
 
                 if (syncStatus) {
                     syncStatus.innerText = "Farm veritabanını kullanmak için sağ üstten Kayıt Ol / Giriş Yap ekranını açın.";
@@ -2925,6 +2919,7 @@
                 syncStatus.style.color = "#34d399";
             }
 
+            renderAdminWhatsappList();
             await loadMemberFarmData(user.uid);
         }
 
@@ -3006,8 +3001,14 @@
 
         function parseFarmNum(val) {
             if (val === null || val === undefined) return NaN;
-            const clean = String(val).trim().replace(",", ".");
+            let clean = String(val).trim();
             if (!clean) return NaN;
+            // Türkçe binlik ayırıcı (1.000) veya virgül (1.000,50 / 2,5) desteği
+            if (/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(clean)) {
+                clean = clean.replace(/\./g, '').replace(',', '.');
+            } else {
+                clean = clean.replace(',', '.');
+            }
             return Number(clean);
         }
 
@@ -3428,7 +3429,7 @@
 
         function farmEvilTaslakEkle() {
             if (!requireMemberForWrite()) return;
-            const itemAdi = document.getElementById('fComboEvilItem').value || "Yan exp eşyalar";
+            const itemAdi = document.getElementById('fComboEvilItem').value || "Coin";
             const adet = parseFarmNum(document.getElementById('fEntryEvilAdet').value);
             const mFiyat = parseFarmNum(document.getElementById('fEntryEvilM').value);
             const gbKur = parseFarmNum(document.getElementById('fEntryEvilKur').value);
@@ -3477,7 +3478,7 @@
             const gunNo = (!isNaN(gunRaw) && gunRaw >= 1) ? Math.floor(gunRaw) : farmSiradakiGunNo();
             const malRaw = parseFarmNum(document.getElementById('fEntryEvilMaliyet').value);
             if (isNaN(malRaw) || malRaw < 0) {
-                showCustomAlert("Günlük maliyete geçerli sayı girin.", "UYARI");
+                showCustomAlert("Günlük maliyete geçerli sayı girin (örnek: 1.000 veya 0).", "UYARI");
                 return;
             }
 
@@ -3531,30 +3532,132 @@
             return 0;
         }
 
-        function openEvilDetailModal(uid) {
-            const hedef = farmState.evil_gunler.find(g => g.uid === uid);
+        function renderEvilDetailModalContent(hedef, allowEdit = false) {
             if (!hedef) return;
-            document.getElementById('evilDetailTitle').innerHTML = `<i class="fa-solid fa-calendar-day"></i> ${escapeHtml(hedef.tarih)} — Gün Detay Raporu`;
+            const dropTl = Number(hedef.drop_tl || 0);
+            const maliyetTl = Number(hedef.maliyet || 0);
+            const netKar = Number(hedef.net_kar !== undefined ? hedef.net_kar : (dropTl - maliyetTl));
+
+            document.getElementById('evilDetailTitle').innerHTML = `<i class="fa-solid fa-calendar-day"></i> Gün #${Number(hedef.gun || 1)} (${escapeHtml(hedef.tarih)}) — Detay Raporu`;
             document.getElementById('evilDetailSummary').innerText =
-                `Drop: ${formatFarmTl(hedef.drop_tl || 0)}  |  Maliyet: ${formatFarmTl(hedef.maliyet || 0)}  |  Net: ${formatFarmTl(hedef.net_kar || 0, true)}`;
+                `Drop: ${formatFarmTl(dropTl)}  |  Maliyet: ${formatFarmTl(maliyetTl)}  |  Net: ${formatFarmTl(netKar, true)}`;
+
+            document.getElementById('evilEditGunInput').value = Number(hedef.gun || 1);
+            document.getElementById('evilEditTarihInput').value = hedef.tarih || "";
+            document.getElementById('evilEditMaliyetInput').value = String(maliyetTl);
 
             const body = document.getElementById('evilDetailBody');
             body.innerHTML = "";
-            (hedef.itemler || []).forEach(it => {
+            (hedef.itemler || []).forEach((it, idx) => {
                 const tr = document.createElement('tr');
-                tr.innerHTML = `
-                    <td>${escapeHtml(it.item || "")}</td>
-                    <td>${Number(it.adet || 0)}</td>
-                    <td>${Number(it.m_fiyat || 0)} M</td>
-                    <td>${formatFarmTl(it.gb_kur || 0)}</td>
-                    <td>${formatFarmTl(it.tl_deger || 0)}</td>
-                `;
+                if (allowEdit) {
+                    tr.innerHTML = `
+                        <td>${escapeHtml(it.item || "")}</td>
+                        <td><input type="text" class="form-control modal-edit-adet" data-idx="${idx}" value="${Number(it.adet || 0)}" style="width:70px; padding:4px 6px; text-align:center;"></td>
+                        <td><input type="text" class="form-control modal-edit-m" data-idx="${idx}" value="${Number(it.m_fiyat || 0)}" style="width:80px; padding:4px 6px; text-align:center;"></td>
+                        <td><input type="text" class="form-control modal-edit-kur" data-idx="${idx}" value="${Number(it.gb_kur || 0)}" style="width:80px; padding:4px 6px; text-align:center;"></td>
+                        <td>${formatFarmTl(it.tl_deger || 0)}</td>
+                    `;
+                } else {
+                    tr.innerHTML = `
+                        <td>${escapeHtml(it.item || "")}</td>
+                        <td>${Number(it.adet || 0)}</td>
+                        <td>${Number(it.m_fiyat || 0)} M</td>
+                        <td>${formatFarmTl(it.gb_kur || 0)}</td>
+                        <td>${formatFarmTl(it.tl_deger || 0)}</td>
+                    `;
+                }
                 body.appendChild(tr);
             });
+        }
+
+        function openEvilDetailModal(uid, startInEdit = false) {
+            const hedef = farmState.evil_gunler.find(g => g.uid === uid);
+            if (!hedef) return;
+            activeModalEvilUid = uid;
+            isEditingEvilModal = Boolean(startInEdit);
+
+            document.getElementById('evilEditControls').style.display = isEditingEvilModal ? 'block' : 'none';
+            document.getElementById('btnToggleEvilEdit').style.display = isEditingEvilModal ? 'none' : 'inline-flex';
+            document.getElementById('btnSaveEvilEdit').style.display = isEditingEvilModal ? 'inline-flex' : 'none';
+
+            renderEvilDetailModalContent(hedef, isEditingEvilModal);
             document.getElementById('evilDetailModalOverlay').style.display = 'flex';
         }
 
+        function toggleEvilEditMode() {
+            if (!requireMemberForWrite()) return;
+            if (!activeModalEvilUid) return;
+            openEvilDetailModal(activeModalEvilUid, true);
+        }
+
+        function saveEvilDayEdit() {
+            if (!requireMemberForWrite()) return;
+            if (!activeModalEvilUid) return;
+            const idx = farmState.evil_gunler.findIndex(g => g.uid === activeModalEvilUid);
+            if (idx === -1) return;
+
+            const gunVal = parseFarmNum(document.getElementById('editEvilGunInput').value);
+            const tarihVal = document.getElementById('editEvilTarihInput').value.trim();
+            const maliyetVal = parseFarmNum(document.getElementById('editEvilMaliyetInput').value);
+
+            if (isNaN(gunVal) || gunVal < 1 || !tarihVal || isNaN(maliyetVal) || maliyetVal < 0) {
+                showCustomAlert("Gün (en az 1), tarih ve günlük maliyet değerlerini kontrol edin.", "UYARI");
+                return;
+            }
+
+            const currentItems = Array.isArray(farmState.evil_gunler[idx].itemler) ? [...farmState.evil_gunler[idx].itemler] : [];
+            const adetInputs = document.querySelectorAll('.modal-edit-adet');
+            const mInputs = document.querySelectorAll('.modal-edit-m');
+            const kurInputs = document.querySelectorAll('.modal-edit-kur');
+
+            const updatedItems = [];
+            for (let i = 0; i < currentItems.length; i++) {
+                const aNum = parseFarmNum(adetInputs[i] ? adetInputs[i].value : currentItems[i].adet);
+                const mNum = parseFarmNum(mInputs[i] ? mInputs[i].value : currentItems[i].m_fiyat);
+                const kNum = parseFarmNum(kurInputs[i] ? kurInputs[i].value : currentItems[i].gb_kur);
+
+                if (isNaN(aNum) || aNum <= 0 || isNaN(mNum) || mNum < 0 || isNaN(kNum) || kNum < 0) {
+                    showCustomAlert("İtem adet, M fiyatı ve GB kur değerleri geçerli olmalıdır.", "UYARI");
+                    return;
+                }
+
+                updatedItems.push({
+                    item: currentItems[i].item,
+                    adet: aNum,
+                    m_fiyat: mNum,
+                    gb_kur: kNum,
+                    tl_deger: farmEvilItemTl(aNum, mNum, kNum)
+                });
+            }
+
+            const newDropTl = updatedItems.reduce((acc, x) => acc + Number(x.tl_deger || 0), 0);
+            const newNetKar = newDropTl - maliyetVal;
+
+            farmState.evil_gunler[idx] = {
+                ...farmState.evil_gunler[idx],
+                gun: Math.floor(gunVal),
+                tarih: tarihVal,
+                maliyet: maliyetVal,
+                drop_tl: newDropTl,
+                net_kar: newNetKar,
+                itemler: updatedItems
+            };
+
+            isEditingEvilModal = false;
+            document.getElementById('evilEditControls').style.display = 'none';
+            document.getElementById('btnToggleEvilEdit').style.display = 'inline-flex';
+            document.getElementById('btnSaveEvilEdit').style.display = 'none';
+
+            renderEvilDetailModalContent(farmState.evil_gunler[idx], false);
+            farmEvilListeyiYenile();
+            saveMemberFarmData();
+            showCustomAlert("Gün kaydı başarıyla güncellendi!", "BAŞARILI");
+        }
+
         function closeEvilDetailModal() {
+            activeModalEvilUid = null;
+            isEditingEvilModal = false;
             document.getElementById('evilDetailModalOverlay').style.display = 'none';
         }
 
@@ -3590,14 +3693,20 @@
                 if (farmSelectedEvilUid === g.uid) tr.classList.add('selected-row');
                 tr.onclick = () => {
                     farmSelectedEvilUid = g.uid;
-                    openEvilDetailModal(g.uid);
+                    openEvilDetailModal(g.uid, false);
                 };
                 tr.innerHTML = `
+                    <td>${Number(g.gun || 1)}</td>
                     <td>${escapeHtml(g.tarih || "")}</td>
                     <td>${escapeHtml(ozetMetin)}</td>
                     <td>${formatFarmTl(dropTl)}</td>
                     <td>${formatFarmTl(maliyetTl)}</td>
                     <td>${formatFarmTl(netKar, true)}</td>
+                    <td>
+                        <button type="button" class="farm-mini-btn evil-edit-row-btn" data-uid="${escapeHtml(g.uid)}" style="background:#1d4ed8; color:#fff;">
+                            Düzenle
+                        </button>
+                    </td>
                 `;
                 tbody.appendChild(tr);
             });
@@ -3617,6 +3726,102 @@
             farmSelectedEvilUid = null;
             farmEvilListeyiYenile();
             saveMemberFarmData();
+        }
+
+        function renderWhatsappGroups() {
+            const grid = document.getElementById('waGroupsGrid');
+            if (!grid) return;
+            const list = (globalWhatsappGroups && globalWhatsappGroups.length > 0)
+                ? globalWhatsappGroups
+                : DEFAULT_WA_GROUPS;
+
+            grid.innerHTML = list.map(grp => `
+                <a href="${safeUrl(grp.url)}" target="_blank" rel="noopener" class="btn-group-card">
+                    <i class="fa-brands fa-whatsapp" style="font-size:1.2rem;color:#25d366"></i> ${escapeHtml(grp.title)}
+                </a>
+            `).join('');
+        }
+
+        function renderAdminWhatsappList() {
+            const listEl = document.getElementById('adminWhatsappList');
+            if (!listEl) return;
+
+            const list = (globalWhatsappGroups && globalWhatsappGroups.length > 0)
+                ? globalWhatsappGroups
+                : DEFAULT_WA_GROUPS;
+
+            listEl.innerHTML = list.map(grp => `
+                <div class="admin-streamer-item">
+                    <div class="admin-streamer-info">
+                        <i class="fa-brands fa-whatsapp" style="color:#25d366; font-size:1.1rem;"></i>
+                        <div>
+                            <strong>${escapeHtml(grp.title)}</strong>
+                            <div style="font-size:0.75rem; color:var(--text-muted); word-break:break-all;">${escapeHtml(grp.url)}</div>
+                        </div>
+                    </div>
+                    <button type="button" class="wa-delete-btn" data-id="${escapeHtml(grp.id)}" style="background:#7f1d1d; color:#fca5a5; border:1px solid #991b1b; padding:4px 8px; border-radius:4px; cursor:pointer; font-size:0.78rem;">
+                        Sil
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function loadWhatsappGroups() {
+            renderWhatsappGroups();
+            renderAdminWhatsappList();
+
+            db.collection("whatsappGroups").orderBy("createdAt", "asc").get().then((snapshot) => {
+                if (!snapshot.empty) {
+                    const docs = [];
+                    snapshot.forEach(doc => {
+                        docs.push({ id: doc.id, ...doc.data() });
+                    });
+                    globalWhatsappGroups = docs;
+                } else {
+                    globalWhatsappGroups = [...DEFAULT_WA_GROUPS];
+                }
+                renderWhatsappGroups();
+                renderAdminWhatsappList();
+            }).catch(err => {
+                console.warn("WhatsApp grupları okunamadı:", err);
+            });
+        }
+
+        function addWhatsappGroup() {
+            if (!isAdminLoggedIn) {
+                showCustomAlert("Bu işlem için yönetici girişi gereklidir.", "YETKİ GEREKLİ");
+                return;
+            }
+            const title = document.getElementById('newWaGroupTitle').value.trim();
+            const url = document.getElementById('newWaGroupLink').value.trim();
+
+            if (!title || !url) {
+                showCustomAlert("Lütfen grup/server ismini ve davet linkini girin.", "UYARI");
+                return;
+            }
+            if (!url.startsWith("https://") && !url.startsWith("http://")) {
+                showCustomAlert("Lütfen geçerli bir davet linki (https://...) girin.", "UYARI");
+                return;
+            }
+
+            db.collection("whatsappGroups").add({
+                title,
+                url,
+                createdAt: firebase.firestore.FieldValue.serverTimestamp()
+            }).then(() => {
+                document.getElementById('newWaGroupTitle').value = '';
+                document.getElementById('newWaGroupLink').value = '';
+                showCustomAlert("WhatsApp grubu listeye eklendi!", "BAŞARILI");
+                loadWhatsappGroups();
+            }).catch(err => showCustomAlert("Kayıt hatası: " + err.message, "HATA"));
+        }
+
+        function deleteWhatsappGroup(docId) {
+            if (!isAdminLoggedIn) return;
+            if (!confirm("Bu WhatsApp grubunu listeden kaldırmak istediğinize emin misiniz?")) return;
+            db.collection("whatsappGroups").doc(docId).delete().then(() => {
+                loadWhatsappGroups();
+            }).catch(err => showCustomAlert("Silme hatası: " + err.message, "HATA"));
         }
 
         function initWheelCanvas() {
@@ -3813,6 +4018,7 @@
             if (tabId === 'tabStreamer') document.getElementById('btnTabStreamer').classList.add('active');
             if (tabId === 'tabStreamerManage') document.getElementById('btnTabStreamerManage').classList.add('active');
             if (tabId === 'tabItem') document.getElementById('btnTabItem').classList.add('active');
+            if (tabId === 'tabWhatsapp') document.getElementById('btnTabWhatsapp').classList.add('active');
             if (tabId === 'tabApi') document.getElementById('btnTabApi').classList.add('active');
         }
 
@@ -3857,37 +4063,6 @@
             filterAndSortAll();
             loadStreamers();
         });
-
-        function incrementAndGetVisitorStats() {
-            const statsRef = db.collection("settings").doc("visitorStats");
-            const sessionKey = "musaruzgar_visited";
-
-            if (sessionStorage.getItem(sessionKey)) {
-                statsRef.get().then((doc) => {
-                    if (doc.exists) {
-                        document.getElementById('totalVisitsCount').innerText = (doc.data().totalVisits || 0).toLocaleString('tr-TR');
-                    }
-                }).catch(() => {});
-                return;
-            }
-
-            db.runTransaction((transaction) => {
-                return transaction.get(statsRef).then((doc) => {
-                    let newCount = 1;
-                    if (doc.exists) {
-                        newCount = (doc.data().totalVisits || 0) + 1;
-                    }
-                    transaction.set(statsRef, { totalVisits: newCount }, { merge: true });
-                    return newCount;
-                });
-            }).then((total) => {
-                sessionStorage.setItem(sessionKey, "true");
-                document.getElementById('totalVisitsCount').innerText = total.toLocaleString('tr-TR');
-            }).catch((error) => {
-                console.error("Ziyaretçi sayaç hatası:", error);
-                document.getElementById('totalVisitsCount').innerText = "1";
-            });
-        }
 
         function loadSettings() {
             db.collection("settings").doc("portalSettings").get().then((doc) => {
@@ -4104,6 +4279,14 @@
         }
 
         document.addEventListener('click', (e) => {
+            const evilEditRowBtn = e.target.closest('.evil-edit-row-btn');
+            if (evilEditRowBtn) {
+                e.stopPropagation();
+                const uid = evilEditRowBtn.getAttribute('data-uid');
+                if (uid) openEvilDetailModal(uid, true);
+                return;
+            }
+
             if (!isAdminLoggedIn) return;
             if (e.target.classList.contains('admin-edit-btn')) {
                 const id = e.target.getAttribute('data-id');
@@ -4115,6 +4298,10 @@
             if (e.target.classList.contains('admin-delete-btn')) {
                 const id = e.target.getAttribute('data-id');
                 deleteStreamer(id);
+            }
+            if (e.target.classList.contains('wa-delete-btn')) {
+                const id = e.target.getAttribute('data-id');
+                deleteWhatsappGroup(id);
             }
         });
 
