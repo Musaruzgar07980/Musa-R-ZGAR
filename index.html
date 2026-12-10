@@ -1626,11 +1626,12 @@
         .mr-hero-btn:hover{transform:translateY(-3px);filter:brightness(1.12);box-shadow:0 8px 22px rgba(0,0,0,.55);}
         .mr-hero-side{background:linear-gradient(160deg,rgba(22,19,17,.97),rgba(9,10,15,.97));border:1px solid rgba(243,195,68,.5);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px;box-shadow:0 10px 28px rgba(0,0,0,.45);}
         .mr-hero-side h2{font:800 .95rem 'Cinzel',serif;letter-spacing:1px;color:var(--gold-primary);padding:2px 2px 8px;border-bottom:1px solid rgba(243,195,68,.28);}
-        .mr-feature-link{position:relative;min-height:92px;border-radius:12px;overflow:hidden;display:flex;align-items:flex-end;padding:0;text-decoration:none;color:#fff;border:1px solid rgba(243,195,68,.45);background-size:100% 132%;background-position:center 12%;background-repeat:no-repeat;isolation:isolate;transition:.25s;}
-        .mr-feature-link:before{display:none;}
-        .mr-feature-link:hover{transform:translateX(3px);border-color:var(--gold-primary);box-shadow:0 0 16px rgba(243,195,68,.16);}
-        .mr-feature-link strong{font:700 .9rem 'Cinzel',serif;text-shadow:0 2px 7px #000;}
-        .mr-feature-link i{margin-right:8px;color:var(--gold-primary);}
+        .mr-feature-link{position:relative;min-height:96px;border-radius:12px;overflow:hidden;display:flex;align-items:flex-end;justify-content:space-between;padding:12px 14px;text-decoration:none;color:#fff;border:1px solid rgba(243,195,68,.55);background-size:cover;background-position:center;background-repeat:no-repeat;isolation:isolate;transition:.25s;}
+        .mr-feature-link::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,7,11,.90) 0%,rgba(8,7,11,.55) 58%,rgba(8,7,11,.82) 100%);z-index:-1;}
+        .mr-feature-link:hover{transform:translateX(3px);border-color:var(--gold-primary);box-shadow:0 0 16px rgba(243,195,68,.22);}
+        .mr-feature-link strong{font:700 .92rem 'Cinzel',serif;color:#fff6df;text-shadow:0 2px 8px #000;letter-spacing:.6px;display:inline-flex;align-items:center;}
+        .mr-feature-link i.mr-cat-ico{margin-right:8px;color:var(--gold-primary);}
+        .mr-feature-arrow{font-size:.82rem;color:var(--gold-primary);text-shadow:0 2px 6px #000;}
 
         .mr-home-categories{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:4px 0 10px;}
         .mr-category-card{position:relative;overflow:hidden;aspect-ratio:3 / 1;border-radius:14px;border:1.5px solid rgba(243,195,68,.65);background:#0c0b10;padding:0;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.6);transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;display:block;}
@@ -1686,9 +1687,18 @@
             </div>
             <aside class="mr-hero-side">
                 <h2><i class="fa-solid fa-star"></i> EN ÇOK TIKLANAN KATAGORİLER</h2>
-                <a href="javascript:void(0)" class="mr-feature-link" style="background-image:url('pazar.jpg')" onclick="switchPortalTab('pazar')" aria-label="Pazar Alanı"></a>
-                <a href="javascript:void(0)" class="mr-feature-link" style="background-image:url('farm.jpg')" onclick="switchPortalTab('farm')" aria-label="Farm Notları"></a>
-                <a href="javascript:void(0)" class="mr-feature-link" style="background-image:url('wp.jpg')" onclick="switchPortalTab('whatsapp')" aria-label="WhatsApp Grupları"></a>
+                <a href="javascript:void(0)" class="mr-feature-link" style="background-image:url('pazar.jpg')" onclick="switchPortalTab('pazar')" aria-label="Pazar Alanı">
+                    <strong><i class="fa-solid fa-store mr-cat-ico"></i>PAZAR ALANI</strong>
+                    <span class="mr-feature-arrow"><i class="fa-solid fa-chevron-right"></i></span>
+                </a>
+                <a href="javascript:void(0)" class="mr-feature-link" style="background-image:url('farm.jpg')" onclick="switchPortalTab('farm')" aria-label="Farm Notları">
+                    <strong><i class="fa-solid fa-book-open mr-cat-ico"></i>FARM NOTLARI</strong>
+                    <span class="mr-feature-arrow"><i class="fa-solid fa-chevron-right"></i></span>
+                </a>
+                <a href="javascript:void(0)" class="mr-feature-link" style="background-image:url('wp.jpg')" onclick="switchPortalTab('whatsapp')" aria-label="WhatsApp Grupları">
+                    <strong><i class="fa-brands fa-whatsapp mr-cat-ico"></i>WHATSAPP GRUPLARI</strong>
+                    <span class="mr-feature-arrow"><i class="fa-solid fa-chevron-right"></i></span>
+                </a>
             </aside>
         </section>
 
@@ -4526,37 +4536,6 @@
 
             const text = encodeURIComponent(`Merhaba MusaRUZGAR, teklif/sipariş mesajım (${currentSelectedGame === 'knight' ? 'Knight Online' : 'Rise Online'}): \n\n${offerMsg}`);
             window.open(`https://wa.me/${phone}?text=${text}`, '_blank', 'noopener');
-        }
-
-        function incrementAndGetVisitorStats() {
-            const statsRef = db.collection("settings").doc("visitorStats");
-            const sessionKey = "musaruzgar_visited";
-
-            if (sessionStorage.getItem(sessionKey)) {
-                statsRef.get().then((doc) => {
-                    if (doc.exists) {
-                        document.getElementById('totalVisitsCount').innerText = (doc.data().totalVisits || 0).toLocaleString('tr-TR');
-                    }
-                }).catch(() => {});
-                return;
-            }
-
-            db.runTransaction((transaction) => {
-                return transaction.get(statsRef).then((doc) => {
-                    let newCount = 1;
-                    if (doc.exists) {
-                        newCount = (doc.data().totalVisits || 0) + 1;
-                    }
-                    transaction.set(statsRef, { totalVisits: newCount }, { merge: true });
-                    return newCount;
-                });
-            }).then((total) => {
-                sessionStorage.setItem(sessionKey, "true");
-                document.getElementById('totalVisitsCount').innerText = total.toLocaleString('tr-TR');
-            }).catch((error) => {
-                console.error("Ziyaretçi sayaç hatası:", error);
-                document.getElementById('totalVisitsCount').innerText = "1";
-            });
         }
 
         function switchGiveawayMethod(method) {
