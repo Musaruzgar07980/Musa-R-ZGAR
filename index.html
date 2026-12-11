@@ -1792,7 +1792,7 @@
                     </div>
                     <div class="form-group">
                         <label>Eklenecek Bölüm / Tür</label>
-                        <select id="newItemCategory" class="form-control">
+                        <select id="newItemCategory" class="form-control" onchange="updateItemFormByCategory()">
                             <option value="own">Elimde Bulunan Eşyalar</option>
                             <option value="consignment">Konsinye Eşyalar</option>
                             <option value="computer">Bilgisayar (Mini PC vb.)</option>
@@ -2636,6 +2636,7 @@
 
         window.addEventListener('DOMContentLoaded', () => {
             initHoverVideos();
+            updateItemFormByCategory();
             loadSettings();
             loadDataFromFirebase();
             loadStreamers();
@@ -4168,6 +4169,7 @@
                 if (panel.style.display === 'block') {
                     panel.style.display = 'none';
                 } else {
+                    updateItemFormByCategory();
                     panel.style.display = 'block';
                     panel.scrollIntoView({ behavior: 'smooth' });
                 }
@@ -4742,6 +4744,51 @@
             const innerEl = document.getElementById(innerId);
             if (innerEl) {
                 innerEl.classList.toggle('flipped');
+            }
+        }
+
+        function updateItemFormByCategory() {
+            const categoryEl = document.getElementById('newItemCategory');
+            if (!categoryEl) return;
+
+            const category = categoryEl.value;
+            const isItem = (category === 'own' || category === 'consignment');
+
+            const priceGroup = document.getElementById('priceGroup');
+            const stockGroup = document.getElementById('stockGroup');
+            const specsGroup = document.getElementById('specsGroup');
+            const mainImgGroup = document.getElementById('mainImgGroup');
+            const titleInput = document.getElementById('newItemTitle');
+            const priceInput = document.getElementById('newItemPrice');
+            const imgLabel = document.getElementById('mainImgLabel');
+
+            if (priceGroup) priceGroup.style.display = 'flex';
+            if (stockGroup) stockGroup.style.display = isItem ? 'none' : 'flex';
+            if (specsGroup) specsGroup.style.display = isItem ? 'none' : 'flex';
+            if (mainImgGroup) mainImgGroup.style.display = 'flex';
+
+            if (titleInput && priceInput && imgLabel) {
+                if (category === 'own') {
+                    titleInput.placeholder = "Örn: Shard (+8)";
+                    priceInput.placeholder = "Örn: 12.500 TL";
+                    imgLabel.innerText = "Eşya Görseli Seç";
+                } else if (category === 'consignment') {
+                    titleInput.placeholder = "Örn: Raptor (+9)";
+                    priceInput.placeholder = "Örn: 4.900 TL";
+                    imgLabel.innerText = "Konsinye Eşya Görseli Seç";
+                } else if (category === 'tablet') {
+                    titleInput.placeholder = "Örn: Samsung Galaxy Tab A11";
+                    priceInput.placeholder = "Örn: 6.500 TL";
+                    imgLabel.innerText = "Tablet Görseli Seç";
+                } else if (category === 'equipment') {
+                    titleInput.placeholder = "Örn: HyperX QuadCast Mikrofon";
+                    priceInput.placeholder = "Örn: 3.200 TL";
+                    imgLabel.innerText = "Ekipman Görseli Seç";
+                } else {
+                    titleInput.placeholder = "Örn: Lenovo ThinkCentre M72";
+                    priceInput.placeholder = "Örn: 4.799 TL (Kargo Dahil)";
+                    imgLabel.innerText = "Bilgisayar Görseli Seç";
+                }
             }
         }
 
