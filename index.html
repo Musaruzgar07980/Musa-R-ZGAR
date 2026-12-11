@@ -2396,11 +2396,11 @@
                 <button type="button" id="btnModeRegister" onclick="switchMemberAuthMode('register')" class="member-mode-btn">Kayıt Ol</button>
             </div>
 
-            <div class="form-group" style="margin-bottom: 4px;">
-                <input type="text" id="memberUserIdInput" class="form-control" placeholder="Kullanıcı ID / Nick (Kayıtta zorunlu, girişte ID veya E-posta)">
+            <div class="form-group" id="memberUsernameGroup" style="margin-bottom: 4px;">
+                <input type="text" id="memberUserIdInput" class="form-control" placeholder="Kullanıcı adı / Nick (kayıtta zorunlu)">
             </div>
             <div class="form-group" style="margin-bottom: 4px;">
-                <input type="email" id="memberEmailInput" class="form-control" placeholder="E-posta Adresi (ID yazarsan boş bırakabilirsin)">
+                <input type="email" id="memberEmailInput" class="form-control" placeholder="E-posta adresiniz" autocomplete="email">
             </div>
             <div class="form-group" style="margin-bottom: 8px;">
                 <input type="password" id="memberPasswordInput" class="form-control" placeholder="Şifre (en az 6 karakter)" onkeypress="if(event.key === 'Enter') handleMemberSubmit()">
@@ -2741,21 +2741,25 @@
             const btnLogin = document.getElementById('btnModeLogin');
             const btnRegister = document.getElementById('btnModeRegister');
             const userIdInput = document.getElementById('memberUserIdInput');
+            const usernameGroup = document.getElementById('memberUsernameGroup');
             const emailInput = document.getElementById('memberEmailInput');
             const btnSubmit = document.getElementById('btnMemberSubmit');
 
             if (mode === 'register') {
                 btnLogin.classList.remove('active');
                 btnRegister.classList.add('active');
-                userIdInput.placeholder = "Kullanıcı ID / Nick (Zorunlu, örn: MusaRUZGAR)";
-                emailInput.placeholder = "E-posta Adresi (Zorunlu)";
+                usernameGroup.style.display = 'block';
+                userIdInput.required = true;
+                userIdInput.placeholder = "Kullanıcı adı / Nick (en az 3 karakter)";
+                emailInput.placeholder = "E-posta adresiniz";
                 btnSubmit.innerHTML = '<i class="fa-solid fa-user-plus"></i> Hesap Oluştur';
             } else {
                 btnRegister.classList.remove('active');
                 btnLogin.classList.add('active');
-                userIdInput.placeholder = "Kullanıcı ID / Nick (İsteğe bağlı, e-posta yerine yazılabilir)";
-                emailInput.placeholder = "E-posta Adresi (ID yazarsan boş bırakabilirsin)";
-                btnSubmit.innerHTML = '<i class="fa-solid fa-right-to-bracket"></i> Giriş Yap';
+                usernameGroup.style.display = 'none';
+                userIdInput.required = false;
+                emailInput.placeholder = "Kayıtlı e-posta adresiniz";
+                btnSubmit.innerHTML = '<i class="fa-solid fa-right-to-bracket"></i> E-posta ile Giriş Yap';
             }
         }
 
@@ -2800,12 +2804,8 @@
             btnSubmit.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Kaydediliyor...';
 
             try {
-                const existingSnap = await db.collection("users").where("usernameLower", "==", username).limit(1).get();
-                if (!existingSnap.empty) {
-                    showCustomAlert("Bu Kullanıcı ID zaten alınmış, lütfen başka bir ID seçin.", "UYARI");
-                    return;
-                }
-
+                // Kullanıcı adı yalnızca görünen nick olarak saklanır.
+                // Güvenlik nedeniyle herkese açık users sorgusu yapılmaz.
                 const cred = await auth.createUserWithEmailAndPassword(email, password);
                 await db.collection("users").doc(cred.user.uid).set({
                     uid: cred.user.uid,
@@ -2830,17 +2830,16 @@
         }
 
         async function loginMember() {
-            const rawUsername = document.getElementById('memberUserIdInput').value.trim();
-            let email = document.getElementById('memberEmailInput').value.trim();
+            const email = document.getElementById('memberEmailInput').value.trim();
             const password = document.getElementById('memberPasswordInput').value;
             const btnSubmit = document.getElementById('btnMemberSubmit');
 
-            if (!password) {
-                showCustomAlert("Lütfen şifrenizi girin.", "UYARI");
+            if (!email) {
+                showCustomAlert("Lütfen kayıtlı e-posta adresinizi girin.", "UYARI");
                 return;
             }
-            if (!email && !rawUsername) {
-                showCustomAlert("Lütfen Kullanıcı ID veya E-posta adresinizi girin.", "UYARI");
+            if (!password) {
+                showCustomAlert("Lütfen şifrenizi girin.", "UYARI");
                 return;
             }
 
@@ -2848,19 +2847,6 @@
             btnSubmit.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Giriş yapılıyor...';
 
             try {
-                if (!email && rawUsername) {
-                    const snap = await db.collection("users")
-                        .where("usernameLower", "==", rawUsername.toLowerCase())
-                        .limit(1)
-                        .get();
-
-                    if (snap.empty) {
-                        showCustomAlert("Bu Kullanıcı ID ile kayıtlı hesap bulunamadı.", "HATA");
-                        return;
-                    }
-                    email = snap.docs[0].data().email;
-                }
-
                 await auth.signInWithEmailAndPassword(email, password);
                 document.getElementById('memberUserIdInput').value = '';
                 document.getElementById('memberEmailInput').value = '';
@@ -4104,7 +4090,15 @@
         function safeUrl(url) {
             if (!url) return '#';
             const trimmed = String(url).trim();
-            if (trimmed.startsWith('http://') || trimmed.startsWith('https://')) {
+            if (
+                trimmed.startsWith('http://') ||
+                trimmed.startsWith('https://') ||
+                trimmed.startsWith('data:image/') ||
+                trimmed.startsWith('items/') ||
+                trimmed.startsWith('./items/') ||
+                trimmed.startsWith('/items/') ||
+                /^[a-zA-Z0-9_./-]+\.(png|jpg|jpeg|webp|gif|svg)$/i.test(trimmed)
+            ) {
                 return escapeHtml(trimmed);
             }
             return '#';
@@ -4495,13 +4489,38 @@
             db.collection("streamers").doc(docId).delete().then(() => loadStreamers()).catch(err => showCustomAlert("Hata: " + err.message, "HATA"));
         }
 
+        async function loadItemsFromJsonFallback() {
+            try {
+                const res = await fetch('items.json?v=' + Date.now());
+                if (!res.ok) return [];
+                const raw = await res.json();
+                const list = Array.isArray(raw) ? raw : (Array.isArray(raw.items) ? raw.items : []);
+                return list.map((it, idx) => ({
+                    id: it.id || ('json_' + idx),
+                    game: it.game || 'both',
+                    category: it.category || 'own',
+                    title: it.title || it.name || it.item || 'İsimsiz Eşya',
+                    price: it.price || it.fiyat || '',
+                    imageUrl: it.imageUrl || it.image || (it.img ? (it.img.includes('/') ? it.img : 'items/' + it.img) : ''),
+                    isJsonStatic: true
+                }));
+            } catch (e) {
+                console.warn("items.json okunamadı:", e);
+                return [];
+            }
+        }
+
         function loadDataFromFirebase() {
             Promise.all([
                 db.collection("items").orderBy("createdAt", "desc").get(),
-                db.collection("equipments").orderBy("createdAt", "desc").get()
-            ]).then(([itemsSnap, eqSnap]) => {
+                db.collection("equipments").orderBy("createdAt", "desc").get(),
+                loadItemsFromJsonFallback()
+            ]).then(([itemsSnap, eqSnap, jsonItems]) => {
                 globalItemsData = [];
                 itemsSnap.forEach(doc => globalItemsData.push({ id: doc.id, ...doc.data() }));
+                if (Array.isArray(jsonItems) && jsonItems.length > 0) {
+                    globalItemsData = globalItemsData.concat(jsonItems);
+                }
 
                 globalEquipmentsData = [];
                 eqSnap.forEach(doc => globalEquipmentsData.push({ id: doc.id, ...doc.data() }));
@@ -4589,10 +4608,10 @@
                     <a href="https://www.bynogame.com" target="_blank" rel="noopener" class="action-btn btn-bng">
                         <i class="fa-solid fa-store"></i> ByNoGame İlanı
                     </a>
-                    <button type="button" class="action-btn btn-edit-action item-edit-btn" data-id="${escapeHtml(item.id)}" data-title="${escapedTitle}" data-price="${escapedPrice}" style="display: ${isAdminLoggedIn ? 'flex' : 'none'};">
+                    <button type="button" class="action-btn btn-edit-action item-edit-btn" data-id="${escapeHtml(item.id)}" data-title="${escapedTitle}" data-price="${escapedPrice}" style="display: ${isAdminLoggedIn && !item.isJsonStatic ? 'flex' : 'none'};">
                         <i class="fa-solid fa-pen-to-square"></i> Düzenle
                     </button>
-                    <button type="button" class="action-btn btn-delete item-delete-btn" data-id="${escapeHtml(item.id)}" style="display: ${isAdminLoggedIn ? 'flex' : 'none'};">
+                    <button type="button" class="action-btn btn-delete item-delete-btn" data-id="${escapeHtml(item.id)}" style="display: ${isAdminLoggedIn && !item.isJsonStatic ? 'flex' : 'none'};">
                         <i class="fa-solid fa-trash"></i> İlanı Kaldır
                     </button>
                 </div>
