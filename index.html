@@ -4889,15 +4889,51 @@
         }
 
         function deleteItem(docId) {
-            if (!isAdminLoggedIn) return;
+            if (!isAdminLoggedIn) {
+                showCustomAlert("İlan silmek için yönetici girişi yapmalısınız.", "YETKİ GEREKLİ");
+                return;
+            }
+            if (!docId || String(docId).startsWith('json_')) {
+                showCustomAlert("Bu kayıt sabit dosyadan (items.json) geliyor; doğrudan silinemez.", "BİLGİ");
+                return;
+            }
             if (!confirm('İlanı silmek istediğinize emin misiniz?')) return;
-            db.collection("items").doc(docId).delete().then(() => loadDataFromFirebase()).catch(err => showCustomAlert("Hata: " + err.message, "HATA"));
+
+            db.collection("items").doc(String(docId)).delete()
+                .then(() => {
+                    globalItemsData = globalItemsData.filter(item => String(item.id) !== String(docId));
+                    filterAndSortAll();
+                    loadDataFromFirebase();
+                    showCustomAlert("İlan başarıyla kaldırıldı.", "BAŞARILI");
+                })
+                .catch(err => {
+                    console.error("İlan silme hatası:", err);
+                    showCustomAlert("İlan silinemedi (Firestore yetki veya ağ hatası): " + err.message, "HATA");
+                });
         }
 
         function deleteEquipment(docId) {
-            if (!isAdminLoggedIn) return;
+            if (!isAdminLoggedIn) {
+                showCustomAlert("Ürün kaldırmak için yönetici girişi yapmalısınız.", "YETKİ GEREKLİ");
+                return;
+            }
+            if (!docId) {
+                showCustomAlert("Kayıt kimliği bulunamadı.", "HATA");
+                return;
+            }
             if (!confirm('Kaldırmak istediğinize emin misiniz?')) return;
-            db.collection("equipments").doc(docId).delete().then(() => loadDataFromFirebase()).catch(err => showCustomAlert("Hata: " + err.message, "HATA"));
+
+            db.collection("equipments").doc(String(docId)).delete()
+                .then(() => {
+                    globalEquipmentsData = globalEquipmentsData.filter(eq => String(eq.id) !== String(docId));
+                    filterAndSortAll();
+                    loadDataFromFirebase();
+                    showCustomAlert("Kayıt başarıyla kaldırıldı.", "BAŞARILI");
+                })
+                .catch(err => {
+                    console.error("Ekipman/PC silme hatası:", err);
+                    showCustomAlert("Kayıt kaldırılamadı (Firestore yetki veya ağ hatası): " + err.message, "HATA");
+                });
         }
 
         function sendOffer() {
