@@ -3039,10 +3039,10 @@
             </div>
 
             <div class="form-group" id="memberUsernameGroup" style="margin-bottom: 4px;">
-                <input type="text" id="memberUserIdInput" class="form-control" placeholder="Kullanıcı adı / Nick (kayıtta zorunlu)">
+                <input type="text" id="memberUserIdInput" class="form-control" placeholder="Kullanıcı adı / Nick (kayıtta zorunlu)" onkeypress="if(event.key === 'Enter') handleMemberSubmit()">
             </div>
             <div class="form-group" style="margin-bottom: 4px;">
-                <input type="email" id="memberEmailInput" class="form-control" placeholder="E-posta adresiniz" autocomplete="email">
+                <input type="text" id="memberEmailInput" class="form-control" placeholder="E-posta veya Kullanıcı ID" autocomplete="username" onkeypress="if(event.key === 'Enter') handleMemberSubmit()">
             </div>
             <div class="form-group" style="margin-bottom: 8px;">
                 <input type="password" id="memberPasswordInput" class="form-control" placeholder="Şifre (en az 6 karakter)" onkeypress="if(event.key === 'Enter') handleMemberSubmit()">
@@ -3890,12 +3890,12 @@
         }
 
         async function loginMember() {
-            const email = document.getElementById('memberEmailInput').value.trim();
+            let loginIdentifier = document.getElementById('memberEmailInput').value.trim();
             const password = document.getElementById('memberPasswordInput').value;
             const btnSubmit = document.getElementById('btnMemberSubmit');
 
-            if (!email) {
-                showCustomAlert("Lütfen kayıtlı e-posta adresinizi girin.", "UYARI");
+            if (!loginIdentifier) {
+                showCustomAlert("Lütfen kayıtlı e-posta adresinizi veya kullanıcı adınızı girin.", "UYARI");
                 return;
             }
             if (!password) {
@@ -3907,7 +3907,32 @@
             btnSubmit.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Giriş yapılıyor...';
 
             try {
-                await auth.signInWithEmailAndPassword(email, password);
+                try {
+                    await auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
+                } catch (pErr) {
+                    console.warn("Persistence ayarı atlandı:", pErr);
+                }
+
+                let emailToUse = loginIdentifier;
+                if (!loginIdentifier.includes('@')) {
+                    try {
+                        const snap = await db.collection("users")
+                            .where("usernameLower", "==", loginIdentifier.toLowerCase())
+                            .limit(1)
+                            .get();
+                        if (!snap.empty && snap.docs[0].data().email) {
+                            emailToUse = snap.docs[0].data().email;
+                        }
+                    } catch (uErr) {
+                        console.warn("Kullanıcı adından e-posta bulunamadı:", uErr);
+                    }
+                }
+
+                const cred = await auth.signInWithEmailAndPassword(emailToUse, password);
+                if (cred && cred.user) {
+                    await refreshUserAndRoleUI(cred.user);
+                }
+
                 document.getElementById('memberUserIdInput').value = '';
                 document.getElementById('memberEmailInput').value = '';
                 document.getElementById('memberPasswordInput').value = '';
@@ -5313,11 +5338,18 @@
                 return;
             }
             const panel = document.getElementById('adminPanel');
-            panel.style.display = (panel.style.display === 'block') ? 'none' : 'block';
-            if (panel.style.display === 'block') {
+            const addSec = document.getElementById('addItemSection');
+            if (addSec) addSec.style.display = 'block';
+            const willOpen = panel.style.display !== 'block';
+            panel.style.display = willOpen ? 'block' : 'none';
+            if (willOpen) {
                 renderAdminStreamersList();
                 renderAdminWhatsappList();
-                document.getElementById('twitchWorkerUrlInput').value = storedTwitchWorkerUrl || '';
+                const wInput = document.getElementById('twitchWorkerUrlInput');
+                if (wInput) wInput.value = storedTwitchWorkerUrl || '';
+                setTimeout(() => {
+                    panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }, 50);
             }
         }
 
