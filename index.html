@@ -5637,7 +5637,7 @@
                 const waMsg = encodeURIComponent(`Merhaba, "${item.title}" (${item.price}) ilanı hakkında bilgi almak istiyorum.`);
                 card.innerHTML = `
                     <div class="item-img-box">
-                        <img src="${escapeHtml(item.imageUrl || 'https://i.hizliresim.com/9tiys4o.png')}" alt="${escapeHtml(item.title)}" onerror="this.src='https://i.hizliresim.com/9tiys4o.png'">
+                        <img src="${escapeHtml(getListingImageUrl(item))}" alt="${escapeHtml(item.title)}" loading="lazy" onerror="this.onerror=null; this.src='https://i.hizliresim.com/9tiys4o.png'">
                     </div>
                     <div class="item-title">${escapeHtml(item.title)}</div>
                     <div class="item-price">${escapeHtml(item.price)}</div>
@@ -5726,12 +5726,18 @@
             btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Kaydediliyor...';
 
             try {
-                let imageUrl = "https://i.hizliresim.com/9tiys4o.png";
+                const isEquipment = (category === 'equipment' || category === 'computer' || category === 'tablet');
+                let imageUrl = isEquipment
+                    ? "https://i.hizliresim.com/9tiys4o.png"
+                    : (getKoItemListingImageUrl(title) || "https://i.hizliresim.com/9tiys4o.png");
+
+                // Admin dosya seçerse o görsel önceliklidir.
+                // Dosya seçilmezse Knight Online item kataloğundaki eşleşen PNG kullanılır.
                 if (file) {
                     imageUrl = await uploadFileToBase64(file);
                 }
 
-                const isEquipment = (category === 'equipment' || category === 'computer' || category === 'tablet');
+
                 const collectionName = isEquipment ? "equipments" : "items";
                 await db.collection(collectionName).add({
                     game,
@@ -6357,6 +6363,32 @@
             return `<span class="mr-mini-item-icon">${fallbackIcon}</span>`;
         }
 
+        // İlan kartları için GitHub deposundaki gerçek item PNG adresini üretir.
+        // Harita dosyası ko-icons/ yolunu içerse bile depo kökündeki dosya adı kullanılır.
+        function getKoItemListingImageUrl(nameText) {
+            const cleanName = normalizeKoItemName(nameText);
+            if (!cleanName) return "";
+
+            const entry = findKoItemCatalogEntry(cleanName);
+            const mappedFile = entry && entry.file
+                ? String(entry.file).split("/").pop()
+                : `${cleanName}.png`;
+
+            if (!mappedFile) return "";
+            const encodedFile = encodeURIComponent(mappedFile);
+            return `${MR_GITHUB_ICON_BASE}${encodedFile}`;
+        }
+
+        function getListingImageUrl(item) {
+            const savedUrl = String(item && item.imageUrl || "").trim();
+            const defaultImage = "https://i.hizliresim.com/9tiys4o.png";
+
+            // Daha önce kaydedilmiş özel fotoğrafı koru; eski varsayılan görselde
+            // item adına göre GitHub kataloğundan otomatik görsel bul.
+            if (savedUrl && savedUrl !== defaultImage) return savedUrl;
+            return getKoItemListingImageUrl(item && item.title) || savedUrl || defaultImage;
+        }
+
         function updatePickerIconPreview(inputId) {
             const inputEl = document.getElementById(inputId);
             const iconBox = document.getElementById(`pickerIcon_${inputId}`);
@@ -6480,6 +6512,17 @@
 
         window.addEventListener("DOMContentLoaded", () => {
             initKoItemPickers();
+
+            const listingTitleInput = document.getElementById("newItemTitle");
+            const listingPreview = document.getElementById("previewIcon_newItemTitle");
+            if (listingTitleInput && listingPreview) {
+                const refreshListingPreview = () => {
+                    listingPreview.innerHTML = getKoItemIconHtml(listingTitleInput.value);
+                };
+                listingTitleInput.addEventListener("input", refreshListingPreview);
+                listingTitleInput.addEventListener("change", refreshListingPreview);
+                refreshListingPreview();
+            }
         });
     </script>
 </body>
