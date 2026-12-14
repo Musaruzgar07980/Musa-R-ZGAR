@@ -2282,15 +2282,32 @@
                         <div class="mr-item-picker-wrap" data-picker-target="newItemTitle">
                             <div class="mr-item-input-row">
                                 <span id="previewIcon_newItemTitle" class="mr-mini-item-icon" title="Seçili item ikonu"><i class="fa-solid fa-shield-halved"></i></span>
-                                <input type="text" id="newItemTitle" class="form-control" autocomplete="off" placeholder="Örn: Opal yazın; Opal Earring, Opal Ring seçeneklerinden birini seçin">
+                                <input type="text" id="newItemTitle" class="form-control" data-ko-item-picker autocomplete="off" placeholder="Item adı yazın: Opal, Shard, Raptor...">
                             </div>
                             <div id="suggestList_newItemTitle" class="mr-item-suggest-dropdown"></div>
                         </div>
-                        <div class="form-group" id="newItemUpgradeGroup" style="display:none; margin-top:10px;">
-                            <label for="newItemUpgrade">Item + Kaç? (Geliştirme Seviyesi)</label>
-                            <input type="number" id="newItemUpgrade" class="form-control" min="0" max="21" step="1" value="0" inputmode="numeric" placeholder="Örn: 3">
-                            <small style="display:block; color:var(--text-muted); margin-top:5px;">Örneğin 3 seçersen ilan adı “Opal Earring +3” olarak kaydedilir. +0 için 0 bırak.</small>
-                        </div>
+                    </div>
+                    <div class="form-group" id="newItemUpgradeGroup" style="display:none;">
+                        <label for="newItemUpgrade">Upgrade Seviyesi</label>
+                        <select id="newItemUpgrade" class="form-control">
+                            <option value="">Seviye seçme</option>
+                            <option value="+1">+1</option><option value="+2">+2</option><option value="+3">+3</option>
+                            <option value="+4">+4</option><option value="+5">+5</option><option value="+6">+6</option>
+                            <option value="+7">+7</option><option value="+8">+8</option><option value="+9">+9</option>
+                            <option value="+10">+10</option>
+                            <option value="+1 Rev">+1 Rev</option><option value="+2 Rev">+2 Rev</option>
+                            <option value="+3 Rev">+3 Rev</option><option value="+4 Rev">+4 Rev</option>
+                            <option value="+5 Rev">+5 Rev</option><option value="+6 Rev">+6 Rev</option>
+                            <option value="+7 Rev">+7 Rev</option><option value="+8 Rev">+8 Rev</option>
+                            <option value="+9 Rev">+9 Rev</option><option value="+10 Rev">+10 Rev</option>
+                            <option value="+11 Rev">+11 Rev</option><option value="+12 Rev">+12 Rev</option>
+                            <option value="+13 Rev">+13 Rev</option><option value="+14 Rev">+14 Rev</option>
+                            <option value="+15 Rev">+15 Rev</option><option value="+16 Rev">+16 Rev</option>
+                            <option value="+17 Rev">+17 Rev</option><option value="+18 Rev">+18 Rev</option>
+                            <option value="+19 Rev">+19 Rev</option><option value="+20 Rev">+20 Rev</option>
+                            <option value="+21 Rev">+21 Rev</option>
+                        </select>
+                        <small style="display:block;color:var(--text-muted);margin-top:5px;">Örn: Opal Earring +3</small>
                     </div>
                     <div class="form-group" id="priceGroup">
                         <label>Fiyat (TL)</label>
@@ -5642,7 +5659,7 @@
                 const waMsg = encodeURIComponent(`Merhaba, "${item.title}" (${item.price}) ilanı hakkında bilgi almak istiyorum.`);
                 card.innerHTML = `
                     <div class="item-img-box">
-                        <img src="${escapeHtml(getListingImageUrl(item))}" alt="${escapeHtml(item.title)}" loading="lazy" onerror="this.onerror=null; this.src='https://i.hizliresim.com/9tiys4o.png'">
+                        <img src="${escapeHtml(item.imageUrl || 'https://i.hizliresim.com/9tiys4o.png')}" alt="${escapeHtml(item.title)}" onerror="this.src='https://i.hizliresim.com/9tiys4o.png'">
                     </div>
                     <div class="item-title">${escapeHtml(item.title)}</div>
                     <div class="item-price">${escapeHtml(item.price)}</div>
@@ -5708,6 +5725,29 @@
             });
         }
 
+        function updateNewItemUpgradeVisibility() {
+            const categoryEl = document.getElementById("newItemCategory");
+            const titleEl = document.getElementById("newItemTitle");
+            const groupEl = document.getElementById("newItemUpgradeGroup");
+            if (!categoryEl || !titleEl || !groupEl) return;
+            const isGameItem = ["own", "consignment"].includes(categoryEl.value);
+            const exact = findKoItemCatalogEntry(titleEl.value);
+            groupEl.style.display = (isGameItem && exact && exact.name.toLowerCase() === normalizeKoItemName(titleEl.value).toLowerCase()) ? "block" : "none";
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const titleEl = document.getElementById("newItemTitle");
+            const levelEl = document.getElementById("newItemUpgrade");
+            const categoryEl = document.getElementById("newItemCategory");
+            if (titleEl) {
+                titleEl.addEventListener("input", updateNewItemUpgradeVisibility);
+                titleEl.addEventListener("change", updateNewItemUpgradeVisibility);
+            }
+            if (categoryEl) categoryEl.addEventListener("change", updateNewItemUpgradeVisibility);
+            if (levelEl) levelEl.addEventListener("change", updateNewItemUpgradeVisibility);
+            updateNewItemUpgradeVisibility();
+        });
+
         async function uploadNewRecord() {
             if (!isAdminLoggedIn) {
                 showCustomAlert("Yönetici girişi gereklidir.", "YETKİ HATASI");
@@ -5716,14 +5756,12 @@
             const game = document.getElementById('targetGame').value;
             const category = document.getElementById('newItemCategory').value;
             const rawTitle = document.getElementById('newItemTitle').value.trim();
-            const titleBase = normalizeKoItemName(rawTitle);
-            const exactKoItem = findKoItemCatalogEntry(titleBase);
-            const hasKoMatches = rawTitle && getKoCatalogList().some(x => x.name.toLowerCase().includes(rawTitle.toLowerCase()));
-            if (hasKoMatches && !exactKoItem) {
-                showCustomAlert("Lütfen arama listesinden tam item adını seçin. Örneğin Opal Earring veya Opal Ring.", "ITEM SEÇİMİ");
-                return;
-            }
-            const title = exactKoItem ? getFinalKoListingTitle(rawTitle) : rawTitle;
+            const selectedItem = findKoItemCatalogEntry(rawTitle);
+            const levelValue = document.getElementById('newItemUpgrade')?.value || "";
+            const isGameItemCategory = ["own", "consignment"].includes(category);
+            const title = (isGameItemCategory && selectedItem && selectedItem.name.toLowerCase() === normalizeKoItemName(rawTitle).toLowerCase())
+                ? `${selectedItem.name}${levelValue ? " " + levelValue : ""}`
+                : rawTitle;
             const price = document.getElementById('newItemPrice').value.trim();
             const stock = document.getElementById('newItemStock').value.trim();
             const specs = document.getElementById('newEqSpecs').value.trim();
@@ -5739,18 +5777,12 @@
             btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Kaydediliyor...';
 
             try {
-                const isEquipment = (category === 'equipment' || category === 'computer' || category === 'tablet');
-                let imageUrl = isEquipment
-                    ? "https://i.hizliresim.com/9tiys4o.png"
-                    : (getKoItemListingImageUrl(title) || "https://i.hizliresim.com/9tiys4o.png");
-
-                // Admin dosya seçerse o görsel önceliklidir.
-                // Dosya seçilmezse Knight Online item kataloğundaki eşleşen PNG kullanılır.
+                let imageUrl = "https://i.hizliresim.com/9tiys4o.png";
                 if (file) {
                     imageUrl = await uploadFileToBase64(file);
                 }
 
-
+                const isEquipment = (category === 'equipment' || category === 'computer' || category === 'tablet');
                 const collectionName = isEquipment ? "equipments" : "items";
                 await db.collection(collectionName).add({
                     game,
@@ -5764,8 +5796,8 @@
                 });
 
                 document.getElementById('newItemTitle').value = "";
-                document.getElementById('newItemUpgrade').value = "0";
-                document.getElementById('newItemUpgradeGroup').style.display = "none";
+                if (document.getElementById('newItemUpgrade')) document.getElementById('newItemUpgrade').value = "";
+                updateNewItemUpgradeVisibility();
                 document.getElementById('newItemPrice').value = "";
                 document.getElementById('newItemStock').value = "";
                 document.getElementById('newEqSpecs').value = "";
@@ -6378,32 +6410,6 @@
             return `<span class="mr-mini-item-icon">${fallbackIcon}</span>`;
         }
 
-        // İlan kartları için GitHub deposundaki gerçek item PNG adresini üretir.
-        // Harita dosyası ko-icons/ yolunu içerse bile depo kökündeki dosya adı kullanılır.
-        function getKoItemListingImageUrl(nameText) {
-            const cleanName = normalizeKoItemName(nameText);
-            if (!cleanName) return "";
-
-            const entry = findKoItemCatalogEntry(cleanName);
-            const mappedFile = entry && entry.file
-                ? String(entry.file).split("/").pop()
-                : `${cleanName}.png`;
-
-            if (!mappedFile) return "";
-            const encodedFile = encodeURIComponent(mappedFile);
-            return `${MR_GITHUB_ICON_BASE}${encodedFile}`;
-        }
-
-        function getListingImageUrl(item) {
-            const savedUrl = String(item && item.imageUrl || "").trim();
-            const defaultImage = "https://i.hizliresim.com/9tiys4o.png";
-
-            // Daha önce kaydedilmiş özel fotoğrafı koru; eski varsayılan görselde
-            // item adına göre GitHub kataloğundan otomatik görsel bul.
-            if (savedUrl && savedUrl !== defaultImage) return savedUrl;
-            return getKoItemListingImageUrl(item && item.title) || savedUrl || defaultImage;
-        }
-
         function updatePickerIconPreview(inputId) {
             const inputEl = document.getElementById(inputId);
             const iconBox = document.getElementById(`pickerIcon_${inputId}`);
@@ -6424,7 +6430,7 @@
             } else {
                 const starts = list.filter(x => x.name.toLowerCase().startsWith(q));
                 const contains = list.filter(x => !x.name.toLowerCase().startsWith(q) && x.name.toLowerCase().includes(q));
-                matches = [...starts, ...contains].slice(0, 12);
+                matches = [...starts, ...contains].slice(0, 40);
             }
 
             if (!matches.length) {
@@ -6448,36 +6454,6 @@
             listEl.classList.add("open");
         }
 
-        function updateKoUpgradeField(inputId) {
-            if (inputId !== "newItemTitle") return;
-            const inputEl = document.getElementById(inputId);
-            const groupEl = document.getElementById("newItemUpgradeGroup");
-            const levelEl = document.getElementById("newItemUpgrade");
-            if (!inputEl || !groupEl || !levelEl) return;
-
-            const raw = String(inputEl.value || "").trim();
-            const suffixMatch = raw.match(/\\s*\\+(\\d{1,2})\\s*$/);
-            const baseName = normalizeKoItemName(raw);
-            const isCatalogItem = !!findKoItemCatalogEntry(baseName);
-
-            groupEl.style.display = isCatalogItem ? "block" : "none";
-            if (isCatalogItem && suffixMatch) {
-                levelEl.value = Math.max(0, Math.min(21, Number(suffixMatch[1]) || 0));
-            } else if (!isCatalogItem) {
-                levelEl.value = "0";
-            }
-        }
-
-        function getFinalKoListingTitle(rawTitle) {
-            const baseName = normalizeKoItemName(rawTitle);
-            const entry = findKoItemCatalogEntry(baseName);
-            if (!entry) return String(rawTitle || "").trim();
-
-            const levelEl = document.getElementById("newItemUpgrade");
-            const level = Math.max(0, Math.min(21, Number(levelEl && levelEl.value) || 0));
-            return level > 0 ? `${entry.name} +${level}` : entry.name;
-        }
-
         function selectSuggestedKoItem(inputId, itemName) {
             const inputEl = document.getElementById(inputId);
             const listEl = document.getElementById(`suggestList_${inputId}`);
@@ -6490,7 +6466,6 @@
                 listEl.classList.remove("open");
             }
             updatePickerIconPreview(inputId);
-            updateKoUpgradeField(inputId);
         }
 
         function initKoItemPickers() {
@@ -6520,7 +6495,6 @@
                 });
                 el.addEventListener("input", () => {
                     updatePickerIconPreview(id);
-                    updateKoUpgradeField(id);
                     renderItemSuggestions(id, el.value, false);
                 });
                 el.addEventListener("blur", () => {
@@ -6559,18 +6533,6 @@
 
         window.addEventListener("DOMContentLoaded", () => {
             initKoItemPickers();
-
-            const listingTitleInput = document.getElementById("newItemTitle");
-            const listingPreview = document.getElementById("previewIcon_newItemTitle");
-            if (listingTitleInput && listingPreview) {
-                const refreshListingPreview = () => {
-                    listingPreview.innerHTML = getKoItemIconHtml(listingTitleInput.value);
-                };
-                listingTitleInput.addEventListener("input", refreshListingPreview);
-                listingTitleInput.addEventListener("change", refreshListingPreview);
-                refreshListingPreview();
-                updateKoUpgradeField("newItemTitle");
-            }
         });
     </script>
 </body>
