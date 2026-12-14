@@ -6528,7 +6528,7 @@
                 const escapedJsName = escapedName.replace(/'/g, "\\'");
                 const imgHtml = createGithubIconImgHtml(item.file, item.name, item.name, '<i class="fa-solid fa-shield-halved"></i>');
                 return `
-                    <div class="mr-item-suggest-item ${idx === 0 ? 'active' : ''}" data-item-name="${escapedName}" onmousedown="event.preventDefault(); selectSuggestedKoItem('${inputId}', '${escapedJsName}');">
+                    <div class="mr-item-suggest-item ${idx === 0 ? 'active' : ''}" data-item-name="${escapedName}" role="option" tabindex="0" onmousedown="event.preventDefault();">
                         <span class="mr-mini-item-icon">${imgHtml}</span>
                         <span>${escapedName}</span>
                     </div>
@@ -6570,6 +6570,24 @@
                     suggestBox.className = "mr-item-suggest-list";
                     suggestBox.id = `suggestList_${id}`;
                     el.insertAdjacentElement("afterend", suggestBox);
+                }
+
+                const pickerList = document.getElementById(`suggestList_${id}`);
+                if (pickerList && !pickerList.dataset.selectionHandlerBound) {
+                    pickerList.dataset.selectionHandlerBound = "1";
+                    pickerList.addEventListener("click", (event) => {
+                        const option = event.target.closest(".mr-item-suggest-item[data-item-name]");
+                        if (!option || !pickerList.contains(option)) return;
+                        event.preventDefault();
+                        selectSuggestedKoItem(id, option.getAttribute("data-item-name") || "");
+                    });
+                    pickerList.addEventListener("keydown", (event) => {
+                        if (event.key !== "Enter" && event.key !== " ") return;
+                        const option = event.target.closest(".mr-item-suggest-item[data-item-name]");
+                        if (!option || !pickerList.contains(option)) return;
+                        event.preventDefault();
+                        selectSuggestedKoItem(id, option.getAttribute("data-item-name") || "");
+                    });
                 }
 
                 updatePickerIconPreview(id);
