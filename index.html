@@ -6235,124 +6235,148 @@
         });
     </script>
 
-    <!-- MUSA RUZGAR - KNIGHT ONLINE ITEM IKON KATALOGU & AKILLI ARAMA -->
+    <!-- MUSA RUZGAR - KNIGHT ONLINE ITEM IKON KATALOGU & AKILLI ARAMA (GITHUB ENTEGRASYONU) -->
+    <script src="ko_items_map.js"></script>
     <script>
-        const MR_KO_ICON_BASE = "https://images.weserv.nl/?url=" + encodeURIComponent("https://knightonline.nttgame.com/images/item/") + "&w=48&h=48&fit=contain&output=png";
+        const MR_GITHUB_ICON_BASE = "https://raw.githubusercontent.com/Musaruzgar07980/Musa-R-ZGAR/main/";
 
-        const MR_KO_ITEMS = [
-            { name: "Raptor", file: "raptor.png", icon: '<i class="fa-solid fa-gavel"></i>' },
-            { name: "Raum", file: "raum.png", icon: '<i class="fa-solid fa-khanda"></i>' },
-            { name: "Rapier", file: "rapier.png", icon: '<i class="fa-solid fa-sword"></i>' },
-            { name: "Shard", file: "shard.png", icon: '<i class="fa-solid fa-dagger"></i>' },
-            { name: "Mirage Dagger", file: "miragedagger.png", icon: '<i class="fa-solid fa-dagger"></i>' },
-            { name: "Chitin Shield", file: "chitinshield.png", icon: '<i class="fa-solid fa-shield"></i>' },
-            { name: "Dread Shield", file: "dreadshield.png", icon: '<i class="fa-solid fa-shield-halved"></i>' },
-            { name: "Scorpion Shield", file: "scorpionshield.png", icon: '<i class="fa-solid fa-shield"></i>' },
-            { name: "Gabs Blessing", file: "gabsblessing.png", icon: '<i class="fa-solid fa-shield-virus"></i>' },
-            { name: "Iron Bow", file: "ironbow.png", icon: '<i class="fa-solid fa-bow-arrow"></i>' },
-            { name: "Enion Bow", file: "enionbow.png", icon: '<i class="fa-solid fa-bow-arrow"></i>' },
-            { name: "Eagle's Bow", file: "eaglesbow.png", icon: '<i class="fa-solid fa-bow-arrow"></i>' },
-            { name: "Windforce", file: "windforce.png", icon: '<i class="fa-solid fa-wind"></i>' },
-            { name: "Azagai", file: "azagai.png", icon: '<i class="fa-solid fa-crosshairs"></i>' },
-            { name: "Elixir Staff", file: "elixirstaff.png", icon: '<i class="fa-solid fa-wand-sparkles"></i>' },
-            { name: "Scorching Staff", file: "scorchingstaff.png", icon: '<i class="fa-solid fa-fire"></i>' },
-            { name: "Woe", file: "woe.png", icon: '<i class="fa-solid fa-wand-magic-sparkles"></i>' },
-            { name: "Avedon", file: "avedon.png", icon: '<i class="fa-solid fa-axe"></i>' },
-            { name: "Lugias", file: "lugias.png", icon: '<i class="fa-solid fa-axe-battle"></i>' },
-            { name: "Hanguk Sword", file: "hanguksword.png", icon: '<i class="fa-solid fa-sword"></i>' },
-            { name: "Sherion", file: "sherion.png", icon: '<i class="fa-solid fa-sword"></i>' },
-            { name: "Dark Vane", file: "darkvane.png", icon: '<i class="fa-solid fa-scythe"></i>' },
-            { name: "Baal", file: "baal.png", icon: '<i class="fa-solid fa-fire-flame-curved"></i>' },
-            { name: "Wirinom", file: "wirinom.png", icon: '<i class="fa-solid fa-khanda"></i>' },
-            { name: "Nebian", file: "nebian.png", icon: '<i class="fa-solid fa-mace"></i>' },
-            { name: "Lobo Hammer", file: "lobohammer.png", icon: '<i class="fa-solid fa-hammer"></i>' },
-            { name: "Lupus Hammer", file: "lupushammer.png", icon: '<i class="fa-solid fa-hammer"></i>' },
-            { name: "Lycaon Hammer", file: "lycaonhammer.png", icon: '<i class="fa-solid fa-hammer"></i>' },
-            { name: "Totamic Spear", file: "totamicspear.png", icon: '<i class="fa-solid fa-spear"></i>' },
-            { name: "Chaotic Staff", file: "chaoticstaff.png", icon: '<i class="fa-solid fa-wand-sparkles"></i>' },
-            { name: "Chitin Pauldron", file: "chitinpauldron.png", icon: '<i class="fa-solid fa-shirt"></i>' },
-            { name: "Chitin Pads", file: "chitinpads.png", icon: '<i class="fa-solid fa-shirt"></i>' },
-            { name: "Chitin Helmet", file: "chitinhelmet.png", icon: '<i class="fa-solid fa-helmet-battle"></i>' },
-            { name: "Chitin Gauntlets", file: "chitingauntlets.png", icon: '<i class="fa-solid fa-mitten"></i>' },
-            { name: "Chitin Boots", file: "chitinboots.png", icon: '<i class="fa-solid fa-boot"></i>' },
-            { name: "Shell Pauldron", file: "shellpauldron.png", icon: '<i class="fa-solid fa-vest"></i>' },
-            { name: "Shell Pads", file: "shellpads.png", icon: '<i class="fa-solid fa-vest"></i>' },
-            { name: "Shell Helmet", file: "shellhelmet.png", icon: '<i class="fa-solid fa-helmet-battle"></i>' },
-            { name: "Shell Gauntlets", file: "shellgauntlets.png", icon: '<i class="fa-solid fa-mitten"></i>' },
-            { name: "Shell Boots", file: "shellboots.png", icon: '<i class="fa-solid fa-boot"></i>' },
-            { name: "Dragon Scale Pauldron", file: "dragonpauldron.png", icon: '<i class="fa-solid fa-dragon"></i>' },
-            { name: "Mythril Pauldron", file: "mythrilpauldron.png", icon: '<i class="fa-solid fa-gem"></i>' },
-            { name: "Krowaz Pauldron", file: "krowazpauldron.png", icon: '<i class="fa-solid fa-skull"></i>' },
-            { name: "Iron Necklace", file: "ironnecklace.png", icon: '<i class="fa-solid fa-link"></i>' },
-            { name: "Iron Belt", file: "ironbelt.png", icon: '<i class="fa-solid fa-ring"></i>' },
-            { name: "Glass Belt", file: "glassbelt.png", icon: '<i class="fa-solid fa-ring"></i>' },
-            { name: "Skeleton Belt", file: "skeletonbelt.png", icon: '<i class="fa-solid fa-skull"></i>' },
-            { name: "Ring of Life", file: "ringoflife.png", icon: '<i class="fa-solid fa-ring"></i>' },
-            { name: "Ring of Courage", file: "ringofcourage.png", icon: '<i class="fa-solid fa-ring"></i>' },
-            { name: "Ring of Magic", file: "ringofmagic.png", icon: '<i class="fa-solid fa-ring"></i>' },
-            { name: "Lillime's Earrings", file: "lillimeearring.png", icon: '<i class="fa-solid fa-ear-listen"></i>' },
-            { name: "Lego", file: "lego.png", icon: '<i class="fa-solid fa-ring"></i>' },
-            { name: "Judicious Belt", file: "judiciousbelt.png", icon: '<i class="fa-solid fa-ring"></i>' },
-            { name: "Silver Bar", file: "silverbar.png", icon: '<i class="fa-solid fa-coins"></i>' },
-            { name: "Gold Bar", file: "goldbar.png", icon: '<i class="fa-solid fa-coins"></i>' },
-            { name: "Bus (Blessed Upgrade Scroll)", file: "bus.png", icon: '<i class="fa-solid fa-scroll"></i>' },
-            { name: "Trina's Piece", file: "trina.png", icon: '<i class="fa-solid fa-gem"></i>' },
-            { name: "Coin", file: "coin.png", icon: '<i class="fa-solid fa-coins"></i>' }
-        ];
-
-        function findKoItemCatalogEntry(nameText) {
-            const clean = String(nameText || "")
+        function normalizeKoItemName(rawName) {
+            return String(rawName || "")
                 .replace(/\s*#\d+\s*$/i, "")
                 .replace(/\s*\(\s*\+\d{1,2}(?:\s*Rev)?\s*\)\s*$/i, "")
                 .replace(/\s*\+\d{1,2}(?:\s*Rev)?\s*$/i, "")
-                .trim()
-                .toLowerCase();
+                .trim();
+        }
+
+        function buildGithubIconCandidates(mappedPathOrFile, rawName = "") {
+            const cleanBase = MR_GITHUB_ICON_BASE.replace(/\/+$/, "");
+            const candidates = [];
+
+            const addUrl = (relPath) => {
+                if (!relPath) return;
+                if (/^https?:\/\//i.test(relPath)) {
+                    if (!candidates.includes(relPath)) candidates.push(relPath);
+                    return;
+                }
+                const cleanRel = String(relPath).replace(/^\/+/, "");
+                const encoded = cleanRel.split("/").map(seg => encodeURIComponent(seg)).join("/");
+                const fullUrl = `${cleanBase}/${encoded}`;
+                if (!candidates.includes(fullUrl)) candidates.push(fullUrl);
+            };
+
+            addUrl(mappedPathOrFile);
+
+            const cleanName = normalizeKoItemName(rawName || mappedPathOrFile);
+            if (cleanName) {
+                const fileName = cleanName.endsWith(".png") ? cleanName : `${cleanName}.png`;
+                addUrl(`ko-icons/${fileName}`);
+                addUrl(fileName);
+            }
+            return candidates;
+        }
+
+        function getKoCatalogList() {
+            const catalog = Array.isArray(window.KO_ITEM_CATALOG) ? window.KO_ITEM_CATALOG : [];
+            const iconMap = (window.KO_ITEM_ICON_MAP && typeof window.KO_ITEM_ICON_MAP === "object")
+                ? window.KO_ITEM_ICON_MAP
+                : {};
+
+            if (catalog.length) {
+                return catalog.map(name => ({
+                    name,
+                    file: iconMap[name] || `ko-icons/${name}.png`,
+                    icon: '<i class="fa-solid fa-shield-halved"></i>'
+                }));
+            }
+
+            return Object.entries(iconMap).map(([name, file]) => ({
+                name,
+                file,
+                icon: '<i class="fa-solid fa-shield-halved"></i>'
+            }));
+        }
+
+        function findKoItemCatalogEntry(nameText) {
+            const clean = normalizeKoItemName(nameText).toLowerCase();
             if (!clean) return null;
-            let found = MR_KO_ITEMS.find(x => x.name.toLowerCase() === clean);
-            if (!found) {
-                found = MR_KO_ITEMS.find(x => x.name.toLowerCase().startsWith(clean) || clean.startsWith(x.name.toLowerCase()));
-            }
-            if (!found) {
-                found = MR_KO_ITEMS.find(x => x.name.toLowerCase().includes(clean));
-            }
-            return found || null;
+
+            const list = getKoCatalogList();
+            if (!list.length) return null;
+
+            return (
+                list.find(x => x.name.toLowerCase() === clean) ||
+                list.find(x => x.name.toLowerCase().startsWith(clean) || clean.startsWith(x.name.toLowerCase())) ||
+                list.find(x => x.name.toLowerCase().includes(clean)) ||
+                null
+            );
+        }
+
+        function createGithubIconImgHtml(mappedPathOrFile, rawName, altText, fallbackHtml = '<i class="fa-solid fa-shield-halved"></i>') {
+            const urls = buildGithubIconCandidates(mappedPathOrFile, rawName);
+            if (!urls.length) return fallbackHtml;
+
+            const safeAlt = escapeHtml(altText || rawName || "");
+            const safeFallback = escapeHtml(fallbackHtml).replace(/'/g, "&#39;");
+            const restUrls = urls.slice(1);
+            const dataNextAttr = restUrls.length ? ` data-next-urls="${escapeHtml(JSON.stringify(restUrls))}"` : "";
+
+            const onErr = `
+                (function(img){
+                    var rawNext = img.getAttribute('data-next-urls');
+                    if (rawNext) {
+                        try {
+                            var list = JSON.parse(rawNext);
+                            if (Array.isArray(list) && list.length > 0) {
+                                var nextSrc = list.shift();
+                                img.setAttribute('data-next-urls', JSON.stringify(list));
+                                img.src = nextSrc;
+                                return;
+                            }
+                        } catch (e) {}
+                    }
+                    var parent = img.parentElement;
+                    img.remove();
+                    if (parent) parent.innerHTML = '${safeFallback}';
+                })(this);
+            `.replace(/\s+/g, " ").trim();
+
+            return `<img src="${escapeHtml(urls[0])}" alt="${safeAlt}" loading="lazy"${dataNextAttr} onerror="${escapeHtml(onErr)}">`;
         }
 
         function getKoItemIconHtml(nameText) {
-            const entry = findKoItemCatalogEntry(nameText);
+            const cleanName = normalizeKoItemName(nameText);
+            const entry = findKoItemCatalogEntry(cleanName);
             const fallbackIcon = entry ? entry.icon : '<i class="fa-solid fa-shield-halved"></i>';
-            if (entry && entry.file) {
-                const imgUrl = `${MR_KO_ICON_BASE}&filename=${encodeURIComponent(entry.file)}`;
-                return `<span class="mr-mini-item-icon"><img src="${imgUrl}" alt="${escapeHtml(entry.name)}" onerror="this.remove();this.parentElement.innerHTML='${fallbackIcon.replace(/'/g, "\\'")}';"></span>`;
+            const targetPath = entry ? entry.file : (cleanName ? `ko-icons/${cleanName}.png` : "");
+
+            if (targetPath) {
+                const displayName = entry ? entry.name : cleanName;
+                const imgHtml = createGithubIconImgHtml(targetPath, displayName, displayName, fallbackIcon);
+                return `<span class="mr-mini-item-icon">${imgHtml}</span>`;
             }
             return `<span class="mr-mini-item-icon">${fallbackIcon}</span>`;
         }
 
         function updatePickerIconPreview(inputId) {
             const inputEl = document.getElementById(inputId);
-            const iconBox = document.getElementById(`previewIcon_${inputId}`);
+            const iconBox = document.getElementById(`pickerIcon_${inputId}`);
             if (!inputEl || !iconBox) return;
-            const entry = findKoItemCatalogEntry(inputEl.value);
-            const fallbackIcon = entry ? entry.icon : '<i class="fa-solid fa-shield-halved"></i>';
-            if (entry && entry.file) {
-                const imgUrl = `${MR_KO_ICON_BASE}&filename=${encodeURIComponent(entry.file)}`;
-                iconBox.innerHTML = `<img src="${imgUrl}" alt="${escapeHtml(entry.name)}" onerror="this.remove();this.parentElement.innerHTML='${fallbackIcon.replace(/'/g, "\\'")}';">`;
-            } else {
-                iconBox.innerHTML = fallbackIcon;
-            }
+            iconBox.innerHTML = getKoItemIconHtml(inputEl.value);
         }
 
         function renderItemSuggestions(inputId, queryText = "", showAllWhenEmpty = false) {
             const listEl = document.getElementById(`suggestList_${inputId}`);
             if (!listEl) return;
+
+            const list = getKoCatalogList();
             const q = String(queryText || "").trim().toLowerCase();
 
             let matches = [];
             if (!q) {
-                matches = showAllWhenEmpty ? MR_KO_ITEMS.slice(0, 14) : [];
+                matches = showAllWhenEmpty ? list.slice(0, 14) : [];
             } else {
-                const starts = MR_KO_ITEMS.filter(x => x.name.toLowerCase().startsWith(q));
-                const contains = MR_KO_ITEMS.filter(x => !x.name.toLowerCase().startsWith(q) && x.name.toLowerCase().includes(q));
+                const starts = list.filter(x => x.name.toLowerCase().startsWith(q));
+                const contains = list.filter(x => !x.name.toLowerCase().startsWith(q) && x.name.toLowerCase().includes(q));
                 matches = [...starts, ...contains].slice(0, 12);
             }
 
@@ -6363,14 +6387,17 @@
             }
 
             listEl.innerHTML = matches.map((item, idx) => {
-                const imgUrl = `${MR_KO_ICON_BASE}&filename=${encodeURIComponent(item.file)}`;
+                const escapedName = escapeHtml(item.name);
+                const escapedJsName = escapedName.replace(/'/g, "\\'");
+                const imgHtml = createGithubIconImgHtml(item.file, item.name, item.name, '<i class="fa-solid fa-shield-halved"></i>');
                 return `
-                    <div class="mr-item-suggest-item ${idx === 0 ? 'active' : ''}" data-item-name="${escapeHtml(item.name)}" onmousedown="event.preventDefault(); selectSuggestedKoItem('${inputId}', '${escapeHtml(item.name).replace(/'/g, "\\'")}');">
-                        <span class="mr-mini-item-icon"><img src="${imgUrl}" alt="${escapeHtml(item.name)}" onerror="this.remove();this.parentElement.innerHTML='${item.icon.replace(/'/g, "\\'")}';"></span>
-                        <span class="mr-item-suggest-name">${escapeHtml(item.name)}</span>
+                    <div class="mr-item-suggest-item ${idx === 0 ? 'active' : ''}" data-item-name="${escapedName}" onmousedown="event.preventDefault(); selectSuggestedKoItem('${inputId}', '${escapedJsName}');">
+                        <span class="mr-mini-item-icon">${imgHtml}</span>
+                        <span>${escapedName}</span>
                     </div>
                 `;
             }).join("");
+
             listEl.classList.add("open");
         }
 
@@ -6378,12 +6405,9 @@
             const inputEl = document.getElementById(inputId);
             const listEl = document.getElementById(`suggestList_${inputId}`);
             if (inputEl) {
-                if (inputId === 'fEntryItemAd' && typeof pazarSelectedLevelTag !== 'undefined' && pazarSelectedLevelTag) {
-                    inputEl.value = `${itemName} (${pazarSelectedLevelTag})`;
-                } else {
-                    inputEl.value = itemName;
-                }
-                inputEl.dispatchEvent(new Event('change', { bubbles: true }));
+                inputEl.value = itemName;
+                inputEl.dispatchEvent(new Event("input", { bubbles: true }));
+                inputEl.dispatchEvent(new Event("change", { bubbles: true }));
             }
             if (listEl) {
                 listEl.classList.remove("open");
@@ -6392,31 +6416,40 @@
         }
 
         function initKoItemPickers() {
-            const targetIds = ["newItemTitle", "fEntryItemAd", "fComboEvilItem"];
-            targetIds.forEach(id => {
-                const el = document.getElementById(id);
-                if (!el) return;
+            const inputs = Array.from(document.querySelectorAll("[data-ko-item-picker]"));
+            inputs.forEach(el => {
+                const id = el.id;
+                if (!id) return;
+
+                if (!document.getElementById(`pickerIcon_${id}`)) {
+                    const wrap = document.createElement("span");
+                    wrap.className = "mr-picker-icon-preview";
+                    wrap.id = `pickerIcon_${id}`;
+                    el.insertAdjacentElement("beforebegin", wrap);
+                }
+
+                if (!document.getElementById(`suggestList_${id}`)) {
+                    const suggestBox = document.createElement("div");
+                    suggestBox.className = "mr-item-suggest-list";
+                    suggestBox.id = `suggestList_${id}`;
+                    el.insertAdjacentElement("afterend", suggestBox);
+                }
+
                 updatePickerIconPreview(id);
 
+                el.addEventListener("focus", () => {
+                    renderItemSuggestions(id, el.value, true);
+                });
                 el.addEventListener("input", () => {
                     updatePickerIconPreview(id);
                     renderItemSuggestions(id, el.value, false);
                 });
-
-                el.addEventListener("focus", () => {
-                    updatePickerIconPreview(id);
-                    if (el.value.trim().length > 0) {
-                        renderItemSuggestions(id, el.value, false);
-                    }
-                });
-
                 el.addEventListener("blur", () => {
                     setTimeout(() => {
                         const listEl = document.getElementById(`suggestList_${id}`);
                         if (listEl) listEl.classList.remove("open");
                     }, 150);
                 });
-
                 el.addEventListener("keydown", (e) => {
                     const listEl = document.getElementById(`suggestList_${id}`);
                     if (!listEl || !listEl.classList.contains("open")) return;
