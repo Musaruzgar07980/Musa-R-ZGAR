@@ -1027,10 +1027,25 @@
         .item-img-box img {
             width: 100%;
             height: 100%;
-            object-fit: cover;
-            object-position: center 50%;
-            transform: scale(1.3);
+            object-fit: contain;
+            object-position: center;
+            transform: none;
             border-radius: 6px;
+        }
+
+        /* Ana sayfa item kartlari, secim listesindeki ayni GitHub ikonunu kullanir. */
+        .item-img-box .mr-mini-item-icon {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .item-img-box .mr-mini-item-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transform: none;
         }
 
         .item-title {
@@ -5723,7 +5738,7 @@
                 const waMsg = encodeURIComponent(`Merhaba, "${item.title}" (${item.price}) ilanı hakkında bilgi almak istiyorum.`);
                 card.innerHTML = `
                     <div class="item-img-box">
-                        <img data-record-image alt="${escapeHtml(item.title)}">
+                        ${typeof getKoItemIconHtml === "function" ? getKoItemIconHtml(item.title) : '<i class="fa-solid fa-shield-halved"></i>'}
                     </div>
                     <div class="item-title">${escapeHtml(item.title)}</div>
                     <div class="item-price">${escapeHtml(item.price)}</div>
@@ -5735,7 +5750,6 @@
                     </div>
                 `;
                 container.appendChild(card);
-                setRecordCardImage(card, item);
             });
         }
 
