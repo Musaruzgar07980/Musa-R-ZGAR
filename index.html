@@ -2282,9 +2282,14 @@
                         <div class="mr-item-picker-wrap" data-picker-target="newItemTitle">
                             <div class="mr-item-input-row">
                                 <span id="previewIcon_newItemTitle" class="mr-mini-item-icon" title="Seçili item ikonu"><i class="fa-solid fa-shield-halved"></i></span>
-                                <input type="text" id="newItemTitle" class="form-control" autocomplete="off" placeholder="Örn: Ra yazın (Raptor, Raum, Rapier) veya isim girin">
+                                <input type="text" id="newItemTitle" class="form-control" autocomplete="off" placeholder="Örn: Opal yazın; Opal Earring, Opal Ring seçeneklerinden birini seçin">
                             </div>
                             <div id="suggestList_newItemTitle" class="mr-item-suggest-dropdown"></div>
+                        </div>
+                        <div class="form-group" id="newItemUpgradeGroup" style="display:none; margin-top:10px;">
+                            <label for="newItemUpgrade">Item + Kaç? (Geliştirme Seviyesi)</label>
+                            <input type="number" id="newItemUpgrade" class="form-control" min="0" max="21" step="1" value="0" inputmode="numeric" placeholder="Örn: 3">
+                            <small style="display:block; color:var(--text-muted); margin-top:5px;">Örneğin 3 seçersen ilan adı “Opal Earring +3” olarak kaydedilir. +0 için 0 bırak.</small>
                         </div>
                     </div>
                     <div class="form-group" id="priceGroup">
@@ -5710,7 +5715,15 @@
             }
             const game = document.getElementById('targetGame').value;
             const category = document.getElementById('newItemCategory').value;
-            const title = document.getElementById('newItemTitle').value.trim();
+            const rawTitle = document.getElementById('newItemTitle').value.trim();
+            const titleBase = normalizeKoItemName(rawTitle);
+            const exactKoItem = findKoItemCatalogEntry(titleBase);
+            const hasKoMatches = rawTitle && getKoCatalogList().some(x => x.name.toLowerCase().includes(rawTitle.toLowerCase()));
+            if (hasKoMatches && !exactKoItem) {
+                showCustomAlert("Lütfen arama listesinden tam item adını seçin. Örneğin Opal Earring veya Opal Ring.", "ITEM SEÇİMİ");
+                return;
+            }
+            const title = exactKoItem ? getFinalKoListingTitle(rawTitle) : rawTitle;
             const price = document.getElementById('newItemPrice').value.trim();
             const stock = document.getElementById('newItemStock').value.trim();
             const specs = document.getElementById('newEqSpecs').value.trim();
@@ -5751,6 +5764,8 @@
                 });
 
                 document.getElementById('newItemTitle').value = "";
+                document.getElementById('newItemUpgrade').value = "0";
+                document.getElementById('newItemUpgradeGroup').style.display = "none";
                 document.getElementById('newItemPrice').value = "";
                 document.getElementById('newItemStock').value = "";
                 document.getElementById('newEqSpecs').value = "";
@@ -6433,6 +6448,36 @@
             listEl.classList.add("open");
         }
 
+        function updateKoUpgradeField(inputId) {
+            if (inputId !== "newItemTitle") return;
+            const inputEl = document.getElementById(inputId);
+            const groupEl = document.getElementById("newItemUpgradeGroup");
+            const levelEl = document.getElementById("newItemUpgrade");
+            if (!inputEl || !groupEl || !levelEl) return;
+
+            const raw = String(inputEl.value || "").trim();
+            const suffixMatch = raw.match(/\\s*\\+(\\d{1,2})\\s*$/);
+            const baseName = normalizeKoItemName(raw);
+            const isCatalogItem = !!findKoItemCatalogEntry(baseName);
+
+            groupEl.style.display = isCatalogItem ? "block" : "none";
+            if (isCatalogItem && suffixMatch) {
+                levelEl.value = Math.max(0, Math.min(21, Number(suffixMatch[1]) || 0));
+            } else if (!isCatalogItem) {
+                levelEl.value = "0";
+            }
+        }
+
+        function getFinalKoListingTitle(rawTitle) {
+            const baseName = normalizeKoItemName(rawTitle);
+            const entry = findKoItemCatalogEntry(baseName);
+            if (!entry) return String(rawTitle || "").trim();
+
+            const levelEl = document.getElementById("newItemUpgrade");
+            const level = Math.max(0, Math.min(21, Number(levelEl && levelEl.value) || 0));
+            return level > 0 ? `${entry.name} +${level}` : entry.name;
+        }
+
         function selectSuggestedKoItem(inputId, itemName) {
             const inputEl = document.getElementById(inputId);
             const listEl = document.getElementById(`suggestList_${inputId}`);
@@ -6445,6 +6490,7 @@
                 listEl.classList.remove("open");
             }
             updatePickerIconPreview(inputId);
+            updateKoUpgradeField(inputId);
         }
 
         function initKoItemPickers() {
@@ -6474,6 +6520,7 @@
                 });
                 el.addEventListener("input", () => {
                     updatePickerIconPreview(id);
+                    updateKoUpgradeField(id);
                     renderItemSuggestions(id, el.value, false);
                 });
                 el.addEventListener("blur", () => {
@@ -6522,6 +6569,7 @@
                 listingTitleInput.addEventListener("input", refreshListingPreview);
                 listingTitleInput.addEventListener("change", refreshListingPreview);
                 refreshListingPreview();
+                updateKoUpgradeField("newItemTitle");
             }
         });
     </script>
