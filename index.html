@@ -5478,7 +5478,17 @@
             });
         }
 
+        function getRecordGithubImageCandidates(record) {
+            const isGameItem = ["own", "consignment"].includes(String(record?.category || ""));
+            if (!isGameItem || typeof findKoItemCatalogEntry !== "function" || typeof buildGithubIconCandidates !== "function") return [];
+            const entry = findKoItemCatalogEntry(record?.title || "");
+            return entry ? buildGithubIconCandidates(entry.file, entry.name) : [];
+        }
+
         function getRecordImageUrl(record) {
+            // Knight Online item kartlari her zaman GitHub'daki item katalog gorselini kullanir.
+            const githubCandidates = getRecordGithubImageCandidates(record);
+            if (githubCandidates.length) return githubCandidates[0];
             return record?.imageUrl || record?.imageURL || record?.image ||
                 record?.photoUrl || record?.photo || record?.imgUrl ||
                 "https://i.hizliresim.com/9tiys4o.png";
@@ -5489,11 +5499,18 @@
             if (!img) return;
             img.loading = "lazy";
             img.decoding = "async";
+            const candidates = getRecordGithubImageCandidates(record);
+            let candidateIndex = 0;
             img.onerror = function () {
+                if (candidateIndex < candidates.length - 1) {
+                    candidateIndex++;
+                    this.src = candidates[candidateIndex];
+                    return;
+                }
                 this.onerror = null;
                 this.src = "https://i.hizliresim.com/9tiys4o.png";
             };
-            img.src = getRecordImageUrl(record);
+            img.src = candidates.length ? candidates[0] : getRecordImageUrl(record);
         }
 
         async function updateGameTabImages() {
@@ -5826,12 +5843,16 @@
             btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Kaydediliyor...';
 
             try {
+                const isEquipment = (category === 'equipment' || category === 'computer' || category === 'tablet');
                 let imageUrl = "https://i.hizliresim.com/9tiys4o.png";
-                if (file) {
+                if (!isEquipment && isGameItemCategory && selectedItem && typeof buildGithubIconCandidates === "function") {
+                    // Item ilaninda masaustu dosyasi kullanma; secilen itemin GitHub gorsel yolunu kaydet.
+                    const githubCandidates = buildGithubIconCandidates(selectedItem.file, selectedItem.name);
+                    if (githubCandidates.length) imageUrl = githubCandidates[0];
+                } else if (file) {
                     imageUrl = await compressListingImageToBase64(file);
                 }
 
-                const isEquipment = (category === 'equipment' || category === 'computer' || category === 'tablet');
                 const collectionName = isEquipment ? "equipments" : "items";
                 await db.collection(collectionName).add({
                     game,
