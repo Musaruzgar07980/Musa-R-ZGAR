@@ -5844,14 +5844,46 @@
             renderStreamersWithApiCheck();
         }
 
-        function toggleAdminPanel() {
+        // Yönetici panelini aç/kapat. Yetki kontrolünü güncel Firebase oturumundan yapar.
+        // Böylece giriş sonrası rol değişkeninin geç güncellenmesi panel butonunu kilitlemez.
+        window.toggleAdminPanel = function () {
             const panel = document.getElementById('adminPanel');
-            if (!isAdminLoggedIn) {
+            const addItemSection = document.getElementById('addItemSection');
+            const activeUser = auth.currentUser;
+            const sameSignedInUser = !!activeUser && !!currentMemberUser &&
+                activeUser.uid === currentMemberUser.uid;
+            const authorized = !!activeUser && (
+                activeUser.uid === ADMIN_UID || (sameSignedInUser && isAdminLoggedIn)
+            );
+
+            if (!panel || !addItemSection) {
+                console.error('Yönetici paneli HTML öğeleri bulunamadı.');
+                return;
+            }
+
+            if (!authorized) {
                 showCustomAlert("Yetki panelini açmak için yönetici hesabıyla giriş yapın.", "YETKİ GEREKLİ");
                 return;
             }
-            panel.style.display = (panel.style.display === 'block') ? 'none' : 'block';
-        }
+
+            const isOpen = panel.style.display === 'block' ||
+                window.getComputedStyle(panel).display !== 'none';
+
+            if (isOpen) {
+                panel.style.display = 'none';
+                return;
+            }
+
+            isAdminLoggedIn = true;
+            addItemSection.style.display = 'block';
+            panel.style.display = 'block';
+
+            // Her açılışta en az bir yönetim sekmesi görünür olsun.
+            if (!document.querySelector('#adminPanel .admin-tab-content.active')) {
+                showAdminTab('tabLogo');
+            }
+            panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        };
 
         function showAdminTab(tabId) {
             document.querySelectorAll('.admin-tab-content').forEach(t => t.classList.remove('active'));
@@ -6624,8 +6656,8 @@
             { name: "Transformation Scroll", file: "transformation-scroll.png" },
             { name: "Genie Hammer", file: "Genie Hammer.png" },
             { name: "Magic Hammer", file: "Magic Hammer.png" },
-            { name: "Blessed Upgrade Scroll (Bus)", file: "Blessed Upgrade Scroll.png" },
-            { name: "Bus", file: "Blessed Upgrade Scroll.png" },
+            { name: "Blessed Upgrade Scroll (Bus)", file: "Blessed-Upgrade-Scroll.png" },
+            { name: "Bus", file: "Blessed-Upgrade-Scroll.png" },
             { name: "Blessed Enchant Scroll", file: "Blessed-Enchant-Scroll.png" },
             { name: "Bes", file: "Blessed Enchant Scroll.png" },
             { name: "Abyss Gem", file: "Abyss Gem.png" },
