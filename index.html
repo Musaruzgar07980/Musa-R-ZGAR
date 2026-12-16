@@ -6608,12 +6608,12 @@
             { name: "Buff Scroll", file: "Buff Scroll.png" },
             { name: "AC Scroll", file: "AC Scroll.png" },
             { name: "Swift Scroll", file: "Swift Scroll.png" },
-            { name: "Transformation Scroll", file: "Transformation Scroll.png" },
+            { name: "Transformation Scroll", file: "transformation-scroll.png" },
             { name: "Genie Hammer", file: "Genie Hammer.png" },
             { name: "Magic Hammer", file: "Magic Hammer.png" },
             { name: "Blessed Upgrade Scroll (Bus)", file: "Blessed Upgrade Scroll.png" },
             { name: "Bus", file: "Blessed Upgrade Scroll.png" },
-            { name: "Blessed Enchant Scroll", file: "Blessed Enchant Scroll.png" },
+            { name: "Blessed Enchant Scroll", file: "Blessed-Enchant-Scroll.png" },
             { name: "Bes", file: "Blessed Enchant Scroll.png" },
             { name: "Abyss Gem", file: "Abyss Gem.png" },
             { name: "Fragment of Avarice", file: "Fragment of Avarice.png" },
@@ -6850,8 +6850,27 @@
             { name: "Wraith", file: "Wraith.png" },
             { name: "Wyvern", file: "Wyvern.png" },
             { name: "Zephyr", file: "Zephyr.png" },
-            { name: "Zodiac", file: "Zodiac.png" }
-        ];
+            { name: "Zodiac", file: "Zodiac.png" },
+            { name: "Scroll of Shell", file: "scroll-of-shell.png" },
+            { name: "Scroll of Weapon Enchant", file: "scroll-of-weapon-enchant.png" },
+            { name: "Scroll of Upgrade Training", file: "scroll-of-upgrade-training.png" },
+            { name: "Immune Scroll", file: "immune-scroll.png" },
+            { name: "Upgrade Scroll", file: "upgrade-scroll.png" },
+            { name: "Judgment Scroll", file: "judgment-scroll.png" },
+            { name: "Elemental Scroll", file: "elemental-scroll.png" },
+            { name: "Enchant Scroll Dex", file: "enchant-scroll-dex.png" },
+            { name: "Magic Shield Scroll", file: "magic-shield-scroll.png" },
+            { name: "Armor Enchant Scroll", file: "armor-enchant-scroll.png" },
+            { name: "Blessed Reduce Scroll", file: "blessed-reduce-scroll.png" },
+            { name: "Weapon Enchant Scroll", file: "weapon-enchant-scroll.png" },
+            { name: "Blessed Upgrade Scroll", file: "Blessed-Upgrade-Scroll.png" },
+            { name: "Blessed Elemental Scroll", file: "blessed-elemental-scroll.png" },
+            { name: "Reduce Scroll Middle Class Item", file: "reduce-scroll-middle-class-item.png" },
+            { name: "Upgrade Scroll Middle Class Item", file: "upgrade-scroll-middle-class-item.png" },
+            { name: "Elemental Scroll Middle Class Item", file: "elemental-scroll-middle-class-item.png" },
+            { name: "Enchant Scroll Dex Middle Class Item", file: "enchant-scroll-dex-middle-class-item.png" },
+            { name: "Hidden Secret Holy Shield", file: "Hidden Secr et H oly Shield.png" }
+];
 
         function buildKoItemImageUrl(fileName) {
             return MR_RAW_GITHUB_BASE + encodeURIComponent(String(fileName || "").trim());
@@ -6891,7 +6910,18 @@
                 normalizeKoText(it.name).includes(normQ) ||
                 normalizeKoText(it.file.replace(/\.[^.]+$/, "")).includes(normQ)
             );
-            return contains || null;
+            if (contains) return contains;
+
+            const tokens = raw.split(/\s+/).map(t => normalizeKoText(t)).filter(Boolean);
+            if (tokens.length > 1) {
+                const tokenMatch = MR_KO_ITEMS_CATALOG.find(it => {
+                    const n = normalizeKoText(it.name);
+                    const f = normalizeKoText(it.file.replace(/\.[^.]+$/, ""));
+                    return tokens.every(tok => n.includes(tok) || f.includes(tok));
+                });
+                if (tokenMatch) return tokenMatch;
+            }
+            return null;
         }
 
         function getKoItemIconHtml(itemNameOrQuery) {
@@ -6929,9 +6959,10 @@
         function searchKoCatalog(queryText) {
             const raw = String(queryText || "").trim();
             if (!raw) {
-                return MR_KO_ITEMS_CATALOG.slice(0, 12);
+                return MR_KO_ITEMS_CATALOG.slice(0, 15);
             }
             const normQ = normalizeKoText(raw);
+            const tokens = raw.split(/\s+/).map(t => normalizeKoText(t)).filter(Boolean);
             const scored = [];
 
             for (const item of MR_KO_ITEMS_CATALOG) {
@@ -6940,18 +6971,20 @@
                 let score = 0;
 
                 if (normName === normQ || normFile === normQ) {
-                    score = 100;
+                    score = 120;
                 } else if (normName.startsWith(normQ) || normFile.startsWith(normQ)) {
-                    score = 80;
+                    score = 95;
                 } else if (normName.includes(normQ) || normFile.includes(normQ)) {
-                    score = 60;
+                    score = 80;
+                } else if (tokens.length > 1 && tokens.every(tok => normName.includes(tok) || normFile.includes(tok))) {
+                    score = 75;
                 } else {
                     let qIdx = 0;
                     for (let i = 0; i < normName.length && qIdx < normQ.length; i++) {
                         if (normName[i] === normQ[qIdx]) qIdx++;
                     }
                     if (qIdx === normQ.length && normQ.length >= 2) {
-                        score = 40;
+                        score = 45;
                     }
                 }
 
@@ -6961,7 +6994,7 @@
             }
 
             scored.sort((a, b) => b.score - a.score || a.item.name.localeCompare(b.item.name, "tr"));
-            return scored.slice(0, 12).map(s => s.item);
+            return scored.slice(0, 15).map(s => s.item);
         }
 
         function renderItemSuggestDropdown(inputId) {
