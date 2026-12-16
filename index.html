@@ -1750,7 +1750,7 @@
         @media(max-width:900px){.mr-home-hero{grid-template-columns:1fr}.mr-hero-main{min-height:280px;aspect-ratio:16 / 9}.mr-hero-side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.mr-hero-side h2{grid-column:1/-1}}
         @media(max-width:560px){.mr-hero-main{min-height:220px;padding:16px}.mr-hero-side{grid-template-columns:1fr}.mr-home-categories{grid-template-columns:1fr;gap:10px}.mr-hero-btn{padding:9px 13px;font-size:.78rem}}
     
-        /* DIGER MASRAFLAR (PUS) BUTON & MODAL */
+        /* DİĞER MASRAFLAR (PUS) BUTON & MODAL */
         .diger-masraflar-btn {
             background: linear-gradient(180deg, #f5d77f 0%, #d49f17 65%, #996e06 100%);
             color: #160e02;
@@ -1877,7 +1877,7 @@
             color: #fbbf24;
         }
 
-        /* GOLDBAR IKONU VE PAZAR/FARM ITEM PICKER */
+        /* GOLDBAR İKONU VE PAZAR/FARM İTEM PICKER */
         .mr-gb-banner-icon {
             width: 32px;
             height: 32px;
@@ -1908,7 +1908,7 @@
             width: 100%;
         }
 
-        /* ITEM SECME VE KUCUK IKON ONIZLEME */
+        /* İTEM SEÇME VE KÜÇÜK İKON ÖNİZLEME */
         .mr-item-picker-wrap {
             position: relative;
             width: 100%;
@@ -1998,7 +1998,7 @@
             border-radius: 4px;
         }
 
-        /* PAZAR RAPORU - SEVIYE SECICI, GB/TL MODU & TARIH ARALIGI KARI */
+        /* PAZAR RAPORU - SEVİYE SEÇİCİ, GB/TL MODU & TARİH ARALIĞI KÂRI */
         .mr-pazar-date-bar {
             display: flex;
             flex-wrap: wrap;
@@ -2636,7 +2636,7 @@
                         </button>
                     </div>
 
-                    <!-- ANLIK TARIH ARALIGI KAR HESAPLAYICI -->
+                    <!-- ANLIK TARİH ARALIĞI KÂR HESAPLAYICI -->
                     <div class="mr-pazar-date-bar">
                         <div class="mr-date-controls">
                             <strong style="color:var(--gold-primary);"><i class="fa-solid fa-calendar-range"></i> TARİH ARALIĞI KÂRI:</strong>
@@ -3207,7 +3207,7 @@
         </div>
     </div>
 
-    <!-- DIGER MASRAFLAR (PUS EŞYA & KARAKTER MALİYETİ) MODALI -->
+    <!-- DİĞER MASRAFLAR (PUS EŞYA & KARAKTER MALİYETİ) MODALI -->
     <div id="digerMasraflarModalOverlay" class="custom-modal-overlay">
         <div class="pus-other-modal-box">
             <button type="button" onclick="closeDigerMasraflarModal()" class="close-modal-btn"><i class="fa-solid fa-xmark"></i></button>
@@ -3774,6 +3774,13 @@
             loadDigerPusLocal();
             writeDigerPusToInputs(digerPusState);
             renderDigerPusUI();
+            initPazarLevelSelector();
+            if (document.getElementById('fEntryItemAlisTarih') && !document.getElementById('fEntryItemAlisTarih').value) {
+                document.getElementById('fEntryItemAlisTarih').value = getTodayIsoDate();
+            }
+            if (document.getElementById('fEntryItemSatisTarih') && !document.getElementById('fEntryItemSatisTarih').value) {
+                document.getElementById('fEntryItemSatisTarih').value = getTodayIsoDate();
+            }
             farmHavuzuYenidenHesapla();
             farmPazariYenidenHesapla();
             farmEvilListeyiYenile();
@@ -4866,17 +4873,6 @@
             }
         });
 
-        window.addEventListener('DOMContentLoaded', () => {
-            initPazarLevelSelector();
-            if (document.getElementById('fEntryItemAlisTarih') && !document.getElementById('fEntryItemAlisTarih').value) {
-                document.getElementById('fEntryItemAlisTarih').value = getTodayIsoDate();
-            }
-            if (document.getElementById('fEntryItemSatisTarih') && !document.getElementById('fEntryItemSatisTarih').value) {
-                document.getElementById('fEntryItemSatisTarih').value = getTodayIsoDate();
-            }
-            farmPazariYenidenHesapla();
-        });
-
         function hesaplaDetayliGunMaliyeti(genieSaat, hammerAdet, tsAdet, goldM, gbKur, legacySabitTl = 0) {
             const gSaat = Math.max(0, Number(genieSaat) || 0);
             const hAdet = Math.max(0, Number(hammerAdet) || 0);
@@ -4960,76 +4956,74 @@
         }
 
         function farmTaslakOzetGuncelle() {
-            const gSaat = parseFarmNum(document.getElementById('fEntryGenieSaat')?.value) || 0;
-            const hAdet = parseFarmNum(document.getElementById('fEntryHammerAdet')?.value) || 0;
-            const tAdet = parseFarmNum(document.getElementById('fEntryTsAdet')?.value) || 0;
-            const gM = parseFarmNum(document.getElementById('fEntryEkstraMaliyet')?.value) || 0;
+            const gSaat = parseFarmNum(document.getElementById('fEntryGenieSaat')?.value);
+            const hAdet = parseFarmNum(document.getElementById('fEntryHammerAdet')?.value);
+            const tAdet = parseFarmNum(document.getElementById('fEntryTsAdet')?.value);
+            const gM = parseFarmNum(document.getElementById('fEntryEkstraMaliyet')?.value);
             const kur = farmAktifGbKuruGetir();
 
             const m = hesaplaDetayliGunMaliyeti(gSaat, hAdet, tAdet, gM, kur, 0);
 
-            const genieLbl = document.getElementById('fLblGenieTl');
-            const hammerLbl = document.getElementById('fLblHammerTl');
-            const tsLbl = document.getElementById('fLblTsTl');
-            const ekstraLbl = document.getElementById('fLblEkstraTl');
-            const topMasrafLbl = document.getElementById('fLblToplamMasrafKutu');
-            const topCashLbl = document.getElementById('fLblToplamCashOzet');
-            const dagilimLbl = document.getElementById('fLblMasrafDagilimDetay');
-            const kurBilgiLbl = document.getElementById('fLblMasrafKurBilgi');
+            const lGenie = document.getElementById('fLblGenieTl');
+            const lHammer = document.getElementById('fLblHammerTl');
+            const lTs = document.getElementById('fLblTsTl');
+            const lEkstra = document.getElementById('fLblEkstraTl');
+            const lTotKutu = document.getElementById('fLblToplamMasrafKutu');
+            const lTotCash = document.getElementById('fLblToplamCashOzet');
+            const lDagilim = document.getElementById('fLblMasrafDagilimDetay');
+            const lKurBilgi = document.getElementById('fLblMasrafKurBilgi');
 
-            if (genieLbl) genieLbl.innerText = `${formatFarmTl(m.genie_tl)} (${m.genie_cash.toFixed(1)} Cash)`;
-            if (hammerLbl) hammerLbl.innerText = `${formatFarmTl(m.hammer_tl)} (${m.hammer_cash.toFixed(1)} Cash)`;
-            if (tsLbl) tsLbl.innerText = `${formatFarmTl(m.ts_tl)} (${m.ts_gb.toFixed(3)} GB)`;
-            if (ekstraLbl) ekstraLbl.innerText = `${formatFarmTl(m.ekstra_tl)} (${m.gold_gb.toFixed(3)} GB)`;
-            if (topMasrafLbl) topMasrafLbl.innerText = formatFarmTl(m.toplam_tl);
-            if (topCashLbl) topCashLbl.innerText = `Toplam: ${m.toplam_cash.toFixed(2)} Cash`;
-            if (dagilimLbl) {
-                dagilimLbl.innerHTML = `Genie: <b>${formatFarmTl(m.genie_tl)}</b> • Hammer: <b>${formatFarmTl(m.hammer_tl)}</b> • TS: <b>${formatFarmTl(m.ts_tl)}</b> • Gold: <b>${formatFarmTl(m.ekstra_tl)}</b> • Diğer PUS: <b>${formatFarmTl(m.diger_pus_tl)}</b>`;
+            if (lGenie) lGenie.innerText = `${formatFarmTl(m.genie_tl)} (${m.genie_cash.toFixed(1)} Cash)`;
+            if (lHammer) lHammer.innerText = `${formatFarmTl(m.hammer_tl)} (${m.hammer_cash.toFixed(1)} Cash)`;
+            if (lTs) lTs.innerText = `${formatFarmTl(m.ts_tl)} (${m.ts_gb.toFixed(2)} GB)`;
+            if (lEkstra) lEkstra.innerText = `${formatFarmTl(m.ekstra_tl)} (${m.gold_gb.toFixed(3)} GB)`;
+            if (lTotKutu) lTotKutu.innerText = formatFarmTl(m.toplam_tl);
+            if (lTotCash) lTotCash.innerText = `Toplam: ${m.toplam_cash.toFixed(2)} Cash`;
+            if (lDagilim) {
+                lDagilim.innerHTML = `Genie: <b>${formatFarmTl(m.genie_tl)}</b> • Hammer: <b>${formatFarmTl(m.hammer_tl)}</b> • TS: <b>${formatFarmTl(m.ts_tl)}</b> • Gold: <b>${formatFarmTl(m.ekstra_tl)}</b> • Diğer PUS: <b>${formatFarmTl(m.diger_pus_tl)}</b>`;
             }
-            if (kurBilgiLbl) {
-                kurBilgiLbl.innerHTML = `TS &amp; Gold için GB Kuru: <b style="color:var(--gold-primary);">${kur > 0 ? formatFarmTl(kur) : 'Girilmedi (0,00 TL)'}</b>`;
+            if (lKurBilgi) {
+                lKurBilgi.innerHTML = `TS &amp; Gold için GB Kuru: <b style="color:var(--gold-primary);">${formatFarmTl(kur)}</b>`;
             }
 
-            let taslakDropToplam = 0;
+            let taslakDrop = 0.0;
             farmState.evil_taslak_itemler.forEach(it => {
-                taslakDropToplam += Number(it.item_tl || 0);
+                taslakDrop += Number(it.tutar_tl || 0);
             });
+            const taslakNet = taslakDrop - m.toplam_tl;
 
-            const taslakNet = taslakDropToplam - m.toplam_tl;
-            const sayisiLbl = document.getElementById('fLblTaslakSayisi');
-            const taslakDropLbl = document.getElementById('fLblEvilTaslakDrop');
-            const taslakMalLbl = document.getElementById('fLblEvilTaslakMaliyet');
-            const taslakNetLbl = document.getElementById('fLblEvilTaslakNet');
+            const dDrop = document.getElementById('fLblEvilTaslakDrop');
+            const dMal = document.getElementById('fLblEvilTaslakMaliyet');
+            const dNet = document.getElementById('fLblEvilTaslakNet');
+            const dSay = document.getElementById('fLblTaslakSayisi');
 
-            if (sayisiLbl) sayisiLbl.innerText = `| Açık Gün İtemi: ${farmState.evil_taslak_itemler.length}`;
-            if (taslakDropLbl) taslakDropLbl.innerText = formatFarmTl(taslakDropToplam);
-            if (taslakMalLbl) taslakMalLbl.innerText = formatFarmTl(m.toplam_tl);
-            if (taslakNetLbl) {
-                taslakNetLbl.innerText = formatFarmTl(taslakNet, true);
-                taslakNetLbl.style.color = taslakNet >= 0 ? "#34d399" : "#f87171";
+            if (dDrop) dDrop.innerText = formatFarmTl(taslakDrop);
+            if (dMal) dMal.innerText = formatFarmTl(m.toplam_tl);
+            if (dNet) {
+                dNet.innerText = formatFarmTl(taslakNet, true);
+                dNet.style.color = taslakNet >= 0 ? "#34d399" : "#f87171";
             }
+            if (dSay) dSay.innerText = `| Açık Gün İtemi: ${farmState.evil_taslak_itemler.length}`;
 
-            const chipBox = document.getElementById('fTaslakItemChipList');
-            if (chipBox) {
-                chipBox.innerHTML = "";
+            const chipList = document.getElementById('fTaslakItemChipList');
+            if (chipList) {
+                chipList.innerHTML = "";
                 farmState.evil_taslak_itemler.forEach((it, idx) => {
                     const chip = document.createElement('span');
-                    chip.style.cssText = "background:#111827; border:1px solid #334155; color:#e2e8f0; padding:3px 8px; border-radius:6px; font-size:0.78rem; display:inline-flex; align-items:center; gap:6px;";
-                    const iconHtml = typeof getKoItemIconHtml === 'function' ? getKoItemIconHtml(it.item_ad || '') : '';
-                    chip.innerHTML = `${iconHtml}<span>${escapeHtml(it.item_ad)} x${it.adet} (${formatFarmTl(it.item_tl)})</span>
-                        <button type="button" onclick="farmTaslakItemSil(${idx})" title="Kaldır" style="background:none; border:none; color:#f87171; cursor:pointer; font-weight:bold;">×</button>`;
-                    chipBox.appendChild(chip);
+                    chip.style.cssText = "background:#253047; border:1px solid #3b4b6b; color:#e2e8f0; padding:3px 8px; border-radius:999px; font-size:0.78rem; font-weight:700; display:inline-flex; align-items:center; gap:5px;";
+                    const iconHtml = typeof getKoItemIconHtml === 'function' ? getKoItemIconHtml(it.item || '') : '';
+                    chip.innerHTML = `${iconHtml}${escapeHtml(it.item)} x${it.adet} (${formatFarmTl(it.tutar_tl)}) <button type="button" onclick="farmTaslakItemCikar(${idx})" style="background:none; border:none; color:#f87171; cursor:pointer; font-weight:800;">×</button>`;
+                    chipList.appendChild(chip);
                 });
             }
         }
 
-        function farmTaslakItemSil(idx) {
+        function farmTaslakItemCikar(idx) {
             if (!requireMemberForWrite()) return;
-            if (idx >= 0 && idx < farmState.evil_taslak_itemler.length) {
-                farmState.evil_taslak_itemler.splice(idx, 1);
-                farmTaslakOzetGuncelle();
-                saveMemberFarmData();
-            }
+            if (idx < 0 || idx >= farmState.evil_taslak_itemler.length) return;
+            farmState.evil_taslak_itemler.splice(idx, 1);
+            farmTaslakOzetGuncelle();
+            saveMemberFarmData();
         }
 
         function farmEvilTaslakEkle() {
@@ -5040,22 +5034,22 @@
             const kur = parseFarmNum(document.getElementById('fEntryEvilKur').value);
 
             if (!itemAd) {
-                showCustomAlert("Lütfen item adı seçin veya yazın.", "UYARI");
+                showCustomAlert("Lütfen çıkan item adını seçin veya yazın.", "UYARI");
                 return;
             }
             recordKoItemUsage(itemAd);
             if (isNaN(adet) || isNaN(mVal) || isNaN(kur) || adet <= 0 || mVal < 0 || kur <= 0) {
-                showCustomAlert("Lütfen Adet, M Fiyatı ve GB Kur için geçerli pozitif değerler girin.", "UYARI");
+                showCustomAlert("Adet, M fiyatı ve GB kuru için geçerli pozitif değerler girin.", "UYARI");
                 return;
             }
 
-            const itemTl = adet * (mVal / 100.0) * kur;
+            const tutarTl = adet * (mVal / 100.0) * kur;
             farmState.evil_taslak_itemler.push({
-                item_ad: itemAd,
+                item: itemAd,
                 adet,
                 m_fiyat: mVal,
                 gb_kur: kur,
-                item_tl: itemTl
+                tutar_tl: tutarTl
             });
 
             document.getElementById('fEntryEvilAdet').value = "";
@@ -5068,87 +5062,90 @@
         function farmEvilTaslakTemizle() {
             if (!requireMemberForWrite()) return;
             farmState.evil_taslak_itemler = [];
-            document.getElementById('fEntryEvilAdet').value = "";
-            document.getElementById('fEntryEvilM').value = "";
-            document.getElementById('fEntryGenieSaat').value = "";
-            document.getElementById('fEntryHammerAdet').value = "";
-            document.getElementById('fEntryTsAdet').value = "";
-            document.getElementById('fEntryEkstraMaliyet').value = "";
-            farmEvilOnizleme();
             farmTaslakOzetGuncelle();
             saveMemberFarmData();
         }
 
         function farmEvilGunuKaydet() {
             if (!requireMemberForWrite()) return;
-            const gunNo = parseFarmNum(document.getElementById('fEntryEvilGun').value);
-            const tarih = document.getElementById('fEntryEvilTarih').value.trim() || "10.12.2026";
-
-            const gSaat = parseFarmNum(document.getElementById('fEntryGenieSaat')?.value) || 0;
-            const hAdet = parseFarmNum(document.getElementById('fEntryHammerAdet')?.value) || 0;
-            const tAdet = parseFarmNum(document.getElementById('fEntryTsAdet')?.value) || 0;
-            const gM = parseFarmNum(document.getElementById('fEntryEkstraMaliyet')?.value) || 0;
+            const gunNo = parseInt(parseFarmNum(document.getElementById('fEntryEvilGun').value), 10);
+            const tarih = document.getElementById('fEntryEvilTarih').value.trim();
+            const gSaat = parseFarmNum(document.getElementById('fEntryGenieSaat')?.value);
+            const hAdet = parseFarmNum(document.getElementById('fEntryHammerAdet')?.value);
+            const tAdet = parseFarmNum(document.getElementById('fEntryTsAdet')?.value);
+            const gM = parseFarmNum(document.getElementById('fEntryEkstraMaliyet')?.value);
             const kur = farmAktifGbKuruGetir();
 
             if (isNaN(gunNo) || gunNo <= 0) {
-                showCustomAlert("Lütfen geçerli bir Gün numarası girin (Örn: 1).", "UYARI");
+                showCustomAlert("Gün numarası 1 veya daha büyük tam sayı olmalıdır.", "UYARI");
+                return;
+            }
+            if (!tarih) {
+                showCustomAlert("Lütfen tarih girin (örn: 10.12.2026).", "UYARI");
                 return;
             }
 
-            const taslakListe = [...farmState.evil_taslak_itemler];
-            const itemAd = document.getElementById('fComboEvilItem').value.trim();
-            const adet = parseFarmNum(document.getElementById('fEntryEvilAdet').value);
-            const mVal = parseFarmNum(document.getElementById('fEntryEvilM').value);
-            const inputKur = parseFarmNum(document.getElementById('fEntryEvilKur').value);
-
-            if (!taslakListe.length && itemAd && !isNaN(adet) && adet > 0 && !isNaN(mVal) && mVal >= 0 && !isNaN(inputKur) && inputKur > 0) {
-                recordKoItemUsage(itemAd);
-                taslakListe.push({
-                    item_ad: itemAd,
-                    adet,
-                    m_fiyat: mVal,
-                    gb_kur: inputKur,
-                    item_tl: adet * (mVal / 100.0) * inputKur
-                });
+            const gunItemleri = farmState.evil_taslak_itemler.slice();
+            if (!gunItemleri.length) {
+                const tekItem = document.getElementById('fComboEvilItem').value.trim();
+                const adet = parseFarmNum(document.getElementById('fEntryEvilAdet').value);
+                const mVal = parseFarmNum(document.getElementById('fEntryEvilM').value);
+                const tekKur = parseFarmNum(document.getElementById('fEntryEvilKur').value);
+                if (tekItem && !isNaN(adet) && !isNaN(mVal) && !isNaN(tekKur) && adet > 0 && mVal >= 0 && tekKur > 0) {
+                    recordKoItemUsage(tekItem);
+                    gunItemleri.push({
+                        item: tekItem,
+                        adet,
+                        m_fiyat: mVal,
+                        gb_kur: tekKur,
+                        tutar_tl: adet * (mVal / 100.0) * tekKur
+                    });
+                }
             }
 
-            if (!taslakListe.length) {
-                showCustomAlert("Önce '+ İtemi Güne Ekle' ile çıkan itemleri ekleyin veya Adet / M / Kur alanlarını doldurun.", "UYARI");
+            if (!gunItemleri.length) {
+                showCustomAlert("Günü kaydetmek için en az 1 çıkan item ekleyin.", "UYARI");
                 return;
             }
 
-            let dropToplam = 0;
-            taslakListe.forEach(it => {
-                dropToplam += Number(it.item_tl || 0);
-            });
-
-            const detayMaliyet = hesaplaDetayliGunMaliyeti(gSaat, hAdet, tAdet, gM, kur, 0);
-            const maliyetToplam = detayMaliyet.toplam_tl;
+            const maliyetDetay = hesaplaDetayliGunMaliyeti(gSaat, hAdet, tAdet, gM, kur, 0);
+            const dropToplam = gunItemleri.reduce((acc, x) => acc + (Number(x.tutar_tl) || 0), 0);
+            const maliyetToplam = maliyetDetay.toplam_tl;
             const netKar = dropToplam - maliyetToplam;
 
-            farmState.evil_gunler.push({
-                uid: `evil_${Date.now()}_${Math.floor(Math.random() * 1000)}`,
+            const existingIdx = farmState.evil_gunler.findIndex(g => Number(g.gun) === gunNo);
+            const yeniKayit = {
+                uid: (existingIdx >= 0 && farmState.evil_gunler[existingIdx].uid)
+                    ? farmState.evil_gunler[existingIdx].uid
+                    : `evil_${gunNo}_${Date.now()}`,
                 gun: gunNo,
                 tarih,
                 gb_kur: kur,
-                genie_saat: gSaat,
-                hammer_adet: hAdet,
-                ts_adet: tAdet,
-                gold_m: gM,
-                genie_cash: detayMaliyet.genie_cash,
-                genie_tl: detayMaliyet.genie_tl,
-                hammer_cash: detayMaliyet.hammer_cash,
-                hammer_tl: detayMaliyet.hammer_tl,
-                ts_gb: detayMaliyet.ts_gb,
-                ts_tl: detayMaliyet.ts_tl,
-                ekstra_maliyet: detayMaliyet.ekstra_tl,
-                diger_pus_tl: detayMaliyet.diger_pus_tl,
-                toplam_cash: detayMaliyet.toplam_cash,
-                itemler: taslakListe,
+                genie_saat: maliyetDetay.genie_saat,
+                genie_cash: maliyetDetay.genie_cash,
+                genie_tl: maliyetDetay.genie_tl,
+                hammer_adet: maliyetDetay.hammer_adet,
+                hammer_cash: maliyetDetay.hammer_cash,
+                hammer_tl: maliyetDetay.hammer_tl,
+                ts_adet: maliyetDetay.ts_adet,
+                ts_gb: maliyetDetay.ts_gb,
+                ts_tl: maliyetDetay.ts_tl,
+                gold_m: maliyetDetay.gold_m,
+                ekstra_maliyet: maliyetDetay.ekstra_tl,
+                diger_pus_tl: maliyetDetay.diger_pus_tl,
+                diger_pus_cash: maliyetDetay.diger_pus_cash,
+                toplam_cash: maliyetDetay.toplam_cash,
+                itemler: gunItemleri,
                 drop_toplam: dropToplam,
                 maliyet_toplam: maliyetToplam,
                 net_kar: netKar
-            });
+            };
+
+            if (existingIdx >= 0) {
+                farmState.evil_gunler[existingIdx] = yeniKayit;
+            } else {
+                farmState.evil_gunler.push(yeniKayit);
+            }
 
             farmState.evil_taslak_itemler = [];
             document.getElementById('fEntryEvilGun').value = String(gunNo + 1);
@@ -5160,43 +5157,26 @@
             document.getElementById('fEntryEkstraMaliyet').value = "";
 
             farmEvilOnizleme();
+            farmTaslakOzetGuncelle();
             farmEvilListeyiYenile();
             saveMemberFarmData();
+        }
+
+        function parseTrTarihKey(tarihStr) {
+            const parts = String(tarihStr || "").trim().split(".");
+            if (parts.length === 3) {
+                const gun = parseInt(parts[0], 10) || 1;
+                const ay = parseInt(parts[1], 10) || 1;
+                const yil = parseInt(parts[2], 10) || 2000;
+                return yil * 10000 + ay * 100 + gun;
+            }
+            return 0;
         }
 
         function farmEvilSirala(mod) {
             farmState.evil_siralama_modu = mod;
             farmEvilListeyiYenile();
-            if (currentMemberUser) {
-                saveMemberFarmData();
-            }
-        }
-
-        function parseTrDateToTimestamp(tarihStr) {
-            if (!tarihStr) return 0;
-            const parts = String(tarihStr).trim().split('.');
-            if (parts.length === 3) {
-                const d = Number(parts[0]);
-                const m = Number(parts[1]) - 1;
-                const y = Number(parts[2]);
-                const dt = new Date(y, m, d);
-                if (!isNaN(dt.getTime())) return dt.getTime();
-            }
-            const fallback = Date.parse(tarihStr);
-            return isNaN(fallback) ? 0 : fallback;
-        }
-
-        function getSortedEvilDays() {
-            const arr = [...farmState.evil_gunler];
-            const mod = farmState.evil_siralama_modu || "gun_artan";
-            if (mod === "tarih_yakin") {
-                arr.sort((a, b) => parseTrDateToTimestamp(b.tarih) - parseTrDateToTimestamp(a.tarih) || (Number(b.gun) - Number(a.gun)));
-            } else if (mod === "en_karli") {
-                arr.sort((a, b) => Number(b.net_kar || 0) - Number(a.net_kar || 0));
-            } else {
-                arr.sort((a, b) => Number(a.gun || 0) - Number(b.gun || 0));
-            }
-            return arr;
+            if (currentMemberUser) saveMemberFarmData();
         }
 
         function farmSeciliEvilGunSil() {
@@ -5216,8 +5196,27 @@
             farmState.evil_gunler = [];
             farmState.evil_taslak_itemler = [];
             farmSelectedEvilUid = null;
+            farmTaslakOzetGuncelle();
             farmEvilListeyiYenile();
             saveMemberFarmData();
+        }
+
+        function getSiraliEvilGunler() {
+            const liste = farmState.evil_gunler.slice();
+            const mod = farmState.evil_siralama_modu || "gun_artan";
+            if (mod === "tarih_yakin") {
+                liste.sort((a, b) => {
+                    const da = parseTrTarihKey(a.tarih);
+                    const db = parseTrTarihKey(b.tarih);
+                    if (db !== da) return db - da;
+                    return (Number(b.gun) || 0) - (Number(a.gun) || 0);
+                });
+            } else if (mod === "en_karli") {
+                liste.sort((a, b) => (Number(b.net_kar) || 0) - (Number(a.net_kar) || 0));
+            } else {
+                liste.sort((a, b) => (Number(a.gun) || 0) - (Number(b.gun) || 0));
+            }
+            return liste;
         }
 
         function farmEvilListeyiYenile() {
@@ -5225,48 +5224,67 @@
             if (!tbody) return;
             tbody.innerHTML = "";
 
-            const sirali = getSortedEvilDays();
-            let genelNet = 0;
+            const sirali = getSiraliEvilGunler();
+            let genelNet = 0.0;
 
             sirali.forEach(kayit => {
-                const dropT = Number(kayit.drop_toplam || 0);
-                const malT = Number(kayit.maliyet_toplam || 0);
-                const netK = Number(kayit.net_kar !== undefined ? kayit.net_kar : (dropT - malT));
-                genelNet += netK;
+                const gunNo = Number(kayit.gun) || 0;
+                const tarih = kayit.tarih || "";
+                const itemler = Array.isArray(kayit.itemler) ? kayit.itemler : [];
+                const itemOzet = itemler.length
+                    ? itemler.map(x => `${x.item} x${x.adet}`).join(", ")
+                    : "-";
+                const itemOzetIconsHtml = itemler.length
+                    ? itemler.map(x => {
+                        const ico = typeof getKoItemIconHtml === 'function' ? getKoItemIconHtml(x.item || '') : '';
+                        return `<span class="mr-inline-item-badge">${ico}<span>${escapeHtml(x.item)} x${x.adet}</span></span>`;
+                    }).join('<span style="color:#64748b;">, </span>')
+                    : "-";
 
-                const itemListesi = Array.isArray(kayit.itemler) ? kayit.itemler : [];
-                const ozetParcalar = itemListesi.map(it => {
-                    const iconHtml = typeof getKoItemIconHtml === 'function' ? getKoItemIconHtml(it.item_ad || '') : '';
-                    return `<span class="mr-inline-item-badge">${iconHtml}<span>${escapeHtml(it.item_ad)} x${it.adet}</span></span>`;
-                });
-                const ozetHtml = ozetParcalar.length ? ozetParcalar.join(", ") : "-";
+                const kur = Number(kayit.gb_kur) || 0;
+                const mDetay = hesaplaDetayliGunMaliyeti(
+                    kayit.genie_saat,
+                    kayit.hammer_adet,
+                    kayit.ts_adet,
+                    kayit.gold_m,
+                    kur,
+                    kayit.ekstra_maliyet
+                );
+
+                const dropToplam = itemler.length
+                    ? itemler.reduce((acc, x) => acc + (Number(x.tutar_tl) || 0), 0)
+                    : (Number(kayit.drop_toplam) || 0);
+                const maliyetToplam = (kayit.genie_saat !== undefined || kayit.hammer_adet !== undefined || kayit.ts_adet !== undefined || kayit.gold_m !== undefined)
+                    ? mDetay.toplam_tl
+                    : (Number(kayit.maliyet_toplam) || 0);
+                const netKar = dropToplam - maliyetToplam;
+                genelNet += netKar;
 
                 const pusOzetParcalar = [];
-                if (Number(kayit.genie_saat) > 0) pusOzetParcalar.push(`${kayit.genie_saat}s Genie`);
-                if (Number(kayit.hammer_adet) > 0) pusOzetParcalar.push(`${kayit.hammer_adet} Hammer`);
-                if (Number(kayit.ts_adet) > 0) pusOzetParcalar.push(`${kayit.ts_adet} TS`);
-                if (Number(kayit.gold_m) > 0) pusOzetParcalar.push(`${kayit.gold_m}M Gold`);
-                if (Number(kayit.diger_pus_tl) > 0) pusOzetParcalar.push(`Diğer PUS ${formatFarmTl(kayit.diger_pus_tl)}`);
-                const pusOzetStr = pusOzetParcalar.length ? pusOzetParcalar.join(" • ") : "Masraf Girilmedi";
+                if (mDetay.genie_saat > 0) pusOzetParcalar.push(`Genie ${mDetay.genie_saat}sa`);
+                if (mDetay.hammer_adet > 0) pusOzetParcalar.push(`Hammer ${mDetay.hammer_adet}`);
+                if (mDetay.ts_adet > 0) pusOzetParcalar.push(`TS ${mDetay.ts_adet}`);
+                if (mDetay.gold_m > 0) pusOzetParcalar.push(`Gold ${mDetay.gold_m}M`);
+                const pusOzet = pusOzetParcalar.length ? pusOzetParcalar.join(" • ") : "-";
 
                 const tr = document.createElement('tr');
-                tr.style.cursor = "pointer";
                 if (farmSelectedEvilUid === kayit.uid) tr.classList.add('selected-row');
+                tr.style.cursor = "pointer";
                 tr.onclick = () => {
                     farmSelectedEvilUid = kayit.uid;
-                    openEvilDetailModal(kayit.uid);
+                    farmEvilListeyiYenile();
+                    openEvilDetailModal(kayit.uid, false);
                 };
-
                 tr.innerHTML = `
-                    <td>${kayit.gun}. Gün</td>
-                    <td>${escapeHtml(kayit.tarih || "-")}</td>
-                    <td style="text-align:left; max-width:250px;">${ozetHtml}</td>
-                    <td style="font-size:0.78rem; color:#93c5fd;">${escapeHtml(pusOzetStr)}</td>
-                    <td style="color:#34d399; font-weight:700;">${formatFarmTl(dropT)}</td>
-                    <td style="color:#f87171; font-weight:700;">${formatFarmTl(malT)}</td>
-                    <td style="font-weight:800; color:${netK >= 0 ? '#34d399' : '#f87171'};">${formatFarmTl(netK, true)}</td>
+                    <td>${gunNo}. Gün</td>
+                    <td>${escapeHtml(tarih)}</td>
+                    <td style="max-width:250px; text-align:left;">${itemOzetIconsHtml}</td>
+                    <td style="font-size:0.78rem; color:#93c5fd;">${escapeHtml(pusOzet)}</td>
+                    <td>${formatFarmTl(dropToplam)}</td>
+                    <td>${formatFarmTl(maliyetToplam)}</td>
+                    <td style="font-weight:800; color:${netKar >= 0 ? '#34d399' : '#f87171'};">${formatFarmTl(netKar, true)}</td>
                     <td onclick="event.stopPropagation();">
-                        <button type="button" onclick="openEvilDetailModal('${kayit.uid}', true)" class="farm-mini-btn" style="background:#1d4ed8; color:#fff; padding:4px 8px; font-size:0.76rem;">
+                        <button type="button" onclick="openEvilDetailModal('${escapeHtml(kayit.uid)}', true)" class="farm-mini-btn" style="background:#1d4ed8; color:#fff;">
                             Düzenle
                         </button>
                     </td>
@@ -5274,138 +5292,167 @@
                 tbody.appendChild(tr);
             });
 
-            const genLbl = document.getElementById('fLblEvilGenelNet');
-            if (genLbl) {
-                genLbl.innerText = formatFarmTl(genelNet, true);
-                genLbl.style.color = genelNet >= 0 ? "#fbbf24" : "#f87171";
-            }
-            const gunSayisiLbl = document.getElementById('fLblEvilGunSayisi');
-            if (gunSayisiLbl) {
-                gunSayisiLbl.innerText = `${farmState.evil_gunler.length} Gün`;
-            }
-
+            const gNetEl = document.getElementById('fLblEvilGenelNet');
+            gNetEl.innerText = formatFarmTl(genelNet, true);
+            gNetEl.style.color = genelNet >= 0 ? "#34d399" : "#f87171";
+            document.getElementById('fLblEvilGunSayisi').innerText = `${sirali.length} Gün`;
             farmTaslakOzetGuncelle();
         }
 
-        function openEvilDetailModal(uid, startInEditMode = false) {
+        function openEvilDetailModal(uid, startInEdit = false) {
             const kayit = farmState.evil_gunler.find(g => g.uid === uid);
             if (!kayit) return;
 
             activeModalEvilUid = uid;
-            document.getElementById('evilDetailTitle').innerText = `${kayit.gun}. GÜN DETAY RAPORU (${kayit.tarih || "-"})`;
-            document.getElementById('evilDetailSummary').innerText =
-                `Drop Toplam: ${formatFarmTl(kayit.drop_toplam || 0)}  |  Günlük Maliyet: ${formatFarmTl(kayit.maliyet_toplam || 0)}  |  Net Kâr: ${formatFarmTl(kayit.net_kar || 0, true)}`;
+            isEditingEvilModal = false;
 
-            const gTl = Number(kayit.genie_tl || 0);
-            const hTl = Number(kayit.hammer_tl || 0);
-            const tTl = Number(kayit.ts_tl || 0);
-            const eTl = Number(kayit.ekstra_maliyet || 0);
-            const dPusTl = Number(kayit.diger_pus_tl || 0);
-            const topCash = Number(kayit.toplam_cash || ((Number(kayit.genie_cash || 0)) + (Number(kayit.hammer_cash || 0))));
+            const itemler = Array.isArray(kayit.itemler) ? kayit.itemler : [];
+            const kur = Number(kayit.gb_kur) || 0;
+            const mDetay = hesaplaDetayliGunMaliyeti(
+                kayit.genie_saat,
+                kayit.hammer_adet,
+                kayit.ts_adet,
+                kayit.gold_m,
+                kur,
+                kayit.ekstra_maliyet
+            );
+            const dropToplam = itemler.length
+                ? itemler.reduce((acc, x) => acc + (Number(x.tutar_tl) || 0), 0)
+                : (Number(kayit.drop_toplam) || 0);
+            const maliyetToplam = (kayit.genie_saat !== undefined || kayit.hammer_adet !== undefined || kayit.ts_adet !== undefined || kayit.gold_m !== undefined)
+                ? mDetay.toplam_tl
+                : (Number(kayit.maliyet_toplam) || 0);
+            const netKar = dropToplam - maliyetToplam;
+
+            document.getElementById('evilDetailTitle').innerText = `${kayit.gun}. GÜN DETAY RAPORU (${kayit.tarih})`;
+            document.getElementById('evilDetailSummary').innerText =
+                `Drop: ${formatFarmTl(dropToplam)}  |  Günlük Maliyet: ${formatFarmTl(maliyetToplam)}  |  Net Kâr: ${formatFarmTl(netKar, true)}`;
 
             document.getElementById('evilDetailCostBreakdown').innerHTML =
-                `<b>Masraf Kırılımı:</b> Genie (${kayit.genie_saat || 0}s): <b>${formatFarmTl(gTl)}</b> • Hammer (${kayit.hammer_adet || 0} ad.): <b>${formatFarmTl(hTl)}</b> • TS (${kayit.ts_adet || 0} ad.): <b>${formatFarmTl(tTl)}</b> • Oyun İçi Gold (${kayit.gold_m || 0}M): <b>${formatFarmTl(eTl)}</b> • Diğer PUS: <b>${formatFarmTl(dPusTl)}</b> • Toplam Cash: <b>${topCash.toFixed(2)}</b>`;
+                `<b>PUS &amp; TS Harcama Kırılımı:</b> ` +
+                `Genie (${mDetay.genie_saat} sa / ${mDetay.genie_cash.toFixed(1)} Cash) = <b>${formatFarmTl(mDetay.genie_tl)}</b> • ` +
+                `Hammer (${mDetay.hammer_adet} ad / ${mDetay.hammer_cash.toFixed(1)} Cash) = <b>${formatFarmTl(mDetay.hammer_tl)}</b> • ` +
+                `TS (${mDetay.ts_adet} ad / ${mDetay.ts_gb.toFixed(2)} GB) = <b>${formatFarmTl(mDetay.ts_tl)}</b> • ` +
+                `Oyun İçi Gold (${mDetay.gold_m} M / ${mDetay.gold_gb.toFixed(3)} GB) = <b>${formatFarmTl(mDetay.ekstra_tl)}</b> • ` +
+                `Diğer PUS = <b>${formatFarmTl(mDetay.diger_pus_tl)}</b>`;
 
-            document.getElementById('editEvilGunInput').value = kayit.gun || 1;
-            document.getElementById('editEvilTarihInput').value = kayit.tarih || "";
-            document.getElementById('editEvilGunKurInput').value = kayit.gb_kur || 0;
-            document.getElementById('editEvilGenieInput').value = kayit.genie_saat || 0;
-            document.getElementById('editEvilHammerInput').value = kayit.hammer_adet || 0;
-            document.getElementById('editEvilTsInput').value = kayit.ts_adet || 0;
-            document.getElementById('editEvilEkstraInput').value = kayit.gold_m || 0;
-
-            setEvilEditMode(Boolean(startInEditMode));
-            recalcModalEditCostPreview();
-
-            const body = document.getElementById('evilDetailBody');
-            body.innerHTML = "";
-            const items = Array.isArray(kayit.itemler) ? kayit.itemler : [];
-            items.forEach(it => {
-                const iconHtml = typeof getKoItemIconHtml === 'function' ? getKoItemIconHtml(it.item_ad || '') : '';
+            const tbody = document.getElementById('evilDetailBody');
+            tbody.innerHTML = "";
+            itemler.forEach(it => {
+                const iconHtml = typeof getKoItemIconHtml === 'function' ? getKoItemIconHtml(it.item || '') : '';
                 const tr = document.createElement('tr');
                 tr.innerHTML = `
-                    <td style="text-align:left;"><span class="mr-inline-item-badge">${iconHtml}<span>${escapeHtml(it.item_ad)}</span></span></td>
-                    <td>${it.adet}</td>
-                    <td>${it.m_fiyat} M</td>
-                    <td>${formatFarmTl(it.gb_kur)}</td>
-                    <td style="color:#34d399; font-weight:700;">${formatFarmTl(it.item_tl)}</td>
+                    <td style="text-align:left;"><span class="mr-inline-item-badge">${iconHtml}<span>${escapeHtml(it.item || "")}</span></span></td>
+                    <td>${Number(it.adet) || 0}</td>
+                    <td>${Number(it.m_fiyat) || 0} M</td>
+                    <td>${formatFarmTl(it.gb_kur || 0)}</td>
+                    <td style="color:#34d399; font-weight:800;">${formatFarmTl(it.tutar_tl || 0)}</td>
                 `;
-                body.appendChild(tr);
+                tbody.appendChild(tr);
             });
+
+            document.getElementById('editEvilGunInput').value = String(kayit.gun || 1);
+            document.getElementById('editEvilTarihInput').value = String(kayit.tarih || "");
+            document.getElementById('editEvilGunKurInput').value = String(kur || "");
+            document.getElementById('editEvilGenieInput').value = String(mDetay.genie_saat || 0);
+            document.getElementById('editEvilHammerInput').value = String(mDetay.hammer_adet || 0);
+            document.getElementById('editEvilTsInput').value = String(mDetay.ts_adet || 0);
+            document.getElementById('editEvilEkstraInput').value = String(mDetay.gold_m || 0);
+
+            document.getElementById('evilEditControls').style.display = "none";
+            document.getElementById('btnSaveEvilEdit').style.display = "none";
+            document.getElementById('btnToggleEvilEdit').style.display = "inline-block";
+
+            if (startInEdit) {
+                toggleEvilEditMode();
+            } else {
+                recalcModalEditCostPreview();
+            }
 
             document.getElementById('evilDetailModalOverlay').style.display = 'flex';
         }
 
-        function setEvilEditMode(editing) {
-            isEditingEvilModal = editing;
-            document.getElementById('evilEditControls').style.display = editing ? 'block' : 'none';
-            document.getElementById('btnToggleEvilEdit').style.display = editing ? 'none' : 'inline-flex';
-            document.getElementById('btnSaveEvilEdit').style.display = editing ? 'inline-flex' : 'none';
+        function recalcModalEditCostPreview() {
+            const gSaat = parseFarmNum(document.getElementById('editEvilGenieInput')?.value);
+            const hAdet = parseFarmNum(document.getElementById('editEvilHammerInput')?.value);
+            const tAdet = parseFarmNum(document.getElementById('editEvilTsInput')?.value);
+            const gM = parseFarmNum(document.getElementById('editEvilEkstraInput')?.value);
+            const kur = parseFarmNum(document.getElementById('editEvilGunKurInput')?.value);
+
+            const m = hesaplaDetayliGunMaliyeti(gSaat, hAdet, tAdet, gM, kur, 0);
+            const prevEl = document.getElementById('editEvilCostPreviewText');
+            if (prevEl) {
+                prevEl.innerText = `Yeni Günlük Toplam Masraf: ${formatFarmTl(m.toplam_tl)} (Genie: ${formatFarmTl(m.genie_tl)}, Hammer: ${formatFarmTl(m.hammer_tl)}, TS: ${formatFarmTl(m.ts_tl)}, Gold: ${formatFarmTl(m.ekstra_tl)}, Diğer PUS: ${formatFarmTl(m.diger_pus_tl)})`;
+            }
         }
 
         function toggleEvilEditMode() {
             if (!requireMemberForWrite()) return;
-            setEvilEditMode(!isEditingEvilModal);
-        }
-
-        function recalcModalEditCostPreview() {
-            const gSaat = parseFarmNum(document.getElementById('editEvilGenieInput')?.value) || 0;
-            const hAdet = parseFarmNum(document.getElementById('editEvilHammerInput')?.value) || 0;
-            const tAdet = parseFarmNum(document.getElementById('editEvilTsInput')?.value) || 0;
-            const gM = parseFarmNum(document.getElementById('editEvilEkstraInput')?.value) || 0;
-            const kur = parseFarmNum(document.getElementById('editEvilGunKurInput')?.value) || 0;
-
-            const m = hesaplaDetayliGunMaliyeti(gSaat, hAdet, tAdet, gM, kur, 0);
-            const kayit = farmState.evil_gunler.find(g => g.uid === activeModalEvilUid);
-            const dropT = kayit ? Number(kayit.drop_toplam || 0) : 0;
-            const yeniNet = dropT - m.toplam_tl;
-
-            const prevEl = document.getElementById('editEvilCostPreviewText');
-            if (prevEl) {
-                prevEl.innerText = `Yeni Günlük Maliyet: ${formatFarmTl(m.toplam_tl)} (${m.toplam_cash.toFixed(2)} Cash)  →  Yeni Net Kâr: ${formatFarmTl(yeniNet, true)}`;
-                prevEl.style.color = yeniNet >= 0 ? "#34d399" : "#f87171";
-            }
+            isEditingEvilModal = !isEditingEvilModal;
+            document.getElementById('evilEditControls').style.display = isEditingEvilModal ? "block" : "none";
+            document.getElementById('btnSaveEvilEdit').style.display = isEditingEvilModal ? "inline-flex" : "none";
+            document.getElementById('btnToggleEvilEdit').style.display = isEditingEvilModal ? "none" : "inline-block";
+            recalcModalEditCostPreview();
         }
 
         function saveEvilDayEdit() {
             if (!requireMemberForWrite()) return;
             if (!activeModalEvilUid) return;
             const idx = farmState.evil_gunler.findIndex(g => g.uid === activeModalEvilUid);
-            if (idx === -1) return;
+            if (idx < 0) return;
+
+            const yeniGun = parseInt(parseFarmNum(document.getElementById('editEvilGunInput').value), 10);
+            const yeniTarih = document.getElementById('editEvilTarihInput').value.trim();
+            const yeniKur = parseFarmNum(document.getElementById('editEvilGunKurInput').value);
+            const gSaat = parseFarmNum(document.getElementById('editEvilGenieInput').value);
+            const hAdet = parseFarmNum(document.getElementById('editEvilHammerInput').value);
+            const tAdet = parseFarmNum(document.getElementById('editEvilTsInput').value);
+            const gM = parseFarmNum(document.getElementById('editEvilEkstraInput').value);
+
+            if (isNaN(yeniGun) || yeniGun <= 0 || !yeniTarih) {
+                showCustomAlert("Geçerli gün numarası ve tarih girin.", "UYARI");
+                return;
+            }
 
             const kayit = farmState.evil_gunler[idx];
-            const yeniGun = parseFarmNum(document.getElementById('editEvilGunInput').value) || kayit.gun;
-            const yeniTarih = document.getElementById('editEvilTarihInput').value.trim() || kayit.tarih;
-            const yeniKur = parseFarmNum(document.getElementById('editEvilGunKurInput').value) || 0;
-            const gSaat = parseFarmNum(document.getElementById('editEvilGenieInput').value) || 0;
-            const hAdet = parseFarmNum(document.getElementById('editEvilHammerInput').value) || 0;
-            const tAdet = parseFarmNum(document.getElementById('editEvilTsInput').value) || 0;
-            const gM = parseFarmNum(document.getElementById('editEvilEkstraInput').value) || 0;
+            const aktifKur = (!isNaN(yeniKur) && yeniKur > 0) ? yeniKur : (Number(kayit.gb_kur) || 0);
+            const mDetay = hesaplaDetayliGunMaliyeti(gSaat, hAdet, tAdet, gM, aktifKur, 0);
 
-            const m = hesaplaDetayliGunMaliyeti(gSaat, hAdet, tAdet, gM, yeniKur, 0);
-            const dropT = Number(kayit.drop_toplam || 0);
-            const yeniNet = dropT - m.toplam_tl;
+            const guncelItemler = (Array.isArray(kayit.itemler) ? kayit.itemler : []).map(it => {
+                const adet = Number(it.adet) || 0;
+                const mFiyat = Number(it.m_fiyat) || 0;
+                const itemKur = (!isNaN(yeniKur) && yeniKur > 0) ? yeniKur : (Number(it.gb_kur) || 0);
+                const tutarTl = itemKur > 0 ? (adet * (mFiyat / 100.0) * itemKur) : (Number(it.tutar_tl) || 0);
+                return { ...it, gb_kur: itemKur, tutar_tl: tutarTl };
+            });
+
+            const dropToplam = guncelItemler.reduce((acc, x) => acc + (Number(x.tutar_tl) || 0), 0);
+            const maliyetToplam = mDetay.toplam_tl;
+            const netKar = dropToplam - maliyetToplam;
 
             farmState.evil_gunler[idx] = {
                 ...kayit,
                 gun: yeniGun,
                 tarih: yeniTarih,
-                gb_kur: yeniKur,
-                genie_saat: gSaat,
-                hammer_adet: hAdet,
-                ts_adet: tAdet,
-                gold_m: gM,
-                genie_cash: m.genie_cash,
-                genie_tl: m.genie_tl,
-                hammer_cash: m.hammer_cash,
-                hammer_tl: m.hammer_tl,
-                ts_gb: m.ts_gb,
-                ts_tl: m.ts_tl,
-                ekstra_maliyet: m.ekstra_tl,
-                diger_pus_tl: m.diger_pus_tl,
-                toplam_cash: m.toplam_cash,
-                maliyet_toplam: m.toplam_tl,
-                net_kar: yeniNet
+                gb_kur: aktifKur,
+                genie_saat: mDetay.genie_saat,
+                genie_cash: mDetay.genie_cash,
+                genie_tl: mDetay.genie_tl,
+                hammer_adet: mDetay.hammer_adet,
+                hammer_cash: mDetay.hammer_cash,
+                hammer_tl: mDetay.hammer_tl,
+                ts_adet: mDetay.ts_adet,
+                ts_gb: mDetay.ts_gb,
+                ts_tl: mDetay.ts_tl,
+                gold_m: mDetay.gold_m,
+                ekstra_maliyet: mDetay.ekstra_tl,
+                diger_pus_tl: mDetay.diger_pus_tl,
+                diger_pus_cash: mDetay.diger_pus_cash,
+                toplam_cash: mDetay.toplam_cash,
+                itemler: guncelItemler,
+                drop_toplam: dropToplam,
+                maliyet_toplam: maliyetToplam,
+                net_kar: netKar
             };
 
             farmEvilListeyiYenile();
@@ -5414,9 +5461,9 @@
         }
 
         function closeEvilDetailModal() {
+            document.getElementById('evilDetailModalOverlay').style.display = 'none';
             activeModalEvilUid = null;
             isEditingEvilModal = false;
-            document.getElementById('evilDetailModalOverlay').style.display = 'none';
         }
 
         function switchGame(game) {
@@ -5427,28 +5474,18 @@
             renderStreamersWithApiCheck();
         }
 
-        function showCustomAlert(msg, title = "BİLGİLENDİRME") {
-            document.getElementById('customAlertTitle').innerHTML = `<i class="fa-solid fa-circle-info"></i> ${title}`;
-            document.getElementById('customAlertMsg').innerHTML = msg;
-            document.getElementById('customAlertOverlay').style.display = 'flex';
-        }
-
-        function closeCustomAlert() {
-            document.getElementById('customAlertOverlay').style.display = 'none';
-        }
-
         function toggleAdminPanel() {
             if (!isAdminLoggedIn) {
-                showCustomAlert("Bu yönetim paneli sadece yönetici hesabına açıktır.", "YETKİ GEREKLİ");
+                openAccountModal('login');
                 return;
             }
             const panel = document.getElementById('adminPanel');
-            panel.style.display = panel.style.display === 'block' ? 'none' : 'block';
+            panel.style.display = (panel.style.display === 'block') ? 'none' : 'block';
         }
 
         function showAdminTab(tabId) {
             document.querySelectorAll('.admin-tab-content').forEach(el => el.classList.remove('active'));
-            document.querySelectorAll('.admin-nav-btn').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.admin-nav-btn').forEach(btn => btn.classList.remove('active'));
             document.getElementById(tabId).classList.add('active');
             const map = {
                 tabLogo: 'btnTabLogo',
@@ -5465,45 +5502,803 @@
 
         function updateItemFormByCategory() {
             const cat = document.getElementById('newItemCategory').value;
-            const upgradeGroup = document.getElementById('newItemUpgradeGroup');
+            const priceGroup = document.getElementById('priceGroup');
             const stockGroup = document.getElementById('stockGroup');
             const specsGroup = document.getElementById('specsGroup');
-            const mainImgGroup = document.getElementById('mainImgGroup');
+            const upgradeGroup = document.getElementById('newItemUpgradeGroup');
             const mainImgLabel = document.getElementById('mainImgLabel');
 
-            if (upgradeGroup) {
-                upgradeGroup.style.display = (cat === 'own' || cat === 'consignment') ? 'block' : 'none';
-            }
-            if (cat === 'own' || cat === 'consignment') {
+            const isItemCategory = (cat === 'own' || cat === 'consignment');
+            if (upgradeGroup) upgradeGroup.style.display = isItemCategory ? 'flex' : 'none';
+
+            if (cat === 'computer' || cat === 'tablet' || cat === 'equipment') {
+                priceGroup.style.display = 'flex';
+                stockGroup.style.display = 'flex';
+                specsGroup.style.display = 'flex';
+                mainImgLabel.innerText = 'Ön Yüz / Ürün Görseli Seç';
+            } else {
+                priceGroup.style.display = 'flex';
                 stockGroup.style.display = 'none';
                 specsGroup.style.display = 'none';
-                mainImgGroup.style.display = 'block';
-                mainImgLabel.innerText = 'İtem Görseli Seç (Opsiyonel - Seçilmezse İtem İkonu Kullanılır)';
-            } else {
-                stockGroup.style.display = 'block';
-                specsGroup.style.display = 'block';
-                mainImgGroup.style.display = 'block';
                 mainImgLabel.innerText = 'Görsel Seç';
             }
         }
 
-        function compressImageToDataUrl(file, maxSize = 600, quality = 0.72) {
+        function loadSettings() {
+            db.collection("settings").doc("config").get().then(doc => {
+                if (doc.exists) {
+                    const data = doc.data();
+                    if (data.knightLogo) document.getElementById('knightTabImg').src = data.knightLogo;
+                    if (data.riseLogo) document.getElementById('riseTabImg').src = data.riseLogo;
+                    if (data.twitchWorkerUrl) {
+                        storedTwitchWorkerUrl = data.twitchWorkerUrl;
+                        document.getElementById('twitchWorkerUrlInput').value = data.twitchWorkerUrl;
+                    }
+                }
+            }).catch(err => console.warn("Ayarlar okunamadı:", err));
+        }
+
+        function saveApiKeys() {
+            if (!isAdminLoggedIn) {
+                showCustomAlert("Yetki gerekiyor!", "YETKİ YOK");
+                return;
+            }
+            const workerUrl = document.getElementById('twitchWorkerUrlInput').value.trim();
+            db.collection("settings").doc("config").set({
+                twitchWorkerUrl: workerUrl
+            }, { merge: true }).then(() => {
+                storedTwitchWorkerUrl = workerUrl;
+                showCustomAlert("API ayarları kaydedildi!", "BAŞARILI");
+                loadStreamers();
+            }).catch(err => showCustomAlert("Hata: " + err.message, "HATA"));
+        }
+
+        async function updateGameTabImages() {
+            if (!isAdminLoggedIn) return;
+            const kFile = document.getElementById('knightImgFile').files[0];
+            const rFile = document.getElementById('riseImgFile').files[0];
+            if (!kFile && !rFile) {
+                showCustomAlert("Lütfen en az bir oyun görseli seçin.", "UYARI");
+                return;
+            }
+            const btn = document.getElementById('uploadGameImgsBtn');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Yükleniyor...';
+            try {
+                const updates = {};
+                if (kFile) {
+                    const b64 = await compressImageToBase64(kFile, 160, 160, 0.85);
+                    updates.knightLogo = b64;
+                    document.getElementById('knightTabImg').src = b64;
+                }
+                if (rFile) {
+                    const b64 = await compressImageToBase64(rFile, 160, 160, 0.85);
+                    updates.riseLogo = b64;
+                    document.getElementById('riseTabImg').src = b64;
+                }
+                await db.collection("settings").doc("config").set(updates, { merge: true });
+                showCustomAlert("Oyun logoları güncellendi!", "BAŞARILI");
+            } catch (e) {
+                showCustomAlert("Hata: " + e.message, "HATA");
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa-solid fa-upload"></i> Oyun Logolarını Güncelle';
+            }
+        }
+
+        async function uploadNewStreamer() {
+            if (!isAdminLoggedIn) return;
+            const game = document.getElementById('newStreamerGame').value;
+            const platform = document.getElementById('newStreamerPlatform').value;
+            const name = document.getElementById('newStreamerName').value.trim();
+            const url = document.getElementById('newStreamerUrl').value.trim();
+            const followers = parseInt(document.getElementById('newStreamerFollowers').value) || 0;
+            const imgUrl = document.getElementById('newStreamerImageUrl').value.trim();
+            const imgFile = document.getElementById('newStreamerImage').files[0];
+
+            if (!name || !url) {
+                showCustomAlert("Lütfen yayıncı adı ve kanal linkini girin.", "UYARI");
+                return;
+            }
+            const btn = document.getElementById('uploadStreamerBtn');
+            btn.disabled = true;
+            try {
+                let finalAvatar = imgUrl || "https://i.hizliresim.com/9tiys4o.png";
+                if (imgFile) {
+                    finalAvatar = await compressImageToBase64(imgFile, 160, 160, 0.82);
+                }
+                await db.collection("streamers").add({
+                    game,
+                    platform,
+                    name,
+                    url,
+                    followers,
+                    avatar: finalAvatar,
+                    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                });
+                document.getElementById('newStreamerName').value = '';
+                document.getElementById('newStreamerUrl').value = '';
+                document.getElementById('newStreamerFollowers').value = '';
+                document.getElementById('newStreamerImageUrl').value = '';
+                document.getElementById('newStreamerImage').value = '';
+                showCustomAlert("Yayıncı kaydedildi!", "BAŞARILI");
+                loadStreamers();
+            } catch (e) {
+                showCustomAlert("Hata: " + e.message, "HATA");
+            } finally {
+                btn.disabled = false;
+            }
+        }
+
+        function loadStreamers() {
+            db.collection("streamers").get().then(snap => {
+                globalStreamersData = [];
+                snap.forEach(doc => {
+                    globalStreamersData.push({ id: doc.id, ...doc.data() });
+                });
+                renderStreamersWithApiCheck();
+                if (isAdminLoggedIn) renderAdminStreamersList();
+            }).catch(err => console.warn("Yayıncılar yüklenemedi:", err));
+        }
+
+        async function renderStreamersWithApiCheck() {
+            const twitchContainer = document.getElementById('twitchOnlineContainer');
+            const ytContainer = document.getElementById('youtubeContainer');
+            if (!twitchContainer || !ytContainer) return;
+
+            const filtered = globalStreamersData.filter(s => s.game === currentSelectedGame || s.game === 'both');
+            const twitchList = filtered.filter(s => s.platform === 'twitch');
+            const ytList = filtered.filter(s => s.platform === 'youtube');
+
+            if (!twitchList.length) {
+                twitchContainer.innerHTML = '<div style="color: var(--text-muted); font-size: 0.9rem;">Bu oyun için kayıtlı Twitch yayıncısı bulunmuyor.</div>';
+            } else {
+                let liveMap = {};
+                if (storedTwitchWorkerUrl) {
+                    try {
+                        const logins = twitchList.map(x => encodeURIComponent(x.name.toLowerCase())).join(',');
+                        const resp = await fetch(`${storedTwitchWorkerUrl.replace(/\/+$/, '')}/streams?user_login=${logins}`);
+                        if (resp.ok) {
+                            const j = await resp.json();
+                            if (Array.isArray(j.data)) {
+                                j.data.forEach(st => {
+                                    liveMap[(st.user_login || '').toLowerCase()] = st.viewer_count || 0;
+                                });
+                            }
+                        }
+                    } catch (e) {
+                        console.warn("Twitch canlı kontrolü yapılamadı:", e);
+                    }
+                }
+
+                const onlineTw = twitchList
+                    .map(s => ({ ...s, viewers: liveMap[(s.name || '').toLowerCase()] }))
+                    .filter(s => s.viewers !== undefined)
+                    .sort((a, b) => (b.viewers || 0) - (a.viewers || 0));
+
+                if (!onlineTw.length) {
+                    twitchContainer.innerHTML = '<div style="color: var(--text-muted); font-size: 0.9rem;">Şu an aktif Twitch canlı yayını görünmüyor.</div>';
+                } else {
+                    twitchContainer.innerHTML = onlineTw.map(s => `
+                        <a href="${escapeHtml(s.url)}" target="_blank" rel="noopener" class="streamer-card twitch">
+                            <div class="streamer-avatar-frame">
+                                <img src="${escapeHtml(s.avatar)}" alt="${escapeHtml(s.name)}" class="streamer-avatar">
+                                <span class="platform-badge twitch-badge"><i class="fa-brands fa-twitch"></i></span>
+                            </div>
+                            <span class="streamer-name">${escapeHtml(s.name)}</span>
+                            <span class="viewer-count-badge"><i class="fa-solid fa-eye"></i> ${Number(s.viewers || 0).toLocaleString('tr-TR')}</span>
+                        </a>
+                    `).join('');
+                }
+            }
+
+            if (!ytList.length) {
+                ytContainer.innerHTML = '<div style="color: var(--text-muted); font-size: 0.9rem;">Bu oyun için kayıtlı YouTuber bulunmuyor.</div>';
+            } else {
+                const sortedYt = ytList.slice().sort((a, b) => (Number(b.followers) || 0) - (Number(a.followers) || 0));
+                ytContainer.innerHTML = sortedYt.map(s => `
+                    <a href="${escapeHtml(s.url)}" target="_blank" rel="noopener" class="streamer-card youtube">
+                        <div class="streamer-avatar-frame">
+                            <img src="${escapeHtml(s.avatar)}" alt="${escapeHtml(s.name)}" class="streamer-avatar">
+                            <span class="platform-badge youtube-badge"><i class="fa-brands fa-youtube"></i></span>
+                        </div>
+                        <span class="streamer-name">${escapeHtml(s.name)}</span>
+                        <span class="yt-sub-badge">${Number(s.followers || 0).toLocaleString('tr-TR')} Abone</span>
+                    </a>
+                `).join('');
+            }
+        }
+
+        function renderAdminStreamersList() {
+            const box = document.getElementById('adminStreamersList');
+            if (!box) return;
+            if (!globalStreamersData.length) {
+                box.innerHTML = '<div style="color:var(--text-muted); text-align:center;">Kayıtlı yayıncı yok.</div>';
+                return;
+            }
+            box.innerHTML = globalStreamersData.map(s => `
+                <div class="admin-streamer-item">
+                    <div class="admin-streamer-info">
+                        <img src="${escapeHtml(s.avatar)}" alt="${escapeHtml(s.name)}">
+                        <span><b>${escapeHtml(s.name)}</b> (${escapeHtml(s.platform)} • ${escapeHtml(s.game)})</span>
+                    </div>
+                    <button type="button" onclick="deleteStreamer('${escapeHtml(s.id)}')" class="farm-mini-btn" style="background:#7f1d1d; color:#fca5a5;">Sil</button>
+                </div>
+            `).join('');
+        }
+
+        function deleteStreamer(id) {
+            if (!isAdminLoggedIn) return;
+            db.collection("streamers").doc(id).delete().then(() => {
+                loadStreamers();
+            });
+        }
+
+        function loadWhatsappGroups() {
+            db.collection("whatsappGroups").get().then(snap => {
+                if (!snap.empty) {
+                    const arr = [];
+                    snap.forEach(doc => arr.push({ id: doc.id, ...doc.data() }));
+                    globalWhatsappGroups = arr;
+                } else {
+                    globalWhatsappGroups = [...DEFAULT_WA_GROUPS];
+                }
+                renderWhatsappGroups();
+                if (isAdminLoggedIn) renderAdminWhatsappList();
+            }).catch(() => {
+                globalWhatsappGroups = [...DEFAULT_WA_GROUPS];
+                renderWhatsappGroups();
+            });
+        }
+
+        function renderWhatsappGroups() {
+            const grid = document.getElementById('waGroupsGrid');
+            if (!grid) return;
+            grid.innerHTML = globalWhatsappGroups.map(g => `
+                <a href="${escapeHtml(g.url)}" target="_blank" rel="noopener" class="btn-group-card">
+                    <i class="fa-brands fa-whatsapp" style="font-size:1.2rem;color:#25d366"></i> ${escapeHtml(g.title)}
+                </a>
+            `).join('');
+        }
+
+        function addWhatsappGroup() {
+            if (!isAdminLoggedIn) return;
+            const title = document.getElementById('newWaGroupTitle').value.trim();
+            const url = document.getElementById('newWaGroupLink').value.trim();
+            if (!title || !url) {
+                showCustomAlert("Lütfen grup adı ve davet linkini girin.", "UYARI");
+                return;
+            }
+            db.collection("whatsappGroups").add({ title, url }).then(() => {
+                document.getElementById('newWaGroupTitle').value = '';
+                document.getElementById('newWaGroupLink').value = '';
+                loadWhatsappGroups();
+            });
+        }
+
+        function renderAdminWhatsappList() {
+            const box = document.getElementById('adminWhatsappList');
+            if (!box) return;
+            box.innerHTML = globalWhatsappGroups.map(g => `
+                <div class="admin-streamer-item">
+                    <span><b>${escapeHtml(g.title)}</b></span>
+                    ${g.id && !g.id.startsWith('default_')
+                        ? `<button type="button" onclick="deleteWhatsappGroup('${escapeHtml(g.id)}')" class="farm-mini-btn" style="background:#7f1d1d; color:#fca5a5;">Sil</button>`
+                        : `<span class="status-pill offline">Varsayılan</span>`}
+                </div>
+            `).join('');
+        }
+
+        function deleteWhatsappGroup(id) {
+            if (!isAdminLoggedIn) return;
+            db.collection("whatsappGroups").doc(id).delete().then(() => loadWhatsappGroups());
+        }
+
+        async function uploadNewRecord() {
+            if (!isAdminLoggedIn) return;
+            const game = document.getElementById('targetGame').value;
+            const cat = document.getElementById('newItemCategory').value;
+            let title = document.getElementById('newItemTitle').value.trim();
+            const upgradeLvl = document.getElementById('newItemUpgrade')?.value?.trim() || '';
+            const price = document.getElementById('newItemPrice').value.trim();
+            const stock = document.getElementById('newItemStock').value.trim();
+            const specs = document.getElementById('newEqSpecs').value.trim();
+            const file = document.getElementById('newItemImage').files[0];
+
+            if (!title) {
+                showCustomAlert("Lütfen başlık / isim girin.", "UYARI");
+                return;
+            }
+            recordKoItemUsage(title);
+            if ((cat === 'own' || cat === 'consignment') && upgradeLvl) {
+                title = `${title} ${upgradeLvl}`;
+            }
+            const btn = document.getElementById('uploadBtn');
+            btn.disabled = true;
+            try {
+                let imageUrl = "";
+                if (file) {
+                    imageUrl = await compressImageToBase64(file, 360, 360, 0.82);
+                } else {
+                    const matchedIconUrl = typeof findKoItemIconUrl === 'function' ? findKoItemIconUrl(title) : '';
+                    imageUrl = matchedIconUrl || "https://i.hizliresim.com/9tiys4o.png";
+                }
+
+                if (cat === 'own' || cat === 'consignment') {
+                    await db.collection("items").add({
+                        game,
+                        category: cat,
+                        title,
+                        price: price || "Teklif Alınır",
+                        imageUrl,
+                        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                    });
+                } else {
+                    await db.collection("equipments").add({
+                        game,
+                        category: cat,
+                        title,
+                        price: price || "Teklif Alınır",
+                        stock: stock || "",
+                        specs,
+                        imageUrl,
+                        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                    });
+                }
+
+                document.getElementById('newItemTitle').value = '';
+                if (document.getElementById('newItemUpgrade')) document.getElementById('newItemUpgrade').value = '';
+                document.getElementById('newItemPrice').value = '';
+                document.getElementById('newItemStock').value = '';
+                document.getElementById('newEqSpecs').value = '';
+                document.getElementById('newItemImage').value = '';
+                if (typeof updatePickerIconPreview === 'function') updatePickerIconPreview('newItemTitle');
+                showCustomAlert("Kayıt başarıyla eklendi!", "BAŞARILI");
+                loadDataFromFirebase();
+            } catch (e) {
+                showCustomAlert("Hata: " + e.message, "HATA");
+            } finally {
+                btn.disabled = false;
+            }
+        }
+
+        function loadDataFromFirebase() {
+            db.collection("items").get().then(snap => {
+                globalItemsData = [];
+                snap.forEach(doc => globalItemsData.push({ id: doc.id, ...doc.data() }));
+                filterAndSortAll();
+            }).catch(err => console.warn("Eşyalar yüklenemedi:", err));
+
+            db.collection("equipments").get().then(snap => {
+                globalEquipmentsData = [];
+                snap.forEach(doc => globalEquipmentsData.push({ id: doc.id, ...doc.data() }));
+                filterAndSortAll();
+            }).catch(err => console.warn("Ekipmanlar yüklenemedi:", err));
+        }
+
+        function parseNumericPrice(priceStr) {
+            if (!priceStr) return Number.MAX_SAFE_INTEGER;
+            const m = String(priceStr).match(/[\d.,]+/);
+            if (!m) return Number.MAX_SAFE_INTEGER;
+            const n = parseFarmNum(m[0]);
+            return isNaN(n) ? Number.MAX_SAFE_INTEGER : n;
+        }
+
+        function filterAndSortAll() {
+            const q = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
+            const sortAsc = Boolean(document.getElementById('sortPriceCheck')?.checked);
+
+            let itemsFiltered = globalItemsData.filter(item => {
+                const gameOk = (item.game === currentSelectedGame || item.game === 'both');
+                const searchOk = !q || (item.title || '').toLowerCase().includes(q) || (item.price || '').toLowerCase().includes(q);
+                return gameOk && searchOk;
+            });
+
+            if (sortAsc) {
+                itemsFiltered.sort((a, b) => parseNumericPrice(a.price) - parseNumericPrice(b.price));
+            }
+
+            const ownList = itemsFiltered.filter(i => i.category !== 'consignment');
+            const consList = itemsFiltered.filter(i => i.category === 'consignment');
+
+            renderItemCards('itemsContainer', ownList, 'items');
+            renderItemCards('consignmentContainer', consList, 'items');
+
+            const eqFiltered = globalEquipmentsData.filter(eq => {
+                const gameOk = (eq.game === currentSelectedGame || eq.game === 'both');
+                const searchOk = !q || (eq.title || '').toLowerCase().includes(q) || (eq.specs || '').toLowerCase().includes(q);
+                return gameOk && searchOk;
+            });
+
+            if (sortAsc) {
+                eqFiltered.sort((a, b) => parseNumericPrice(a.price) - parseNumericPrice(b.price));
+            }
+
+            renderEquipmentCards('computersContainer', eqFiltered.filter(e => e.category === 'computer'));
+            renderEquipmentCards('tabletsContainer', eqFiltered.filter(e => e.category === 'tablet'));
+            renderEquipmentCards('equipmentsContainer', eqFiltered.filter(e => !e.category || e.category === 'equipment'));
+        }
+
+        function renderItemCards(containerId, list, colName) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            if (!list.length) {
+                container.innerHTML = '<div style="color:var(--text-muted); font-size:0.9rem;">Bu kategoride gösterilecek eşya bulunmuyor.</div>';
+                return;
+            }
+            container.innerHTML = list.map(item => {
+                const waText = encodeURIComponent(`Merhaba, "${item.title}" (${item.price}) ilanı hakkında bilgi almak istiyorum.`);
+                const titleIconHtml = typeof getKoItemIconHtml === 'function' ? getKoItemIconHtml(item.title || '') : '';
+                const resolvedImg = (typeof getMarketplaceItemImageSrc === 'function') ? getMarketplaceItemImageSrc(item) : (item.imageUrl || 'https://i.hizliresim.com/9tiys4o.png');
+                const fallbackImg = (typeof findKoItemIconUrl === 'function' && findKoItemIconUrl(item.title || '')) || 'https://i.hizliresim.com/9tiys4o.png';
+                return `
+                    <div class="item-card-container">
+                        <div class="item-img-box">
+                            <img src="${escapeHtml(resolvedImg)}" alt="${escapeHtml(item.title)}" onerror="this.onerror=null;this.src='${escapeHtml(fallbackImg)}';">
+                        </div>
+                        <div class="item-title"><span class="mr-inline-item-badge">${titleIconHtml}<span>${escapeHtml(item.title)}</span></span></div>
+                        <div class="item-price">${escapeHtml(item.price)}</div>
+                        <div class="item-actions">
+                            <a href="https://wa.me/905393112169?text=${waText}" target="_blank" rel="noopener" class="action-btn btn-wa">
+                                <i class="fa-brands fa-whatsapp"></i> WhatsApp İletişim
+                            </a>
+                            <button type="button" onclick="deleteRecord('${colName}', '${escapeHtml(item.id)}')" class="action-btn btn-delete" style="display:${isAdminLoggedIn ? 'flex' : 'none'};">
+                                <i class="fa-solid fa-trash"></i> İlanı Sil
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderEquipmentCards(containerId, list) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            if (!list.length) {
+                container.innerHTML = '<div style="color:var(--text-muted); font-size:0.9rem;">Bu kategoride ürün bulunmuyor.</div>';
+                return;
+            }
+            container.innerHTML = list.map(eq => {
+                const lines = String(eq.specs || '').split('\n').map(l => l.trim()).filter(Boolean);
+                const specItems = lines.map(l => {
+                    const idx = l.indexOf(':');
+                    if (idx > -1) {
+                        const k = l.slice(0, idx).trim();
+                        const v = l.slice(idx + 1).trim();
+                        return `<li><span class="spec-label">${escapeHtml(k)}</span><span class="spec-val">${escapeHtml(v)}</span></li>`;
+                    }
+                    return `<li><span class="spec-val">${escapeHtml(l)}</span></li>`;
+                }).join('');
+                const waText = encodeURIComponent(`Merhaba, "${eq.title}" (${eq.price}) ürünü hakkında bilgi almak istiyorum.`);
+                return `
+                    <div class="eq-card-container">
+                        <div class="eq-card-inner" id="eqInner_${escapeHtml(eq.id)}">
+                            <div class="eq-card-front">
+                                <h3>${escapeHtml(eq.title)}</h3>
+                                <img src="${escapeHtml(eq.imageUrl || 'https://i.hizliresim.com/9tiys4o.png')}" alt="${escapeHtml(eq.title)}">
+                                <div class="front-eq-price">${escapeHtml(eq.price)}</div>
+                                ${eq.stock ? `<div class="item-stock">${escapeHtml(eq.stock)}</div>` : ''}
+                                <div class="item-actions" style="margin-top:auto;">
+                                    <a href="https://wa.me/905393112169?text=${waText}" target="_blank" rel="noopener" class="action-btn btn-wa">
+                                        <i class="fa-brands fa-whatsapp"></i> İletişime Geç
+                                    </a>
+                                    <button type="button" onclick="deleteRecord('equipments', '${escapeHtml(eq.id)}')" class="action-btn btn-delete" style="display:${isAdminLoggedIn ? 'flex' : 'none'};">
+                                        <i class="fa-solid fa-trash"></i> Sil
+                                    </button>
+                                </div>
+                                <button type="button" onclick="toggleEqCard('${escapeHtml(eq.id)}')" class="btn-detail-toggle">Detay</button>
+                            </div>
+                            <div class="eq-card-back">
+                                <div class="eq-card-back-content">
+                                    <h3>${escapeHtml(eq.title)}</h3>
+                                    <ul class="eq-specs-list">${specItems || '<li><span class="spec-val">Detay bilgi girilmemiş</span></li>'}</ul>
+                                </div>
+                                <button type="button" onclick="toggleEqCard('${escapeHtml(eq.id)}')" class="btn-detail-toggle">Ön Yüz</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function toggleEqCard(id) {
+            const el = document.getElementById(`eqInner_${id}`);
+            if (el) el.classList.toggle('flipped');
+        }
+
+        function deleteRecord(colName, id) {
+            if (!isAdminLoggedIn) return;
+            db.collection(colName).doc(id).delete().then(() => {
+                showCustomAlert("Kayıt silindi.", "BAŞARILI");
+                loadDataFromFirebase();
+            });
+        }
+
+        function appendSelectedOfferItem() {
+            const q = document.getElementById('offerItemQuickSearch').value.trim();
+            if (!q) {
+                showCustomAlert("Lütfen önce listeye eklenecek itemi yazın veya seçin.", "UYARI");
+                return;
+            }
+            recordKoItemUsage(q);
+            const ta = document.getElementById('offerText');
+            const current = ta.value.trim();
+            ta.value = current ? `${current}\n${q}` : q;
+            document.getElementById('offerItemQuickSearch').value = '';
+            if (typeof updatePickerIconPreview === 'function') updatePickerIconPreview('offerItemQuickSearch');
+        }
+
+        function sendOffer() {
+            const txt = document.getElementById('offerText').value.trim();
+            if (!txt) {
+                showCustomAlert("Lütfen sipariş vermek veya teklif almak istediğiniz itemleri yazın.", "UYARI");
+                return;
+            }
+            const gameLabel = currentSelectedGame === 'rise' ? 'Rise Online' : 'Knight Online';
+            const msg = encodeURIComponent(`Merhaba, ${gameLabel} için şu item(ler) hakkında teklif/sipariş oluşturmak istiyorum:\n${txt}`);
+            window.open(`https://wa.me/905393112169?text=${msg}`, '_blank', 'noopener');
+        }
+
+        function openGiveawayModal() {
+            document.getElementById('giveawayModalOverlay').style.display = 'flex';
+            drawWheel();
+        }
+
+        function closeGiveawayModal() {
+            document.getElementById('giveawayModalOverlay').style.display = 'none';
+        }
+
+        function switchGiveawayMethod(method) {
+            currentGiveawayMethod = method;
+            document.getElementById('btnMethodLink').classList.toggle('active', method === 'link');
+            document.getElementById('btnMethodManual').classList.toggle('active', method === 'manual');
+            document.getElementById('methodLinkBox').style.display = method === 'link' ? 'block' : 'none';
+            document.getElementById('methodManualBox').style.display = method === 'manual' ? 'block' : 'none';
+        }
+
+        function loadManualComments() {
+            const rawLines = document.getElementById('manualCommentsText').value
+                .split('\n')
+                .map(l => l.trim())
+                .filter(Boolean);
+            if (!rawLines.length) {
+                showCustomAlert("Lütfen her satıra bir katılımcı ismi yazın.", "UYARI");
+                return;
+            }
+            rawCommentsList = rawLines.map((line, i) => ({
+                author: line,
+                comment: `Katılımcı #${i + 1}`,
+                avatar: "https://i.hizliresim.com/9tiys4o.png"
+            }));
+            processParticipantsList();
+        }
+
+        async function fetchYoutubeComments() {
+            const url = document.getElementById('ytVideoUrl').value.trim();
+            if (!url) {
+                showCustomAlert("Lütfen geçerli bir YouTube video linki girin.", "UYARI");
+                return;
+            }
+            const match = url.match(/(?:v=|\/shorts\/|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+            if (!match) {
+                showCustomAlert("Geçerli bir YouTube video ID bulunamadı.", "UYARI");
+                return;
+            }
+            const videoId = match[1];
+            const btn = document.getElementById('btnFetchComments');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Çekiliyor...';
+            try {
+                const resp = await fetch(`https://yt.lemnoslife.com/noKey/commentThreads?part=snippet&videoId=${videoId}&maxResults=100`);
+                const data = await resp.json();
+                if (!data.items || !data.items.length) {
+                    showCustomAlert("Bu video için yorum bulunamadı veya yorumlar kapalı.", "BİLGİ");
+                    return;
+                }
+                rawCommentsList = data.items.map(it => {
+                    const sn = it.snippet?.topLevelComment?.snippet || {};
+                    return {
+                        author: sn.authorDisplayName || "Katılımcı",
+                        comment: sn.textOriginal || sn.textDisplay || "",
+                        avatar: sn.authorProfileImageUrl || "https://i.hizliresim.com/9tiys4o.png"
+                    };
+                });
+                processParticipantsList();
+            } catch (e) {
+                showCustomAlert("Yorumlar çekilirken bir hata oluştu: " + e.message, "HATA");
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa-solid fa-comments"></i> Yorum Çek';
+            }
+        }
+
+        function processParticipantsList() {
+            const uniqueOnly = document.getElementById('uniqueUserCheck').checked;
+            const seen = new Set();
+            const pool = [];
+
+            rawCommentsList.forEach(item => {
+                const key = (item.author || '').toLowerCase().trim();
+                if (!key) return;
+                if (uniqueOnly) {
+                    if (seen.has(key)) return;
+                    seen.add(key);
+                }
+                pool.push(item);
+            });
+
+            finalParticipantsPool = pool;
+            wheelSlices = pool.map(p => p.author);
+
+            const statusEl = document.getElementById('giveawayStatus');
+            const listBox = document.getElementById('participantsContainer');
+            const btnDraw = document.getElementById('btnStartDraw');
+
+            if (!pool.length) {
+                statusEl.innerText = "Henüz geçerli katılımcı yok.";
+                listBox.style.display = 'none';
+                btnDraw.disabled = true;
+                drawWheel();
+                return;
+            }
+
+            statusEl.innerText = `Toplam ${pool.length} katılımcı hazır.`;
+            listBox.style.display = 'flex';
+            listBox.innerHTML = pool.map((p, idx) => `
+                <div class="participant-item">
+                    <span><b>${idx + 1}.</b> ${escapeHtml(p.author)}</span>
+                    <span class="comment-text">${escapeHtml(p.comment || '')}</span>
+                </div>
+            `).join('');
+            btnDraw.disabled = false;
+            drawWheel();
+        }
+
+        function startGiveawayDraw() {
+            if (!finalParticipantsPool.length) return;
+            const durSec = Math.max(2, parseInt(document.getElementById('drawDurationSec').value, 10) || 5);
+            const btnDraw = document.getElementById('btnStartDraw');
+            const winnerBox = document.getElementById('winnerDisplayBox');
+            const winnerList = document.getElementById('winnerList');
+
+            btnDraw.disabled = true;
+            winnerBox.style.display = 'flex';
+            winnerList.innerHTML = '<div style="color:var(--gold-primary); font-weight:700;"><i class="fa-solid fa-spinner fa-spin"></i> Kazanan seçiliyor...</div>';
+
+            const endTime = Date.now() + durSec * 1000;
+            const timer = setInterval(() => {
+                const cand = finalParticipantsPool[Math.floor(Math.random() * finalParticipantsPool.length)];
+                winnerList.innerHTML = `<div style="font-size:1.1rem; color:#fff; font-weight:700;">${escapeHtml(cand.author)}</div>`;
+                if (Date.now() >= endTime) {
+                    clearInterval(timer);
+                    const finalWinner = finalParticipantsPool[Math.floor(Math.random() * finalParticipantsPool.length)];
+                    winnerList.innerHTML = `
+                        <div style="background:rgba(243,195,68,0.18); border:1px solid var(--gold-primary); border-radius:10px; padding:12px;">
+                            <div style="font-size:1.3rem; color:var(--gold-primary); font-weight:800;"><i class="fa-solid fa-trophy"></i> ${escapeHtml(finalWinner.author)}</div>
+                            <div style="font-size:0.85rem; color:#cbd5e1; margin-top:4px;">${escapeHtml(finalWinner.comment || '')}</div>
+                        </div>
+                    `;
+                    btnDraw.disabled = false;
+                }
+            }, 90);
+        }
+
+        function initWheelCanvas() {
+            wheelCanvas = document.getElementById('luckyWheelCanvas');
+            if (wheelCanvas) {
+                wheelCtx = wheelCanvas.getContext('2d');
+                drawWheel();
+            }
+        }
+
+        function shuffleWheelParticipants() {
+            if (isSpinning || wheelSlices.length < 2) return;
+            for (let i = wheelSlices.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [wheelSlices[i], wheelSlices[j]] = [wheelSlices[j], wheelSlices[i]];
+            }
+            drawWheel();
+            const disp = document.getElementById('wheelWinnerDisplay');
+            if (disp) disp.innerText = "Çark listesi karıştırıldı!";
+        }
+
+        function drawWheel() {
+            if (!wheelCanvas || !wheelCtx) return;
+            const w = wheelCanvas.width;
+            const h = wheelCanvas.height;
+            const cx = w / 2;
+            const cy = h / 2;
+            const r = Math.min(cx, cy) - 4;
+
+            wheelCtx.clearRect(0, 0, w, h);
+
+            if (!wheelSlices.length) {
+                wheelCtx.beginPath();
+                wheelCtx.arc(cx, cy, r, 0, Math.PI * 2);
+                wheelCtx.fillStyle = '#141824';
+                wheelCtx.fill();
+                wheelCtx.fillStyle = '#94a3b8';
+                wheelCtx.font = 'bold 14px Rajdhani, sans-serif';
+                wheelCtx.textAlign = 'center';
+                wheelCtx.fillText('Katılımcı Bekleniyor', cx, cy + 5);
+                return;
+            }
+
+            const sliceAngle = (Math.PI * 2) / wheelSlices.length;
+            const palette = ['#1e293b', '#7c2d12', '#1e3a8a', '#065f46', '#581c87', '#92400e'];
+
+            wheelSlices.forEach((label, idx) => {
+                const start = currentAngle + idx * sliceAngle;
+                const end = start + sliceAngle;
+
+                wheelCtx.beginPath();
+                wheelCtx.moveTo(cx, cy);
+                wheelCtx.arc(cx, cy, r, start, end);
+                wheelCtx.closePath();
+                wheelCtx.fillStyle = palette[idx % palette.length];
+                wheelCtx.fill();
+                wheelCtx.strokeStyle = 'rgba(243, 195, 68, 0.55)';
+                wheelCtx.lineWidth = 1.5;
+                wheelCtx.stroke();
+
+                wheelCtx.save();
+                wheelCtx.translate(cx, cy);
+                wheelCtx.rotate(start + sliceAngle / 2);
+                wheelCtx.textAlign = 'right';
+                wheelCtx.fillStyle = '#fff';
+                wheelCtx.font = 'bold 12px Rajdhani, sans-serif';
+                const shortLabel = String(label).length > 14 ? String(label).slice(0, 13) + '…' : String(label);
+                wheelCtx.fillText(shortLabel, r - 14, 4);
+                wheelCtx.restore();
+            });
+        }
+
+        function spinTheWheel() {
+            if (isSpinning || !wheelSlices.length) return;
+            isSpinning = true;
+            const disp = document.getElementById('wheelWinnerDisplay');
+            if (disp) disp.innerText = "Çark dönüyor...";
+
+            const startAngle = currentAngle;
+            const extraSpin = (Math.PI * 2) * (5 + Math.floor(Math.random() * 4)) + Math.random() * Math.PI * 2;
+            const duration = 3500;
+            const startTime = performance.now();
+
+            function frame(now) {
+                const elapsed = now - startTime;
+                const t = Math.min(1, elapsed / duration);
+                const easeOut = 1 - Math.pow(1 - t, 3);
+                currentAngle = startAngle + extraSpin * easeOut;
+                drawWheel();
+
+                if (t < 1) {
+                    requestAnimationFrame(frame);
+                } else {
+                    isSpinning = false;
+                    const sliceAngle = (Math.PI * 2) / wheelSlices.length;
+                    const pointerAngle = (Math.PI * 1.5 - currentAngle) % (Math.PI * 2);
+                    const normalized = (pointerAngle + Math.PI * 2) % (Math.PI * 2);
+                    const winIdx = Math.floor(normalized / sliceAngle) % wheelSlices.length;
+                    const winnerName = wheelSlices[winIdx];
+                    if (disp) {
+                        disp.innerHTML = `<i class="fa-solid fa-crown" style="color:var(--gold-primary);"></i> Kazanan: ${escapeHtml(winnerName)}`;
+                    }
+                }
+            }
+            requestAnimationFrame(frame);
+        }
+
+        function compressImageToBase64(file, maxW, maxH, quality = 0.8) {
             return new Promise((resolve, reject) => {
                 const reader = new FileReader();
-                reader.onload = (ev) => {
+                reader.onload = ev => {
                     const img = new Image();
                     img.onload = () => {
                         let w = img.width;
                         let h = img.height;
-                        if (w > maxSize || h > maxSize) {
-                            if (w > h) {
-                                h = Math.round((h * maxSize) / w);
-                                w = maxSize;
-                            } else {
-                                w = Math.round((w * maxSize) / h);
-                                h = maxSize;
-                            }
-                        }
+                        const ratio = Math.min(maxW / w, maxH / h, 1);
+                        w = Math.round(w * ratio);
+                        h = Math.round(h * ratio);
                         const canvas = document.createElement('canvas');
                         canvas.width = w;
                         canvas.height = h;
@@ -5519,1204 +6314,469 @@
             });
         }
 
-        async function uploadNewRecord() {
-            if (!isAdminLoggedIn) return;
-            const targetGame = document.getElementById('targetGame').value;
-            const category = document.getElementById('newItemCategory').value;
-            const rawTitle = document.getElementById('newItemTitle').value.trim();
-            const upgradeVal = (document.getElementById('newItemUpgrade') ? document.getElementById('newItemUpgrade').value.trim() : '');
-            const title = (upgradeVal && (category === 'own' || category === 'consignment') && !rawTitle.endsWith(upgradeVal))
-                ? `${rawTitle} ${upgradeVal}`
-                : rawTitle;
-            const price = document.getElementById('newItemPrice').value.trim();
-            const stock = document.getElementById('newItemStock').value.trim();
-            const specs = document.getElementById('newEqSpecs').value.trim();
-            const imgFile = document.getElementById('newItemImage').files[0];
-
-            if (!title || !price) {
-                showCustomAlert("Lütfen en az İsim ve Fiyat girin.", "UYARI");
-                return;
-            }
-            recordKoItemUsage(rawTitle || title);
-
-            const isItemCategory = (category === 'own' || category === 'consignment');
-            if (!isItemCategory && !imgFile) {
-                showCustomAlert("Lütfen görsel dosyası seçin.", "UYARI");
-                return;
-            }
-
-            const btn = document.getElementById('uploadBtn');
-            btn.disabled = true;
-            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Yükleniyor...';
-
-            try {
-                let mainImgBase64 = "";
-                if (imgFile) {
-                    mainImgBase64 = await compressImageToDataUrl(imgFile, 500, 0.72);
-                } else if (isItemCategory) {
-                    const iconSrc = typeof getKoItemIconUrl === 'function' ? getKoItemIconUrl(rawTitle || title) : '';
-                    mainImgBase64 = iconSrc || "";
-                }
-                const gamesToAdd = targetGame === 'both' ? ['knight', 'rise'] : [targetGame];
-
-                for (const g of gamesToAdd) {
-                    if (isItemCategory) {
-                        await db.collection("items").add({
-                            title,
-                            price,
-                            category,
-                            game: g,
-                            imageUrl: mainImgBase64,
-                            createdAt: firebase.firestore.FieldValue.serverTimestamp()
-                        });
-                    } else {
-                        await db.collection("equipments").add({
-                            title,
-                            price,
-                            stock: stock || "Stokta Var",
-                            specs,
-                            category,
-                            game: g,
-                            imageUrl: mainImgBase64,
-                            createdAt: firebase.firestore.FieldValue.serverTimestamp()
-                        });
-                    }
-                }
-
-                document.getElementById('newItemTitle').value = '';
-                if (document.getElementById('newItemUpgrade')) document.getElementById('newItemUpgrade').value = '';
-                document.getElementById('newItemPrice').value = '';
-                document.getElementById('newItemStock').value = '';
-                document.getElementById('newEqSpecs').value = '';
-                document.getElementById('newItemImage').value = '';
-                if (typeof updatePickerIconPreview === 'function') updatePickerIconPreview('newItemTitle');
-                showCustomAlert("Yeni kayıt başarıyla eklendi!", "BAŞARILI");
-                loadDataFromFirebase();
-            } catch (err) {
-                showCustomAlert("Kayıt eklenemedi: " + err.message, "HATA");
-            } finally {
-                btn.disabled = false;
-                btn.innerHTML = '<i class="fa-solid fa-cloud-arrow-up"></i> Seçilen Alana Ekle';
-            }
+        function showCustomAlert(msg, title = "BİLGİLENDİRME") {
+            document.getElementById('customAlertTitle').innerHTML = `<i class="fa-solid fa-circle-info"></i> ${escapeHtml(title)}`;
+            document.getElementById('customAlertMsg').innerText = msg;
+            document.getElementById('customAlertOverlay').style.display = 'flex';
         }
 
-        async function updateGameTabImages() {
-            if (!isAdminLoggedIn) return;
-            const kFile = document.getElementById('knightImgFile').files[0];
-            const rFile = document.getElementById('riseImgFile').files[0];
-            if (!kFile && !rFile) {
-                showCustomAlert("Lütfen en az bir oyun görseli seçin.", "UYARI");
-                return;
-            }
-            const btn = document.getElementById('uploadGameImgsBtn');
-            btn.disabled = true;
-            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Güncelleniyor...';
-            try {
-                const payload = {};
-                if (kFile) payload.knightImg = await compressImageToDataUrl(kFile, 160, 0.75);
-                if (rFile) payload.riseImg = await compressImageToDataUrl(rFile, 160, 0.75);
-                await db.collection("settings").doc("siteConfig").set(payload, { merge: true });
-                if (payload.knightImg) document.getElementById('knightTabImg').src = payload.knightImg;
-                if (payload.riseImg) document.getElementById('riseTabImg').src = payload.riseImg;
-                showCustomAlert("Oyun görselleri güncellendi!", "BAŞARILI");
-            } catch (err) {
-                showCustomAlert("Görseller güncellenemedi: " + err.message, "HATA");
-            } finally {
-                btn.disabled = false;
-                btn.innerHTML = '<i class="fa-solid fa-upload"></i> Oyun Logolarını Güncelle';
-            }
-        }
-
-        function loadSettings() {
-            db.collection("settings").doc("siteConfig").get().then(doc => {
-                if (!doc.exists) return;
-                const d = doc.data();
-                if (d.knightImg) document.getElementById('knightTabImg').src = d.knightImg;
-                if (d.riseImg) document.getElementById('riseTabImg').src = d.riseImg;
-                if (d.twitchWorkerUrl) {
-                    storedTwitchWorkerUrl = d.twitchWorkerUrl;
-                    document.getElementById('twitchWorkerUrlInput').value = d.twitchWorkerUrl;
-                }
-                renderStreamersWithApiCheck();
-            }).catch(e => console.error(e));
-        }
-
-        async function saveApiKeys() {
-            if (!isAdminLoggedIn) return;
-            const wUrl = document.getElementById('twitchWorkerUrlInput').value.trim().replace(/\/+$/, "");
-            try {
-                await db.collection("settings").doc("siteConfig").set({ twitchWorkerUrl: wUrl }, { merge: true });
-                storedTwitchWorkerUrl = wUrl;
-                showCustomAlert("Cloudflare Worker URL kaydedildi!", "BAŞARILI");
-                renderStreamersWithApiCheck();
-            } catch (err) {
-                showCustomAlert("Ayar kaydedilemedi: " + err.message, "HATA");
-            }
-        }
-
-        async function uploadNewStreamer() {
-            if (!isAdminLoggedIn) return;
-            const game = document.getElementById('newStreamerGame').value;
-            const platform = document.getElementById('newStreamerPlatform').value;
-            const name = document.getElementById('newStreamerName').value.trim();
-            const url = document.getElementById('newStreamerUrl').value.trim();
-            const followers = parseInt(document.getElementById('newStreamerFollowers').value, 10) || 0;
-            const imgUrl = document.getElementById('newStreamerImageUrl').value.trim();
-            const imgFile = document.getElementById('newStreamerImage').files[0];
-
-            if (!name || !url) {
-                showCustomAlert("Lütfen yayıncı adı ve kanal linki girin.", "UYARI");
-                return;
-            }
-
-            const btn = document.getElementById('uploadStreamerBtn');
-            btn.disabled = true;
-            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Kaydediliyor...';
-
-            try {
-                let avatarBase64 = imgUrl || "";
-                if (imgFile) {
-                    avatarBase64 = await compressImageToDataUrl(imgFile, 160, 0.72);
-                }
-                const gamesToAdd = game === 'both' ? ['knight', 'rise'] : [game];
-                for (const g of gamesToAdd) {
-                    await db.collection("streamers").add({
-                        name,
-                        platform,
-                        url,
-                        followers,
-                        game: g,
-                        imageUrl: avatarBase64,
-                        createdAt: firebase.firestore.FieldValue.serverTimestamp()
-                    });
-                }
-                document.getElementById('newStreamerName').value = '';
-                document.getElementById('newStreamerUrl').value = '';
-                document.getElementById('newStreamerFollowers').value = '';
-                document.getElementById('newStreamerImageUrl').value = '';
-                document.getElementById('newStreamerImage').value = '';
-                showCustomAlert("Yayıncı başarıyla eklendi!", "BAŞARILI");
-                loadStreamers();
-            } catch (err) {
-                showCustomAlert("Yayıncı eklenemedi: " + err.message, "HATA");
-            } finally {
-                btn.disabled = false;
-                btn.innerHTML = '<i class="fa-solid fa-user-plus"></i> Yayıncıyı Kaydet';
-            }
-        }
-
-        function loadStreamers() {
-            db.collection("streamers").get().then(snapshot => {
-                globalStreamersData = [];
-                snapshot.forEach(doc => {
-                    globalStreamersData.push({ id: doc.id, ...doc.data() });
-                });
-                renderStreamersWithApiCheck();
-                renderAdminStreamersList();
-            }).catch(e => console.error(e));
-        }
-
-        async function renderStreamersWithApiCheck() {
-            const twContainer = document.getElementById('twitchOnlineContainer');
-            const ytContainer = document.getElementById('youtubeContainer');
-            if (!twContainer || !ytContainer) return;
-
-            const filteredStreamers = globalStreamersData.filter(s => !s.game || s.game === currentSelectedGame);
-            const twitchList = filteredStreamers.filter(s => s.platform === 'twitch');
-            const ytList = filteredStreamers.filter(s => s.platform === 'youtube');
-
-            ytList.sort((a, b) => (b.followers || 0) - (a.followers || 0));
-
-            if (ytList.length === 0) {
-                ytContainer.innerHTML = '<div style="color: var(--text-muted); font-size: 0.85rem;">Bu oyun için kayıtlı YouTuber bulunmuyor.</div>';
-            } else {
-                ytContainer.innerHTML = "";
-                ytList.forEach(s => {
-                    const subsText = s.followers ? formatNumber(s.followers) + " Abone" : "YouTube Kanalı";
-                    const avatarSrc = s.imageUrl || "https://i.hizliresim.com/9tiys4o.png";
-                    const card = document.createElement('a');
-                    card.href = s.url || "#";
-                    card.target = "_blank";
-                    card.rel = "noopener noreferrer";
-                    card.className = "streamer-card youtube";
-                    card.innerHTML = `
-                        <div class="streamer-avatar-frame">
-                            <img src="${escapeHtml(avatarSrc)}" alt="${escapeHtml(s.name)}" class="streamer-avatar" onerror="this.onerror=null;this.src='https://i.hizliresim.com/9tiys4o.png'">
-                            <div class="platform-badge youtube-badge"><i class="fa-brands fa-youtube"></i></div>
-                        </div>
-                        <div class="streamer-name">${escapeHtml(s.name)}</div>
-                        <div class="yt-sub-badge">${escapeHtml(subsText)}</div>
-                    `;
-                    ytContainer.appendChild(card);
-                });
-            }
-
-            if (twitchList.length === 0) {
-                twContainer.innerHTML = '<div style="color: var(--text-muted); font-size: 0.85rem;">Bu oyun için kayıtlı Twitch yayıncısı bulunmuyor.</div>';
-                return;
-            }
-
-            if (!storedTwitchWorkerUrl) {
-                twContainer.innerHTML = '<div style="color: var(--text-muted); font-size: 0.85rem;">Twitch canlı yayın takibi için API Ayarlarından Worker URL tanımlayın.</div>';
-                return;
-            }
-
-            try {
-                const logins = twitchList.map(s => encodeURIComponent(s.name.trim())).join(',');
-                const resp = await fetch(`${storedTwitchWorkerUrl}/streams?user_login=${logins}`);
-                const data = await resp.json();
-                const liveStreams = Array.isArray(data.data) ? data.data : [];
-
-                const onlineCards = [];
-                twitchList.forEach(s => {
-                    const match = liveStreams.find(st => (st.user_login || '').toLowerCase() === s.name.trim().toLowerCase());
-                    s._isOnline = Boolean(match);
-                    s._viewers = match ? (match.viewer_count || 0) : 0;
-                    if (match) {
-                        onlineCards.push({ streamer: s, viewers: match.viewer_count || 0 });
-                    }
-                });
-
-                onlineCards.sort((a, b) => b.viewers - a.viewers);
-                if (onlineCards.length === 0) {
-                    twContainer.innerHTML = '<div style="color: var(--text-muted); font-size: 0.85rem;">Şu anda canlı yayında olan Twitch yayıncısı bulunmuyor.</div>';
-                } else {
-                    twContainer.innerHTML = "";
-                    onlineCards.forEach(({ streamer: s, viewers }) => {
-                        const avatarSrc = s.imageUrl || "https://i.hizliresim.com/9tiys4o.png";
-                        const card = document.createElement('a');
-                        card.href = s.url || `https://twitch.tv/${s.name}`;
-                        card.target = "_blank";
-                        card.rel = "noopener noreferrer";
-                        card.className = "streamer-card twitch";
-                        card.innerHTML = `
-                            <div class="streamer-avatar-frame">
-                                <img src="${escapeHtml(avatarSrc)}" alt="${escapeHtml(s.name)}" class="streamer-avatar" onerror="this.onerror=null;this.src='https://i.hizliresim.com/9tiys4o.png'">
-                                <div class="platform-badge twitch-badge"><i class="fa-brands fa-twitch"></i></div>
-                            </div>
-                            <div class="streamer-name">${escapeHtml(s.name)}</div>
-                            <div class="viewer-count-badge"><i class="fa-solid fa-eye"></i> ${formatNumber(viewers)}</div>
-                        `;
-                        twContainer.appendChild(card);
-                    });
-                }
-                renderAdminStreamersList();
-            } catch (err) {
-                twContainer.innerHTML = '<div style="color: var(--text-muted); font-size: 0.85rem;">Canlı yayın verisi alınamadı.</div>';
-            }
-        }
-
-        function renderAdminStreamersList() {
-            const listEl = document.getElementById('adminStreamersList');
-            if (!listEl) return;
-            if (!globalStreamersData.length) {
-                listEl.innerHTML = '<div style="color:var(--text-muted); text-align:center;">Kayıtlı yayıncı yok.</div>';
-                return;
-            }
-            listEl.innerHTML = "";
-            globalStreamersData.forEach(s => {
-                const isOn = Boolean(s._isOnline);
-                const statusBadge = isOn
-                    ? `<span class="status-pill online">CANLI (${s._viewers || 0})</span>`
-                    : `<span class="status-pill offline">OFFLINE</span>`;
-                const div = document.createElement('div');
-                div.className = "admin-streamer-item";
-                div.innerHTML = `
-                    <div class="admin-streamer-info">
-                        <img src="${escapeHtml(s.imageUrl || 'https://i.hizliresim.com/9tiys4o.png')}" alt="" onerror="this.onerror=null;this.src='https://i.hizliresim.com/9tiys4o.png'">
-                        <div>
-                            <strong>${escapeHtml(s.name)}</strong> <small style="color:var(--text-muted);">(${escapeHtml(s.platform || '')})</small><br>
-                            ${statusBadge}
-                        </div>
-                    </div>
-                    <button type="button" onclick="deleteStreamerRecord('${s.id}')" class="farm-mini-btn" style="background:#7f1d1d; color:#fca5a5;">Sil</button>
-                `;
-                listEl.appendChild(div);
-            });
-        }
-
-        async function deleteStreamerRecord(id) {
-            if (!isAdminLoggedIn) return;
-            try {
-                await db.collection("streamers").doc(id).delete();
-                showCustomAlert("Yayıncı silindi.", "BAŞARILI");
-                loadStreamers();
-            } catch (err) {
-                showCustomAlert("Silinemedi: " + err.message, "HATA");
-            }
-        }
-
-        function loadWhatsappGroups() {
-            db.collection("whatsapp_groups").get().then(snapshot => {
-                if (!snapshot.empty) {
-                    globalWhatsappGroups = [];
-                    snapshot.forEach(doc => {
-                        globalWhatsappGroups.push({ id: doc.id, ...doc.data() });
-                    });
-                } else {
-                    globalWhatsappGroups = [...DEFAULT_WA_GROUPS];
-                }
-                renderWhatsappGroups();
-                renderAdminWhatsappList();
-            }).catch(e => {
-                console.error(e);
-                renderWhatsappGroups();
-            });
-        }
-
-        function renderWhatsappGroups() {
-            const container = document.getElementById('waGroupsGrid');
-            if (!container) return;
-            container.innerHTML = "";
-            globalWhatsappGroups.forEach(g => {
-                const a = document.createElement('a');
-                a.href = g.url || "#";
-                a.target = "_blank";
-                a.rel = "noopener noreferrer";
-                a.className = "btn-group-card";
-                a.innerHTML = `<i class="fa-brands fa-whatsapp" style="font-size: 1.2rem; color: #25d366;"></i> ${escapeHtml(g.title)}`;
-                container.appendChild(a);
-            });
-        }
-
-        function renderAdminWhatsappList() {
-            const listEl = document.getElementById('adminWhatsappList');
-            if (!listEl) return;
-            listEl.innerHTML = "";
-            globalWhatsappGroups.forEach(g => {
-                const div = document.createElement('div');
-                div.className = "admin-streamer-item";
-                const delBtn = (isAdminLoggedIn && g.id && !g.id.startsWith('default_'))
-                    ? `<button type="button" onclick="deleteWhatsappGroup('${g.id}')" class="farm-mini-btn" style="background:#7f1d1d; color:#fca5a5;">Sil</button>`
-                    : `<small style="color:var(--text-muted);">Varsayılan</small>`;
-                div.innerHTML = `
-                    <div><strong>${escapeHtml(g.title)}</strong><br><small style="color:var(--text-muted);">${escapeHtml(g.url)}</small></div>
-                    ${delBtn}
-                `;
-                listEl.appendChild(div);
-            });
-        }
-
-        async function addWhatsappGroup() {
-            if (!isAdminLoggedIn) return;
-            const title = document.getElementById('newWaGroupTitle').value.trim();
-            const url = document.getElementById('newWaGroupLink').value.trim();
-            if (!title || !url) {
-                showCustomAlert("Lütfen grup adı ve link girin.", "UYARI");
-                return;
-            }
-            try {
-                await db.collection("whatsapp_groups").add({
-                    title,
-                    url,
-                    createdAt: firebase.firestore.FieldValue.serverTimestamp()
-                });
-                document.getElementById('newWaGroupTitle').value = '';
-                document.getElementById('newWaGroupLink').value = '';
-                showCustomAlert("WhatsApp grubu eklendi!", "BAŞARILI");
-                loadWhatsappGroups();
-            } catch (err) {
-                showCustomAlert("Grup eklenemedi: " + err.message, "HATA");
-            }
-        }
-
-        async function deleteWhatsappGroup(id) {
-            if (!isAdminLoggedIn) return;
-            try {
-                await db.collection("whatsapp_groups").doc(id).delete();
-                showCustomAlert("Grup silindi.", "BAŞARILI");
-                loadWhatsappGroups();
-            } catch (err) {
-                showCustomAlert("Grup silinemedi: " + err.message, "HATA");
-            }
-        }
-
-        function loadDataFromFirebase() {
-            db.collection("items").get().then(snapshot => {
-                globalItemsData = [];
-                snapshot.forEach(doc => {
-                    globalItemsData.push({ id: doc.id, ...doc.data() });
-                });
-                filterAndSortAll();
-            }).catch(e => console.error(e));
-
-            db.collection("equipments").get().then(snapshot => {
-                globalEquipmentsData = [];
-                snapshot.forEach(doc => {
-                    globalEquipmentsData.push({ id: doc.id, ...doc.data() });
-                });
-                filterAndSortAll();
-            }).catch(e => console.error(e));
-        }
-
-        function parsePrice(priceStr) {
-            if (!priceStr) return Infinity;
-            const numStr = String(priceStr).replace(/[^0-9,.]/g, "").replace(',', '.');
-            const num = parseFloat(numStr);
-            return isNaN(num) ? Infinity : num;
-        }
-
-        function filterAndSortAll() {
-            const searchQuery = (document.getElementById('searchInput')?.value || "").toLowerCase().trim();
-            const sortByPrice = Boolean(document.getElementById('sortPriceCheck')?.checked);
-
-            let itemsList = globalItemsData.filter(item => {
-                const gameMatch = (!item.game || item.game === currentSelectedGame);
-                const titleMatch = !searchQuery || (item.title || '').toLowerCase().includes(searchQuery);
-                return gameMatch && titleMatch;
-            });
-
-            if (sortByPrice) {
-                itemsList.sort((a, b) => parsePrice(a.price) - parsePrice(b.price));
-            }
-
-            const ownList = itemsList.filter(i => !i.category || i.category === 'own');
-            const consignmentList = itemsList.filter(i => i.category === 'consignment');
-
-            renderItemCards(ownList, 'itemsContainer');
-            renderItemCards(consignmentList, 'consignmentContainer');
-
-            const filteredEq = globalEquipmentsData.filter(eq => !eq.game || eq.game === currentSelectedGame);
-            const computersList = filteredEq.filter(eq => eq.category === 'computer');
-            const tabletsList = filteredEq.filter(eq => eq.category === 'tablet');
-            const eqsList = filteredEq.filter(eq => !eq.category || eq.category === 'equipment');
-
-            renderEqCards(computersList, 'computersContainer');
-            renderEqCards(tabletsList, 'tabletsContainer');
-            renderEqCards(eqsList, 'equipmentsContainer');
-        }
-
-        function renderItemCards(list, containerId) {
-            const container = document.getElementById(containerId);
-            if (!container) return;
-            container.innerHTML = "";
-            if (!list.length) {
-                container.innerHTML = '<div style="color: var(--text-muted); font-size: 0.9rem;">Bu bölümde henüz ilan bulunmuyor.</div>';
-                return;
-            }
-            list.forEach(item => {
-                const encodedTitle = encodeURIComponent(item.title || "");
-                const encodedPrice = encodeURIComponent(item.price || "");
-                const waMsg = encodeURIComponent(`Merhaba, ${item.title} (${item.price}) ilanı hakkında bilgi almak istiyorum.`);
-                const adminBtns = isAdminLoggedIn
-                    ? `<button type="button" onclick="deleteRecord('${item.id}', 'items')" class="action-btn btn-delete" style="display:flex;"><i class="fa-solid fa-trash"></i> Sil</button>`
-                    : "";
-
-                const resolvedImg = item.imageUrl || (typeof getKoItemIconUrl === 'function' ? getKoItemIconUrl(item.title || '') : '');
-                const imgBoxContent = resolvedImg
-                    ? `<img src="${escapeHtml(resolvedImg)}" alt="${escapeHtml(item.title)}" onerror="this.onerror=null;this.src='https://i.hizliresim.com/9tiys4o.png'">`
-                    : (typeof getKoItemIconHtml === 'function' ? getKoItemIconHtml(item.title || '') : '<i class="fa-solid fa-shield-halved" style="color:var(--gold-primary); font-size:1.5rem;"></i>');
-
-                const div = document.createElement('div');
-                div.className = "item-card-container";
-                div.innerHTML = `
-                    <div class="item-img-box">
-                        ${imgBoxContent}
-                    </div>
-                    <div class="item-title">${escapeHtml(item.title)}</div>
-                    <div class="item-price">${escapeHtml(item.price)}</div>
-                    <div class="item-actions">
-                        <a href="https://wa.me/905393112169?text=${waMsg}" target="_blank" rel="noopener" class="action-btn btn-wa"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
-                        <a href="https://www.enucuzgb.com/rise-online/gb?d=1" target="_blank" rel="noopener" class="action-btn btn-st"><i class="fa-solid fa-store"></i> Piyasa Takip</a>
-                        ${adminBtns}
-                    </div>
-                `;
-                container.appendChild(div);
-            });
-        }
-
-        function renderEqCards(list, containerId) {
-            const container = document.getElementById(containerId);
-            if (!container) return;
-            container.innerHTML = "";
-            if (!list.length) {
-                container.innerHTML = '<div style="color: var(--text-muted); font-size: 0.9rem;">Bu bölümde henüz ürün bulunmuyor.</div>';
-                return;
-            }
-            list.forEach((eq, index) => {
-                const cardId = `eq_card_${containerId}_${index}`;
-                const specsLines = String(eq.specs || "").split('\n').filter(Boolean);
-                const specsHtml = specsLines.map(line => {
-                    const idx = line.indexOf(':');
-                    if (idx > -1) {
-                        const lbl = line.slice(0, idx).trim();
-                        const val = line.slice(idx + 1).trim();
-                        return `<li><span class="spec-label">${escapeHtml(lbl)}</span><span class="spec-val">${escapeHtml(val)}</span></li>`;
-                    }
-                    return `<li><span class="spec-val">${escapeHtml(line)}</span></li>`;
-                }).join('');
-
-                const waMsg = encodeURIComponent(`Merhaba, ${eq.title} (${eq.price}) ürünü hakkında bilgi almak istiyorum.`);
-                const adminBtns = isAdminLoggedIn
-                    ? `<button type="button" onclick="deleteRecord('${eq.id}', 'equipments')" class="action-btn btn-delete" style="display:flex; margin-top:4px;"><i class="fa-solid fa-trash"></i> Sil</button>`
-                    : "";
-
-                const div = document.createElement('div');
-                div.className = "eq-card-container";
-                div.innerHTML = `
-                    <div id="${cardId}" class="eq-card-inner">
-                        <div class="eq-card-front">
-                            <h3>${escapeHtml(eq.title)}</h3>
-                            <img src="${escapeHtml(eq.imageUrl || '')}" alt="${escapeHtml(eq.title)}" onerror="this.onerror=null;this.src='https://i.hizliresim.com/9tiys4o.png'">
-                            <div class="front-eq-price">${escapeHtml(eq.price)}</div>
-                            <div class="item-stock">${escapeHtml(eq.stock || 'Stokta Var')}</div>
-                            <div style="width:100%; margin-top:4px;">
-                                <a href="https://wa.me/905393112169?text=${waMsg}" target="_blank" rel="noopener" class="action-btn btn-wa"><i class="fa-brands fa-whatsapp"></i> İletişim</a>
-                                ${adminBtns}
-                            </div>
-                            <button type="button" onclick="toggleEqCard('${cardId}')" class="btn-detail-toggle">ÖZELLİKLER</button>
-                        </div>
-                        <div class="eq-card-back">
-                            <div class="eq-card-back-content">
-                                <h3>TEKNİK ÖZELLİKLER</h3>
-                                <ul class="eq-specs-list">${specsHtml || '<li><span class="spec-val">Detay belirtilmemiş</span></li>'}</ul>
-                            </div>
-                            <button type="button" onclick="toggleEqCard('${cardId}')" class="btn-detail-toggle">ÖN YÜZ</button>
-                        </div>
-                    </div>
-                `;
-                container.appendChild(div);
-            });
-        }
-
-        function toggleEqCard(cardId) {
-            const el = document.getElementById(cardId);
-            if (el) el.classList.toggle('flipped');
-        }
-
-        async function deleteRecord(id, collectionName) {
-            if (!isAdminLoggedIn) return;
-            try {
-                await db.collection(collectionName).doc(id).delete();
-                showCustomAlert("Kayıt başarıyla silindi.", "BAŞARILI");
-                loadDataFromFirebase();
-            } catch (err) {
-                showCustomAlert("Silme işlemi başarısız: " + err.message, "HATA");
-            }
-        }
-
-        function sendOffer() {
-            const txt = document.getElementById('offerText').value.trim();
-            if (!txt) {
-                showCustomAlert("Lütfen talep ettiğiniz item veya eşyaları yazın.", "UYARI");
-                return;
-            }
-            const gameLabel = currentSelectedGame === 'rise' ? 'Rise Online' : 'Knight Online';
-            const msg = encodeURIComponent(`Merhaba, ${gameLabel} için sipariş/teklif talebim:
-${txt}`);
-            window.open(`https://wa.me/905393112169?text=${msg}`, '_blank', 'noopener,noreferrer');
-        }
-
-        function openGiveawayModal() {
-            document.getElementById('giveawayModalOverlay').style.display = 'flex';
-            drawWheelCanvas();
-        }
-
-        function closeGiveawayModal() {
-            document.getElementById('giveawayModalOverlay').style.display = 'none';
-        }
-
-        function switchGiveawayMethod(method) {
-            currentGiveawayMethod = method;
-            document.getElementById('btnMethodLink').classList.toggle('active', method === 'link');
-            document.getElementById('btnMethodManual').classList.toggle('active', method === 'manual');
-            document.getElementById('methodLinkBox').style.display = method === 'link' ? 'block' : 'none';
-            document.getElementById('methodManualBox').style.display = method === 'manual' ? 'block' : 'none';
-        }
-
-        function extractYoutubeVideoId(url) {
-            if (!url) return null;
-            const regExp = /(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?|shorts)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/;
-            const match = url.match(regExp);
-            return match ? match[1] : null;
-        }
-
-        async function fetchYoutubeComments() {
-            const urlInput = document.getElementById('ytVideoUrl').value.trim();
-            const videoId = extractYoutubeVideoId(urlInput);
-            if (!videoId) {
-                showCustomAlert("Lütfen geçerli bir YouTube video linki girin.", "UYARI");
-                return;
-            }
-            if (!storedTwitchWorkerUrl) {
-                showCustomAlert("YouTube yorum çekme proxy adresi (Worker URL) ayarlanmamış.", "UYARI");
-                return;
-            }
-
-            const btn = document.getElementById('btnFetchComments');
-            const statusEl = document.getElementById('giveawayStatus');
-            btn.disabled = true;
-            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Çekiliyor...';
-            statusEl.innerText = "YouTube yorumları alınıyor...";
-
-            try {
-                const resp = await fetch(`${storedTwitchWorkerUrl}/yt-comments?videoId=${encodeURIComponent(videoId)}`);
-                const data = await resp.json();
-                if (!Array.isArray(data.comments)) {
-                    throw new Error(data.error || "Yorum listesi alınamadı.");
-                }
-                rawCommentsList = data.comments.map(c => ({
-                    user: c.author || "Anonim",
-                    comment: c.text || ""
-                }));
-                processParticipantsList();
-            } catch (err) {
-                statusEl.innerText = "Yorum çekilemedi: " + err.message;
-                showCustomAlert("YouTube yorumları çekilemedi: " + err.message, "HATA");
-            } finally {
-                btn.disabled = false;
-                btn.innerHTML = '<i class="fa-solid fa-comments"></i> Yorum Çek';
-            }
-        }
-
-        function loadManualComments() {
-            const text = document.getElementById('manualCommentsText').value;
-            const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-            if (!lines.length) {
-                showCustomAlert("Lütfen en az bir katılımcı ismi girin.", "UYARI");
-                return;
-            }
-            rawCommentsList = lines.map(name => ({ user: name, comment: "Çark Katılımcısı" }));
-            processParticipantsList();
-        }
-
-        function processParticipantsList() {
-            const uniqueOnly = document.getElementById('uniqueUserCheck').checked;
-            const seen = new Set();
-            finalParticipantsPool = [];
-
-            rawCommentsList.forEach(item => {
-                const cleanUser = (item.user || "").trim();
-                if (!cleanUser) return;
-                const key = cleanUser.toLowerCase();
-                if (uniqueOnly) {
-                    if (seen.has(key)) return;
-                    seen.add(key);
-                }
-                finalParticipantsPool.push({ user: cleanUser, comment: item.comment || "" });
-            });
-
-            const statusEl = document.getElementById('giveawayStatus');
-            const listBox = document.getElementById('participantsContainer');
-            const drawBtn = document.getElementById('btnStartDraw');
-
-            if (!finalParticipantsPool.length) {
-                statusEl.innerText = "Geçerli katılımcı bulunamadı.";
-                listBox.style.display = 'none';
-                drawBtn.disabled = true;
-                wheelSlices = [];
-                drawWheelCanvas();
-                return;
-            }
-
-            statusEl.innerText = `Toplam ${finalParticipantsPool.length} katılımcı hazır!`;
-            listBox.style.display = 'flex';
-            listBox.innerHTML = "";
-            finalParticipantsPool.forEach((p, idx) => {
-                const row = document.createElement('div');
-                row.className = "participant-item";
-                row.innerHTML = `<span><strong>${idx + 1}. ${escapeHtml(p.user)}</strong></span><span class="comment-text">${escapeHtml(p.comment)}</span>`;
-                listBox.appendChild(row);
-            });
-
-            drawBtn.disabled = false;
-            wheelSlices = finalParticipantsPool.map(p => p.user);
-            drawWheelCanvas();
-        }
-
-        function startGiveawayDraw() {
-            if (!finalParticipantsPool.length) return;
-            const durationSec = parseInt(document.getElementById('drawDurationSec').value, 10) || 5;
-            const btn = document.getElementById('btnStartDraw');
-            const winnerBox = document.getElementById('winnerDisplayBox');
-            const winnerList = document.getElementById('winnerList');
-
-            btn.disabled = true;
-            winnerBox.style.display = 'flex';
-            winnerList.innerHTML = `<div style="color:var(--gold-primary); font-size:1rem;"><i class="fa-solid fa-spinner fa-spin"></i> Kazanan belirleniyor (${durationSec} sn)...</div>`;
-
-            setTimeout(() => {
-                const randIdx = Math.floor(Math.random() * finalParticipantsPool.length);
-                const winner = finalParticipantsPool[randIdx];
-                winnerList.innerHTML = `
-                    <div style="background:rgba(243,195,68,0.18); border:1px solid var(--gold-primary); border-radius:8px; padding:12px;">
-                        <div style="font-size:1.25rem; font-weight:800; color:#fff;">🏆 ${escapeHtml(winner.user)}</div>
-                        <div style="font-size:0.85rem; color:#cbd5e1; margin-top:4px;">${escapeHtml(winner.comment)}</div>
-                    </div>
-                `;
-                btn.disabled = false;
-            }, durationSec * 1000);
-        }
-
-        function initWheelCanvas() {
-            wheelCanvas = document.getElementById('luckyWheelCanvas');
-            if (!wheelCanvas) return;
-            wheelCtx = wheelCanvas.getContext('2d');
-            drawWheelCanvas();
-        }
-
-        function drawWheelCanvas() {
-            if (!wheelCtx || !wheelCanvas) return;
-            const ctx = wheelCtx;
-            const w = wheelCanvas.width;
-            const h = wheelCanvas.height;
-            const cx = w / 2;
-            const cy = h / 2;
-            const r = Math.min(cx, cy) - 6;
-
-            ctx.clearRect(0, 0, w, h);
-
-            if (!wheelSlices.length) {
-                ctx.beginPath();
-                ctx.arc(cx, cy, r, 0, Math.PI * 2);
-                ctx.fillStyle = "#181520";
-                ctx.fill();
-                ctx.fillStyle = "#f3c344";
-                ctx.font = "bold 16px Rajdhani, sans-serif";
-                ctx.textAlign = "center";
-                ctx.textBaseline = "middle";
-                ctx.fillText("Katılımcı Bekleniyor", cx, cy);
-                return;
-            }
-
-            const palette = ["#b45309", "#1e293b", "#7c2d12", "#0f766e", "#4338ca", "#831843"];
-            const arc = (Math.PI * 2) / wheelSlices.length;
-
-            wheelSlices.forEach((label, i) => {
-                const startAngle = currentAngle + i * arc;
-                const endAngle = startAngle + arc;
-
-                ctx.beginPath();
-                ctx.moveTo(cx, cy);
-                ctx.arc(cx, cy, r, startAngle, endAngle);
-                ctx.closePath();
-                ctx.fillStyle = palette[i % palette.length];
-                ctx.fill();
-                ctx.strokeStyle = "rgba(243,195,68,0.45)";
-                ctx.lineWidth = 1.5;
-                ctx.stroke();
-
-                ctx.save();
-                ctx.translate(cx, cy);
-                ctx.rotate(startAngle + arc / 2);
-                ctx.textAlign = "right";
-                ctx.fillStyle = "#ffffff";
-                ctx.font = "bold 13px Rajdhani, sans-serif";
-                const shortLabel = label.length > 16 ? label.slice(0, 15) + "…" : label;
-                ctx.fillText(shortLabel, r - 12, 4);
-                ctx.restore();
-            });
-        }
-
-        function shuffleWheelParticipants() {
-            if (!wheelSlices.length || isSpinning) return;
-            for (let i = wheelSlices.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [wheelSlices[i], wheelSlices[j]] = [wheelSlices[j], wheelSlices[i]];
-            }
-            drawWheelCanvas();
-            document.getElementById('wheelWinnerDisplay').innerText = "Çark listesi karıştırıldı!";
-        }
-
-        function spinTheWheel() {
-            if (!wheelSlices.length || isSpinning) return;
-            isSpinning = true;
-            document.getElementById('wheelWinnerDisplay').innerText = "Çark dönüyor...";
-
-            const extraSpins = (5 + Math.floor(Math.random() * 4)) * Math.PI * 2;
-            const randomOffset = Math.random() * Math.PI * 2;
-            const targetAngle = currentAngle + extraSpins + randomOffset;
-            const startAngle = currentAngle;
-            const duration = 3800;
-            const startTime = performance.now();
-
-            function animate(now) {
-                const elapsed = now - startTime;
-                const t = Math.min(1, elapsed / duration);
-                const easeOut = 1 - Math.pow(1 - t, 3);
-                currentAngle = startAngle + (targetAngle - startAngle) * easeOut;
-                drawWheelCanvas();
-
-                if (t < 1) {
-                    requestAnimationFrame(animate);
-                } else {
-                    isSpinning = false;
-                    const arc = (Math.PI * 2) / wheelSlices.length;
-                    const pointerAngle = (Math.PI * 1.5 - (currentAngle % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
-                    const winIdx = Math.floor(pointerAngle / arc) % wheelSlices.length;
-                    const winnerName = wheelSlices[winIdx];
-                    document.getElementById('wheelWinnerDisplay').innerText = `🎉 Kazanan: ${winnerName}`;
-                }
-            }
-            requestAnimationFrame(animate);
-        }
-
-        function formatNumber(num) {
-            return Number(num || 0).toLocaleString('tr-TR');
+        function closeCustomAlert() {
+            document.getElementById('customAlertOverlay').style.display = 'none';
         }
 
         function escapeHtml(str) {
-            return String(str || '')
-                .replace(/&/g, "&amp;")
-                .replace(/</g, "&lt;")
-                .replace(/>/g, "&gt;")
-                .replace(/"/g, "&quot;")
-                .replace(/'/g, "&#039;");
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
         }
 
-        auth.onAuthStateChanged((user) => {
+        auth.onAuthStateChanged(user => {
             refreshUserAndRoleUI(user);
         });
     </script>
 
-    <!-- KNIGHT ONLINE & RISE ONLINE ITEM VERITABANI + OTOMATIK IKON & ARAMA ONERI SISTEMI -->
+    <!-- DİĞER MASRAFLAR (PUS) SEÇİMLERİNİ FIRESTORE İLE SENKRONİZE ET -->
     <script>
-    (function() {
-        'use strict';
+        (function () {
+            const origLoadMemberFarmData = window.loadMemberFarmData;
+            if (typeof origLoadMemberFarmData === 'function') {
+                window.loadMemberFarmData = async function (uid) {
+                    await origLoadMemberFarmData.call(this, uid);
+                    try {
+                        const doc = await db.collection("users").doc(uid).collection("farmNotes").doc("hesapKitap").get();
+                        if (doc.exists && doc.data().diger_pus) {
+                            digerPusState = { ...defaultDigerPusState, ...doc.data().diger_pus };
+                            saveDigerPusLocal();
+                            writeDigerPusToInputs(digerPusState);
+                        } else {
+                            loadDigerPusLocal();
+                            writeDigerPusToInputs(digerPusState);
+                        }
+                    } catch (e) {
+                        loadDigerPusLocal();
+                        writeDigerPusToInputs(digerPusState);
+                    }
+                    renderDigerPusUI();
+                    if (typeof farmTaslakOzetGuncelle === 'function') farmTaslakOzetGuncelle();
+                    if (typeof farmEvilListeyiYenile === 'function') farmEvilListeyiYenile();
+                };
+            }
 
-        const KO_ITEM_STORAGE_KEY = 'mr_ko_items_custom_v1';
-        const KO_ITEM_USAGE_KEY = 'mr_ko_items_usage_v1';
+            const origSaveMemberFarmData = window.saveMemberFarmData;
+            if (typeof origSaveMemberFarmData === 'function') {
+                window.saveMemberFarmData = async function () {
+                    saveDigerPusLocal();
+                    if (currentMemberUser) {
+                        try {
+                            await db.collection("users").doc(currentMemberUser.uid).collection("farmNotes").doc("hesapKitap").set({
+                                diger_pus: digerPusState
+                            }, { merge: true });
+                        } catch (e) {}
+                    }
+                    return await origSaveMemberFarmData.call(this);
+                };
+            }
+        })();
+    </script>
 
-        const DEFAULT_KO_ITEMS = [
-            // Silahlar
-            "Raptor", "Shard", "Iron Impact", "Mirage Dagger", "Chitin Shield", "Dread Shield",
-            "Gabs Blessing", "Gabs Adamant", "Gabs War", "Baal", "Wirinom", "Avedon",
-            "Lugias", "Hanguk Sword", "Sherion", "Dark Vane", "Azagai", "Eagle's Eye",
-            "Windforce", "Hell Breaker", "Buz Generator", "Smite Hammer", "Lobo Hammer",
-            "Lobo Pendant", "Lobo Staff", "Lykos Pendant", "Lykos Staff", "Lupus Pendant",
-            "Lupus Staff", "Scorching Staff", "Wreath of Erenion", "Oasis Staff", "Faun",
-            "Undefeatable", "Krowaz", "Molok", "Neptunite", "Gabs", "Scorpion Shield",
-            "Leonar", "Chitin Bow", "ibex", "Flame Ring", "Shio Tears", "Judicious",
-            "Chitin Shell", "Mythril", "Dragon Scale", "Krowaz Armor", "Krowaz Pauldron",
-            "Krowaz Pads", "Krowaz Helmet", "Krowaz Gauntlet", "Krowaz Boots",
-            "Dragon Armor", "Dragon Pauldron", "Dragon Pads", "Dragon Helmet", "Dragon Gauntlet", "Dragon Boots",
-            "Mythril Armor", "Mythril Pauldron", "Mythril Pads", "Mythril Helmet", "Mythril Gauntlet", "Mythril Boots",
-            "Ron's Armor", "Ron's Pauldron", "Ron's Pads", "Ron's Helmet", "Ron's Gauntlet", "Ron's Boots",
-            "Trial Armor", "Trial Pauldron", "Trial Pads", "Trial Helmet", "Trial Gauntlet", "Trial Boots",
-            "Chitin Armor", "Chitin Pauldron", "Chitin Pads", "Chitin Helmet", "Chitin Gauntlet", "Chitin Boots",
-            "Shell Armor", "Shell Pauldron", "Shell Pads", "Shell Helmet", "Shell Gauntlet", "Shell Boots",
-            "Plate Armor", "Full Plate", "Goblin Armor",
-            // Takılar
-            "Iron Necklace", "Iron Belt", "Glass Belt", "Skeleton Belt", "String of Skulls",
-            "Amulet of Goddess", "Amulet of Curse", "Amulet of Strength", "Amulet of Dexterity",
-            "Amulet of Health", "Amulet of Magic Power", "Diamond Ring", "Platinum Earring",
-            "Silver Earring", "Gold Earring", "Elf Metal Earring", "Platinum Ring",
-            "Ring of Life", "Ring of Magic", "Ring of Courage", "Minotaurs Earring",
-            "Howling Rooster", "Lillime's Earring", "Secret Silver Earring", "Heron Earring",
-            "Pontus Ring", "Pontus Pendant", "Taurus Ring", "Taurus Pendant",
-            "Sşe / Dual", "Dual", "Lego", "Coc", "Judicious Belt", "Old Skeleton Belt",
-            "Old Iron Necklace", "Old Iron Belt", "Old Ring of Life", "Old Ring of Magic",
-            "Old Ring of Courage", "Old Elf Metal Earring", "Old Platinum Earring",
-            "Old Lillime's Earring", "Old Minotaurs Earring", "Old Howling Rooster",
-            // Drop / Upgrade / Gem / Fragment / Kutu
-            "Bus", "Bes", "Trina", "Karivdis", "Shadow Piece", "Silver Bar", "Gold Bar",
-            "Mithril Fragment", "Fragment of Avarice", "Fragment of Gluttony", "Fragment of Wrath",
-            "Fragment of Envy", "Fragment of Lust", "Fragment of Sloth", "Fragment of Pride",
-            "Silvery Gem", "Blue Gem", "Green Gem", "Yellow Gem", "Black Gem", "Red Gem",
-            "Jewel Box", "47th Box", "Chaos Map", "Lunar War", "Silver Coin", "Gold Coin",
-            "Abyss Gem", "Monster Stone", "Ts", "Transformation Scroll", "Genie", "Genie Hammer",
-            "Magic Hammer", "Blessed Upgrade Scroll", "Blessed Enchant Scroll", "Reverse Item Scroll",
-            "Lunar Tattoo", "Dragon Box", "Dark Knight Material", "Dark Knight Mace",
-            "Dark Knight Jamadar", "Dark Knight Crossbow", "Dark Knight Spear", "Dark Knight Shield",
-            "Dark Knight Dagger", "Dark Knight Staff",
-            // Rise Online popüler itemler
-            "Row", "Rov", "Raptor (Rise)", "Shard (Rise)", "Iron Bow", "Dragon Tooth",
-            "Providence", "Deathless", "Doom", "Valkyrie", "Archon", "Lunaskar", "Protean",
-            "Craft Malzemesi", "Upgrade Scroll", "Weapon Upgrade Scroll", "Armor Upgrade Scroll",
-            "Accessory Upgrade Scroll", "Rün", "Rune", "Pet", "Mount"
-        ];
+    <!-- KNIGHT ONLINE & RISE ONLINE İTEM VERİTABANI + OTOMATİK İKON & ARAMA ÖNERİ SİSTEMİ -->
+    <script>
+        (function () {
+            const RAW_BASE = 'https://raw.githubusercontent.com/Musaruzgar07980/Musa-R-ZGAR/main/';
+            const ITEM_ICONS = {
+                'goldbar': RAW_BASE + 'Goldbar.png',
+                'gold bar': RAW_BASE + 'Goldbar.png',
+                'gb': RAW_BASE + 'Goldbar.png',
+                'raptor': RAW_BASE + 'raptor.png',
+                'shard': RAW_BASE + 'shard.png',
+                'mirage dagger': RAW_BASE + 'mirage-dagger.png',
+                'ii': RAW_BASE + 'iron-impact.png',
+                'iron impact': RAW_BASE + 'iron-impact.png',
+                'ib': RAW_BASE + 'iron-bow.png',
+                'iron bow': RAW_BASE + 'iron-bow.png',
+                'hb': RAW_BASE + 'hell-breaker.png',
+                'hell breaker': RAW_BASE + 'hell-breaker.png',
+                'totamic spear': RAW_BASE + 'totamic-spear.png',
+                'hanguk sword': RAW_BASE + 'hanguk-sword.png',
+                'lugias': RAW_BASE + 'lugias.png',
+                'aqa': RAW_BASE + 'aqa.png',
+                'sherion': RAW_BASE + 'sherion.png',
+                'dread shield': RAW_BASE + 'dread-shield.png',
+                'ds': RAW_BASE + 'dread-shield.png',
+                'chitin shield': RAW_BASE + 'chitin-shield.png',
+                'cs': RAW_BASE + 'chitin-shield.png',
+                'scorpion shield': RAW_BASE + 'scorpion-shield.png',
+                'kalkan': RAW_BASE + 'dread-shield.png',
+                'kalkanlar': RAW_BASE + 'dread-shield.png',
+                'shield': RAW_BASE + 'dread-shield.png',
+                'gabs': RAW_BASE + 'gabs-adamant.png',
+                'gabs adamant': RAW_BASE + 'gabs-adamant.png',
+                'gabs blessing': RAW_BASE + 'gabs-blessing.png',
+                'gabs bless': RAW_BASE + 'gabs-blessing.png',
+                'iron necklace': RAW_BASE + 'iron-necklace.png',
+                'in': RAW_BASE + 'iron-necklace.png',
+                'iron belt': RAW_BASE + 'iron-belt.png',
+                'ibelt': RAW_BASE + 'iron-belt.png',
+                'glass belt': RAW_BASE + 'glass-belt.png',
+                'gbelt': RAW_BASE + 'glass-belt.png',
+                'skeleton belt': RAW_BASE + 'skeleton-belt.png',
+                'ske belt': RAW_BASE + 'skeleton-belt.png',
+                'rol': RAW_BASE + 'ring-of-life.png',
+                'ring of life': RAW_BASE + 'ring-of-life.png',
+                'roc': RAW_BASE + 'ring-of-courage.png',
+                'ring of courage': RAW_BASE + 'ring-of-courage.png',
+                'dual roc': RAW_BASE + 'ring-of-courage.png',
+                'dual rol': RAW_BASE + 'ring-of-life.png',
+                'hero valor': RAW_BASE + 'heros-valor.png',
+                'heros valor': RAW_BASE + 'heros-valor.png',
+                'minotaur ring': RAW_BASE + 'minotaurs-ring.png',
+                'minotaurs ring': RAW_BASE + 'minotaurs-ring.png',
+                'fr': RAW_BASE + 'flame-ring.png',
+                'flame ring': RAW_BASE + 'flame-ring.png',
+                'lkp': RAW_BASE + 'lich-kings-pride.png',
+                'lich kings pride': RAW_BASE + 'lich-kings-pride.png',
+                'ep': RAW_BASE + 'elf-metal-pendant.png',
+                'elf metal pendant': RAW_BASE + 'elf-metal-pendant.png',
+                'wp': RAW_BASE + 'warrior-pendant.png',
+                'warrior pendant': RAW_BASE + 'warrior-pendant.png',
+                'pp': RAW_BASE + 'priest-pendant.png',
+                'priest pendant': RAW_BASE + 'priest-pendant.png',
+                'amulet of goddess': RAW_BASE + 'amulet-of-goddess.png',
+                'aod': RAW_BASE + 'amulet-of-dexterity.png',
+                'amulet of dexterity': RAW_BASE + 'amulet-of-dexterity.png',
+                'aoh': RAW_BASE + 'amulet-of-health.png',
+                'amulet of health': RAW_BASE + 'amulet-of-health.png',
+                'aom': RAW_BASE + 'amulet-of-magic.png',
+                'amulet of magic': RAW_BASE + 'amulet-of-magic.png',
+                'platinum earring': RAW_BASE + 'platinum-earring.png',
+                'pe': RAW_BASE + 'platinum-earring.png',
+                'opal earring': RAW_BASE + 'opal-earring.png',
+                'oe': RAW_BASE + 'opal-earring.png',
+                'silver earring': RAW_BASE + 'silver-earring.png',
+                'se': RAW_BASE + 'silver-earring.png',
+                'chitin': RAW_BASE + 'chitin-pauldron.png',
+                'chitin set': RAW_BASE + 'chitin-pauldron.png',
+                'shell': RAW_BASE + 'shell-pauldron.png',
+                'shell set': RAW_BASE + 'shell-pauldron.png',
+                'krowaz': RAW_BASE + 'krowaz-pauldron.png',
+                'krowaz set': RAW_BASE + 'krowaz-pauldron.png',
+                'dragon': RAW_BASE + 'dragon-pauldron.png',
+                'dragon set': RAW_BASE + 'dragon-pauldron.png',
+                'mythril': RAW_BASE + 'mythril-pauldron.png',
+                'mythril set': RAW_BASE + 'mythril-pauldron.png',
+                'trina': RAW_BASE + 'trina.png',
+                'trinas piece': RAW_BASE + 'trina.png',
+                'karivdis': RAW_BASE + 'karivdis.png',
+                'bus': RAW_BASE + 'bus.png',
+                'bes': RAW_BASE + 'bes.png',
+                'upgrade scroll': RAW_BASE + 'bus.png',
+                'ts': RAW_BASE + 'transformation-scroll.png',
+                'transformation scroll': RAW_BASE + 'transformation-scroll.png',
+                'genie': RAW_BASE + 'genie.png',
+                'genie hammer': RAW_BASE + 'genie-hammer.png',
+                'silver bar': RAW_BASE + 'silver-bar.png',
+                'gold coin': RAW_BASE + 'gold-coin.png',
+                'dark vane': RAW_BASE + 'dark-vane.png',
+                'windforce': RAW_BASE + 'windforce.png',
+                'wf': RAW_BASE + 'windforce.png',
+                'baal': RAW_BASE + 'baal.png',
+                'leonar': RAW_BASE + 'leonar.png',
+                'jamadar': RAW_BASE + 'hanguk-sword.png',
+                'dagger': RAW_BASE + 'shard.png',
+                'sword': RAW_BASE + 'raptor.png',
+                'bow': RAW_BASE + 'iron-bow.png',
+                'staff': RAW_BASE + 'dark-vane.png',
+                'spear': RAW_BASE + 'totamic-spear.png',
+                'mace': RAW_BASE + 'iron-impact.png',
+                'ring': RAW_BASE + 'ring-of-life.png',
+                'belt': RAW_BASE + 'iron-belt.png',
+                'necklace': RAW_BASE + 'iron-necklace.png',
+                'pendant': RAW_BASE + 'elf-metal-pendant.png',
+                'earring': RAW_BASE + 'opal-earring.png',
+                'armor': RAW_BASE + 'shell-pauldron.png',
+                'pauldron': RAW_BASE + 'shell-pauldron.png',
+                'helmet': RAW_BASE + 'shell-helmet.png',
+                'pad': RAW_BASE + 'shell-pads.png',
+                'gauntlet': RAW_BASE + 'shell-gauntlets.png',
+                'boot': RAW_BASE + 'shell-boots.png',
+                'boots': RAW_BASE + 'shell-boots.png'
+            };
 
-        const KO_ITEM_EMOJI_MAP = [
-            { keywords: ["shard", "dagger", "jamadar", "vane", "leo"], icon: "🗡️" },
-            { keywords: ["raptor", "avedon", "baal", "breaker", "mace", "hammer", "lobo", "lykos", "lupus"], icon: "⚔️" },
-            { keywords: ["shield", "kalkan", "chitin shield", "dread shield", "gabs", "scorpion"], icon: "🛡️" },
-            { keywords: ["bow", "crossbow", "eagle", "windforce", "iron bow"], icon: "🏹" },
-            { keywords: ["staff", "oasis", "scorching", "erenion"], icon: "🪄" },
-            { keywords: ["necklace", "belt", "ring", "earring", "amulet", "pendant", "lego", "coc", "iron", "glass", "skeleton", "diamond", "platinum", "minotaur", "lillime", "heron", "pontus", "taurus"], icon: "💍" },
-            { keywords: ["armor", "pauldron", "pads", "helmet", "gauntlet", "boots", "shell", "chitin", "mythril", "dragon", "krowaz", "ron", "trial", "plate", "goblin"], icon: "🦺" },
-            { keywords: ["gold bar", "silver bar", "coin", "gb"], icon: "🪙" },
-            { keywords: ["gem", "fragment", "trina", "karivdis", "bus", "bes", "box", "stone", "shadow", "rune", "rün"], icon: "💎" },
-            { keywords: ["genie", "hammer", "scroll", "ts", "tattoo"], icon: "📜" }
-        ];
+            const KO_RISE_ITEMS = [
+                'Goldbar', 'Silver Bar', 'Raptor', 'Shard', 'Mirage Dagger', 'Iron Impact', 'Iron Bow',
+                'Hell Breaker', 'Totamic Spear', 'Hanguk Sword', 'Lugias', 'Aqa', 'Sherion',
+                'Dread Shield', 'Chitin Shield', 'Scorpion Shield', 'Gabs Adamant', 'Gabs Blessing',
+                'Iron Necklace', 'Iron Belt', 'Glass Belt', 'Skeleton Belt',
+                'Ring of Life (ROL)', 'Ring of Courage (ROC)', 'Hero\'s Valor', 'Minotaur\'s Ring',
+                'Flame Ring (FR)', 'Lich King\'s Pride (LKP)',
+                'Elf Metal Pendant (EP)', 'Warrior Pendant (WP)', 'Priest Pendant (PP)',
+                'Amulet of Goddess', 'Amulet of Dexterity (AOD)', 'Amulet of Health (AOH)', 'Amulet of Magic (AOM)',
+                'Platinum Earring (PE)', 'Opal Earring (OE)', 'Silver Earring (SE)',
+                'Chitin Pauldron', 'Chitin Helmet', 'Chitin Pads', 'Chitin Gauntlets', 'Chitin Boots', 'Chitin Set',
+                'Shell Pauldron', 'Shell Helmet', 'Shell Pads', 'Shell Gauntlets', 'Shell Boots', 'Shell Set',
+                'Krowaz Pauldron', 'Krowaz Helmet', 'Krowaz Pads', 'Krowaz Gauntlets', 'Krowaz Boots', 'Krowaz Set',
+                'Dragon Pauldron', 'Dragon Helmet', 'Dragon Pads', 'Dragon Gauntlets', 'Dragon Boots', 'Dragon Set',
+                'Mythril Pauldron', 'Mythril Helmet', 'Mythril Pads', 'Mythril Gauntlets', 'Mythril Boots', 'Mythril Set',
+                'Trina\'s Piece', 'Karivdis', 'Blessed Upgrade Scroll (BUS)', 'Blessed Enchant Scroll (BES)',
+                'Transformation Scroll (TS)', 'Genie', 'Genie Hammer',
+                'Dark Vane', 'Windforce (WF)', 'Baal', 'Leonar',
+                'Rise - Providence', 'Rise - Deathblow', 'Rise - Gale Bow', 'Rise - Tempest', 'Rise - Aegis Shield',
+                'Rise - Dragon Scale Set', 'Rise - Shadow Stalker Set', 'Rise - Arcane Robe Set', 'Rise - Gold Bar'
+            ];
 
-        function loadCustomKoItems() {
+            const USAGE_STORAGE_KEY = 'mr_ko_item_usage_v1';
+            let itemUsageMap = {};
             try {
-                const raw = localStorage.getItem(KO_ITEM_STORAGE_KEY);
-                const parsed = raw ? JSON.parse(raw) : [];
-                return Array.isArray(parsed) ? parsed : [];
+                itemUsageMap = JSON.parse(localStorage.getItem(USAGE_STORAGE_KEY) || '{}') || {};
             } catch (e) {
-                return [];
+                itemUsageMap = {};
             }
-        }
 
-        function saveCustomKoItems(list) {
-            try {
-                localStorage.setItem(KO_ITEM_STORAGE_KEY, JSON.stringify(list));
-            } catch (e) {}
-        }
-
-        function loadKoItemUsage() {
-            try {
-                const raw = localStorage.getItem(KO_ITEM_USAGE_KEY);
-                const parsed = raw ? JSON.parse(raw) : {};
-                return (parsed && typeof parsed === 'object') ? parsed : {};
-            } catch (e) {
-                return {};
+            function saveItemUsage() {
+                try {
+                    localStorage.setItem(USAGE_STORAGE_KEY, JSON.stringify(itemUsageMap));
+                } catch (e) {}
             }
-        }
 
-        function saveKoItemUsage(usageObj) {
-            try {
-                localStorage.setItem(KO_ITEM_USAGE_KEY, JSON.stringify(usageObj));
-            } catch (e) {}
-        }
+            window.recordKoItemUsage = function (name) {
+                const clean = String(name || '').trim();
+                if (!clean) return;
+                const key = clean.toLowerCase();
+                itemUsageMap[key] = (Number(itemUsageMap[key]) || 0) + 1;
+                saveItemUsage();
+            };
 
-        function recordKoItemUsage(itemName) {
-            const clean = String(itemName || '').trim();
-            if (!clean) return;
-            const lower = clean.toLowerCase();
-
-            const usage = loadKoItemUsage();
-            usage[lower] = (Number(usage[lower]) || 0) + 1;
-            saveKoItemUsage(usage);
-
-            const allExisting = getAllKoItems();
-            const exists = allExisting.some(x => x.toLowerCase() === lower);
-            if (!exists) {
-                const custom = loadCustomKoItems();
-                custom.unshift(clean);
-                saveCustomKoItems(custom);
+            function normalizeItemName(name) {
+                return String(name || '')
+                    .toLowerCase()
+                    .replace(/\s*#\d+\s*$/, '')
+                    .replace(/\s*\(\s*\+\d{1,2}(?:\s*rev)?\s*\)\s*$/i, '')
+                    .replace(/\s*\+\d{1,2}(?:\s*rev)?\s*$/i, '')
+                    .replace(/['’`]/g, '')
+                    .replace(/\s+/g, ' ')
+                    .trim();
             }
-        }
 
-        function getAllKoItems() {
-            const custom = loadCustomKoItems();
-            const usage = loadKoItemUsage();
-            const seen = new Set();
-            const merged = [];
-
-            [...custom, ...DEFAULT_KO_ITEMS].forEach(name => {
-                const trimmed = String(name || '').trim();
-                if (!trimmed) return;
-                const key = trimmed.toLowerCase();
-                if (!seen.has(key)) {
-                    seen.add(key);
-                    merged.push(trimmed);
+            window.findKoItemIconUrl = function (name) {
+                const raw = String(name || '').trim().toLowerCase();
+                if (!raw) return '';
+                if (raw.includes('goldbar') || raw.includes('gold bar') || /\bgb\b/.test(raw)) {
+                    return RAW_BASE + 'Goldbar.png';
                 }
-            });
+                const norm = normalizeItemName(name);
+                if (ITEM_ICONS[norm]) return ITEM_ICONS[norm];
+                if (ITEM_ICONS[raw]) return ITEM_ICONS[raw];
 
-            merged.sort((a, b) => {
-                const ua = Number(usage[a.toLowerCase()] || 0);
-                const ub = Number(usage[b.toLowerCase()] || 0);
-                if (ub !== ua) return ub - ua;
-                return a.localeCompare(b, 'tr');
-            });
-
-            return merged;
-        }
-
-        function getKoItemEmoji(itemName) {
-            const lower = String(itemName || '').toLowerCase();
-            for (const entry of KO_ITEM_EMOJI_MAP) {
-                if (entry.keywords.some(kw => lower.includes(kw))) {
-                    return entry.icon;
+                const keys = Object.keys(ITEM_ICONS).sort((a, b) => b.length - a.length);
+                for (const k of keys) {
+                    if (norm.includes(k) || raw.includes(k)) {
+                        return ITEM_ICONS[k];
+                    }
                 }
-            }
-            return "⚔️";
-        }
+                return '';
+            };
 
-        const KO_ITEM_CUSTOM_IMAGES = {
-            "raptor": "https://i.hizliresim.com/9tiys4o.png",
-            "shard": "https://i.hizliresim.com/9tiys4o.png",
-            "gold bar": "Goldbar.png",
-            "gb": "Goldbar.png"
-        };
-
-        function getKoItemIconUrl(itemName) {
-            const lower = String(itemName || '').toLowerCase().trim();
-            if (!lower) return "";
-            if (KO_ITEM_CUSTOM_IMAGES[lower]) return KO_ITEM_CUSTOM_IMAGES[lower];
-            for (const key of Object.keys(KO_ITEM_CUSTOM_IMAGES)) {
-                if (lower.includes(key)) return KO_ITEM_CUSTOM_IMAGES[key];
-            }
-            return "";
-        }
-
-        function getKoItemIconHtml(itemName) {
-            const emoji = getKoItemEmoji(itemName);
-            const customUrl = getKoItemIconUrl(itemName);
-            if (customUrl) {
-                return `<span class="mr-mini-item-icon" title="${escapeHtml(itemName)}"><img src="${escapeHtml(customUrl)}" alt="${escapeHtml(itemName)}" onerror="this.remove();this.parentElement.textContent='${emoji}';"></span>`;
-            }
-            return `<span class="mr-mini-item-icon" title="${escapeHtml(itemName)}">${emoji}</span>`;
-        }
-
-        window.getKoItemIconHtml = getKoItemIconHtml;
-        window.getKoItemIconUrl = getKoItemIconUrl;
-        window.recordKoItemUsage = recordKoItemUsage;
-
-        function updatePickerIconPreview(inputId) {
-            const inputEl = document.getElementById(inputId);
-            const previewEl = document.getElementById(`previewIcon_${inputId}`);
-            if (!inputEl || !previewEl) return;
-            const val = inputEl.value.trim();
-            if (!val) {
-                if (inputId === 'searchInput') {
-                    previewEl.innerHTML = '<i class="fa-solid fa-magnifying-glass"></i>';
-                } else {
-                    previewEl.innerHTML = '<i class="fa-solid fa-shield-halved"></i>';
+            window.getKoItemIconHtml = function (name) {
+                const url = window.findKoItemIconUrl(name);
+                if (url) {
+                    return `<span class="mr-mini-item-icon"><img src="${url}" alt="" loading="lazy" onerror="this.parentElement.innerHTML='<i class=\\'fa-solid fa-shield-halved\\'></i>';"></span>`;
                 }
-                return;
-            }
-            previewEl.innerHTML = getKoItemIconHtml(val);
-        }
+                return `<span class="mr-mini-item-icon"><i class="fa-solid fa-shield-halved"></i></span>`;
+            };
 
-        window.updatePickerIconPreview = updatePickerIconPreview;
+            window.getMarketplaceItemImageSrc = function (item) {
+                if (!item) return RAW_BASE + 'Goldbar.png';
+                const customUrl = String(item.imageUrl || '').trim();
+                if (customUrl && customUrl !== 'https://i.hizliresim.com/9tiys4o.png') {
+                    return customUrl;
+                }
+                const matched = window.findKoItemIconUrl(item.title || '');
+                return matched || customUrl || (RAW_BASE + 'Goldbar.png');
+            };
 
-        function closeAllSuggestDropdowns(exceptId = null) {
-            document.querySelectorAll('.mr-item-suggest-dropdown').forEach(dd => {
-                if (exceptId && dd.id === `suggestList_${exceptId}`) return;
-                dd.classList.remove('open');
-            });
-        }
-
-        function renderSuggestDropdown(inputId) {
-            const inputEl = document.getElementById(inputId);
-            const ddEl = document.getElementById(`suggestList_${inputId}`);
-            if (!inputEl || !ddEl) return;
-
-            const query = inputEl.value.trim().toLowerCase();
-            const allItems = getAllKoItems();
-
-            let matches;
-            if (!query) {
-                matches = allItems.slice(0, 12);
-            } else {
-                const startsWith = allItems.filter(it => it.toLowerCase().startsWith(query));
-                const contains = allItems.filter(it => !it.toLowerCase().startsWith(query) && it.toLowerCase().includes(query));
-                matches = [...startsWith, ...contains].slice(0, 14);
-            }
-
-            if (!matches.length) {
-                ddEl.innerHTML = `<div class="mr-item-suggest-item" style="color:#94a3b8; cursor:default;">
-                    <span class="mr-item-suggest-name">"${escapeHtml(inputEl.value)}" kayıtlı listede yok — yazdığınız adla devam edebilirsiniz.</span>
-                </div>`;
-                ddEl.classList.add('open');
-                return;
-            }
-
-            ddEl.innerHTML = "";
-            matches.forEach((itemName, idx) => {
-                const row = document.createElement('div');
-                row.className = 'mr-item-suggest-item' + (idx === 0 ? ' active' : '');
-                row.innerHTML = `
-                    ${getKoItemIconHtml(itemName)}
-                    <span class="mr-item-suggest-name">${escapeHtml(itemName)}</span>
-                `;
-                row.addEventListener('mousedown', (ev) => {
-                    ev.preventDefault();
-                    let finalName = itemName;
-                    if (inputId === 'fEntryItemAd' && typeof pazarSelectedLevelTag !== 'undefined' && pazarSelectedLevelTag) {
-                        finalName = `${itemName} (${pazarSelectedLevelTag})`;
-                    }
-                    inputEl.value = finalName;
-                    recordKoItemUsage(itemName);
-                    updatePickerIconPreview(inputId);
-                    ddEl.classList.remove('open');
-                    if (inputId === 'searchInput' && typeof filterAndSortAll === 'function') {
-                        filterAndSortAll();
-                    }
-                    if (inputId === 'fEntryEvilAdet' || inputId === 'fComboEvilItem') {
-                        if (typeof farmEvilOnizleme === 'function') farmEvilOnizleme();
-                    }
-                });
-                ddEl.appendChild(row);
-            });
-
-            ddEl.classList.add('open');
-        }
-
-        function attachItemPicker(inputId) {
-            const inputEl = document.getElementById(inputId);
-            const ddEl = document.getElementById(`suggestList_${inputId}`);
-            if (!inputEl || !ddEl) return;
-
-            updatePickerIconPreview(inputId);
-
-            inputEl.addEventListener('focus', () => {
-                closeAllSuggestDropdowns(inputId);
-                renderSuggestDropdown(inputId);
-            });
-
-            inputEl.addEventListener('click', () => {
-                closeAllSuggestDropdowns(inputId);
-                renderSuggestDropdown(inputId);
-            });
-
-            inputEl.addEventListener('input', () => {
-                updatePickerIconPreview(inputId);
-                renderSuggestDropdown(inputId);
-            });
-
-            inputEl.addEventListener('keydown', (e) => {
-                const items = Array.from(ddEl.querySelectorAll('.mr-item-suggest-item'));
-                if (!ddEl.classList.contains('open') || !items.length) {
-                    if (e.key === 'Enter' && inputId === 'offerItemQuickSearch') {
-                        e.preventDefault();
-                        window.appendSelectedOfferItem();
+            window.updatePickerIconPreview = function (inputId) {
+                const inputEl = document.getElementById(inputId);
+                const iconEl = document.getElementById('previewIcon_' + inputId);
+                if (!inputEl || !iconEl) return;
+                const val = inputEl.value.trim();
+                if (!val) {
+                    if (inputId === 'searchInput') {
+                        iconEl.innerHTML = '<i class="fa-solid fa-magnifying-glass"></i>';
+                    } else {
+                        iconEl.innerHTML = '<i class="fa-solid fa-shield-halved"></i>';
                     }
                     return;
                 }
+                iconEl.innerHTML = window.getKoItemIconHtml(val);
+            };
 
-                const activeIdx = items.findIndex(el => el.classList.contains('active'));
-                if (e.key === 'ArrowDown') {
-                    e.preventDefault();
-                    const nextIdx = (activeIdx + 1) % items.length;
-                    items.forEach(el => el.classList.remove('active'));
-                    items[nextIdx].classList.add('active');
-                    items[nextIdx].scrollIntoView({ block: 'nearest' });
-                } else if (e.key === 'ArrowUp') {
-                    e.preventDefault();
-                    const prevIdx = (activeIdx - 1 + items.length) % items.length;
-                    items.forEach(el => el.classList.remove('active'));
-                    items[prevIdx].classList.add('active');
-                    items[prevIdx].scrollIntoView({ block: 'nearest' });
-                } else if (e.key === 'Enter') {
-                    e.preventDefault();
-                    const targetRow = activeIdx >= 0 ? items[activeIdx] : items[0];
-                    if (targetRow) {
-                        targetRow.dispatchEvent(new MouseEvent('mousedown', { bubbles: true }));
+            function getAllCandidateItems() {
+                const combined = new Map();
+                KO_RISE_ITEMS.forEach(n => combined.set(n.toLowerCase(), n));
+                if (Array.isArray(window.globalItemsData)) {
+                    window.globalItemsData.forEach(it => {
+                        if (it && it.title) {
+                            const base = normalizeItemName(it.title) || it.title.trim();
+                            if (base && !combined.has(base.toLowerCase())) {
+                                combined.set(base.toLowerCase(), it.title.trim());
+                            }
+                        }
+                    });
+                }
+                if (window.farmState && Array.isArray(window.farmState.stok_itemler)) {
+                    window.farmState.stok_itemler.forEach(st => {
+                        if (st && st.ad) {
+                            const cleanAd = st.ad.trim();
+                            if (cleanAd && !combined.has(cleanAd.toLowerCase())) {
+                                combined.set(cleanAd.toLowerCase(), cleanAd);
+                            }
+                        }
+                    });
+                }
+                return Array.from(combined.values());
+            }
+
+            function rankSuggestions(query) {
+                const q = String(query || '').trim().toLowerCase();
+                const all = getAllCandidateItems();
+                const scored = all
+                    .map(label => {
+                        const low = label.toLowerCase();
+                        const usage = Number(itemUsageMap[low] || itemUsageMap[normalizeItemName(label)] || 0);
+                        let score = 0;
+                        if (!q) {
+                            score = 10 + usage * 20;
+                        } else if (low === q) {
+                            score = 1000 + usage * 20;
+                        } else if (low.startsWith(q)) {
+                            score = 500 + usage * 20;
+                        } else if (low.split(/[\s(+-]+/).some(part => part.startsWith(q))) {
+                            score = 300 + usage * 20;
+                        } else if (low.includes(q)) {
+                            score = 150 + usage * 20;
+                        } else {
+                            return null;
+                        }
+                        return { label, score };
+                    })
+                    .filter(Boolean)
+                    .sort((a, b) => b.score - a.score || a.label.localeCompare(b.label, 'tr'));
+                return scored.slice(0, 10).map(x => x.label);
+            }
+
+            function closeAllDropdowns(exceptId) {
+                document.querySelectorAll('.mr-item-suggest-dropdown.open').forEach(dd => {
+                    if (!exceptId || dd.id !== 'suggestList_' + exceptId) {
+                        dd.classList.remove('open');
                     }
-                } else if (e.key === 'Escape') {
-                    ddEl.classList.remove('open');
+                });
+            }
+
+            function renderDropdownFor(inputEl) {
+                const inputId = inputEl.id;
+                const dd = document.getElementById('suggestList_' + inputId);
+                if (!dd) return;
+                const matches = rankSuggestions(inputEl.value);
+                if (!matches.length) {
+                    dd.classList.remove('open');
+                    dd.innerHTML = '';
+                    return;
+                }
+                dd.innerHTML = matches.map((name, idx) => `
+                    <div class="mr-item-suggest-item ${idx === 0 ? 'active' : ''}" data-value="${name.replace(/"/g, '&quot;')}">
+                        ${window.getKoItemIconHtml(name)}
+                        <span class="mr-item-suggest-name">${name.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</span>
+                    </div>
+                `).join('');
+                dd.classList.add('open');
+
+                dd.querySelectorAll('.mr-item-suggest-item').forEach(row => {
+                    row.addEventListener('mousedown', function (e) {
+                        e.preventDefault();
+                        const chosen = this.getAttribute('data-value') || '';
+                        inputEl.value = chosen;
+                        window.recordKoItemUsage(chosen);
+                        window.updatePickerIconPreview(inputId);
+                        dd.classList.remove('open');
+                        inputEl.dispatchEvent(new Event('input', { bubbles: true }));
+                        inputEl.dispatchEvent(new Event('change', { bubbles: true }));
+                    });
+                });
+            }
+
+            function attachPickerToInput(inputEl) {
+                if (!inputEl || inputEl.dataset.pickerBound === '1') return;
+                inputEl.dataset.pickerBound = '1';
+
+                inputEl.addEventListener('focus', function () {
+                    closeAllDropdowns(this.id);
+                    renderDropdownFor(this);
+                });
+
+                inputEl.addEventListener('input', function () {
+                    window.updatePickerIconPreview(this.id);
+                    renderDropdownFor(this);
+                });
+
+                inputEl.addEventListener('keydown', function (e) {
+                    const dd = document.getElementById('suggestList_' + this.id);
+                    if (!dd || !dd.classList.contains('open')) return;
+                    const items = Array.from(dd.querySelectorAll('.mr-item-suggest-item'));
+                    if (!items.length) return;
+                    let activeIdx = items.findIndex(el => el.classList.contains('active'));
+
+                    if (e.key === 'ArrowDown') {
+                        e.preventDefault();
+                        activeIdx = (activeIdx + 1) % items.length;
+                        items.forEach((el, i) => el.classList.toggle('active', i === activeIdx));
+                        items[activeIdx].scrollIntoView({ block: 'nearest' });
+                    } else if (e.key === 'ArrowUp') {
+                        e.preventDefault();
+                        activeIdx = (activeIdx - 1 + items.length) % items.length;
+                        items.forEach((el, i) => el.classList.toggle('active', i === activeIdx));
+                        items[activeIdx].scrollIntoView({ block: 'nearest' });
+                    } else if (e.key === 'Enter') {
+                        if (activeIdx >= 0 && items[activeIdx]) {
+                            const chosen = items[activeIdx].getAttribute('data-value') || '';
+                            if (chosen && this.value.trim().toLowerCase() !== chosen.toLowerCase()) {
+                                e.preventDefault();
+                                this.value = chosen;
+                                window.recordKoItemUsage(chosen);
+                                window.updatePickerIconPreview(this.id);
+                                dd.classList.remove('open');
+                                this.dispatchEvent(new Event('input', { bubbles: true }));
+                                this.dispatchEvent(new Event('change', { bubbles: true }));
+                            }
+                        }
+                    } else if (e.key === 'Escape') {
+                        dd.classList.remove('open');
+                    }
+                });
+            }
+
+            document.addEventListener('click', function (e) {
+                if (!e.target.closest('.mr-item-picker-wrap')) {
+                    closeAllDropdowns(null);
                 }
             });
-        }
 
-        window.appendSelectedOfferItem = function() {
-            const quickInput = document.getElementById('offerItemQuickSearch');
-            const offerArea = document.getElementById('offerText');
-            if (!quickInput || !offerArea) return;
-            const chosen = quickInput.value.trim();
-            if (!chosen) return;
-            recordKoItemUsage(chosen);
-            const current = offerArea.value.trim();
-            offerArea.value = current ? `${current}, ${chosen}` : chosen;
-            quickInput.value = '';
-            updatePickerIconPreview('offerItemQuickSearch');
-            closeAllSuggestDropdowns();
-        };
-
-        document.addEventListener('click', (e) => {
-            if (!e.target.closest('.mr-item-picker-wrap')) {
-                closeAllSuggestDropdowns();
+            function initAllPickers() {
+                document.querySelectorAll('input[data-ko-item-picker]').forEach(inp => {
+                    attachPickerToInput(inp);
+                    window.updatePickerIconPreview(inp.id);
+                });
             }
-        });
 
-        window.addEventListener('DOMContentLoaded', () => {
-            ['newItemTitle', 'searchInput', 'offerItemQuickSearch', 'fEntryItemAd', 'fComboEvilItem'].forEach(attachItemPicker);
-        });
-    })();
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', initAllPickers);
+            } else {
+                initAllPickers();
+            }
+        })();
     </script>
 </body>
 </html>
