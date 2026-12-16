@@ -2649,7 +2649,7 @@
                                     <div class="mr-item-picker-wrap" style="flex:1; min-width:0;" data-picker-target="fEntryItemAd">
                                         <div class="mr-item-input-row">
                                             <span id="previewIcon_fEntryItemAd" class="mr-mini-item-icon" title="Seçili item ikonu"><i class="fa-solid fa-shield-halved"></i></span>
-                                            <input type="text" id="fEntryItemAd" class="form-control" style="flex:1; min-width:0;" autocomplete="off" placeholder="Örn: Shard veya Ra...">
+                                            <input type="text" id="fEntryItemAd" class="form-control" data-ko-item-picker style="flex:1; min-width:0;" autocomplete="off" placeholder="Örn: Shard veya Ra...">
                                         </div>
                                         <div id="suggestList_fEntryItemAd" class="mr-item-suggest-dropdown"></div>
                                     </div>
@@ -2835,7 +2835,7 @@
                                 <span class="mr-item-picker-wrap" style="width:225px;" data-picker-target="fComboEvilItem">
                                     <span class="mr-item-input-row">
                                         <span id="previewIcon_fComboEvilItem" class="mr-mini-item-icon" title="Seçili item ikonu"><i class="fa-solid fa-shield-halved"></i></span>
-                                        <input type="text" id="fComboEvilItem" class="form-control" autocomplete="off" value="Raptor" placeholder="Ra veya R yazın...">
+                                        <input type="text" id="fComboEvilItem" class="form-control" data-ko-item-picker autocomplete="off" value="Raptor" placeholder="Ra veya R yazın...">
                                     </span>
                                     <span id="suggestList_fComboEvilItem" class="mr-item-suggest-dropdown"></span>
                                 </span>
@@ -6412,23 +6412,58 @@
             return candidates;
         }
 
+        // Sık kullanılan USKO itemleri: mevcut GitHub kataloğuna EKLENİR, eski kayıtlar silinmez.
+        const MR_EXTRA_KO_ITEMS = [
+            // Warrior / ortak silahlar
+            "Hell Breaker", "Raptor", "Exceptional Raptor", "Iron Impact", "Exceptional Iron Impact",
+            "Hepa's Raptor", "Hepa's Exceptional Raptor", "Hepa's Iron Impact", "Hepa's Exceptional Iron Impact",
+            "Glave", "Exceptional Glave", "Avedon", "Giga Axe", "Blade Axe", "Exceptional Blade Axe",
+            "Mirage Sword", "Exceptional Mirage", "Shard", "Exceptional Shard", "Cleaver", "Exceptional Cleaver",
+            "Impact", "Exceptional Impact", "Large Breaker", "Graham", "Exceptional Graham", "Dark Vane",
+            "Totamic Spear", "Totamic Club", "Smite Hammer", "Stone Splitter", "Iron Sickle", "Lobo Hammer",
+            // Rogue silahları
+            "Iron Bow", "Exceptional Iron Bow", "Enion Bow", "Exceptional Enion Bow", "Chitin Bow",
+            "Crossbow", "Krowaz Bow", "Dark Knight Bow", "Azagai", "Eagle's Eye",
+            "Mirage Dagger", "Exceptional Mirage Dagger", "Darkane", "Jamadar", "Krowaz Dagger",
+            // Mage / priest silahları
+            "Elixir Staff", "Exceptional Elixir Staff", "Elysium", "Wood Staff", "Lycaon Staff",
+            "Lobo Staff", "Lupus Staff", "Oasis Staff", "Wreath of Erenion", "Elysium Staff",
+            "Priest Impact", "Exceptional Priest Impact", "Holy Animor", "Smite Hammer",
+            // Kalkanlar
+            "Dread Shield", "Scorpion Shield", "Skeleton Shield", "Defender of the Lord", "Kite Shield",
+            "Giga Shield", "Krowaz Shield", "Priest Chitin Shield", "Round Shield",
+            // Takılar - yüzük
+            "Ring of Courage", "Ring of Life", "Ring of Magic", "Ring of Felankor", "Ring of the Felankor",
+            "Ring of Ancient", "Judicious Ring", "Platinum Ring", "Gold Ring", "Silver Ring",
+            // Takılar - küpe
+            "Rogue Earring", "Warrior Earring", "Mage Earring", "Priest Earring", "Elf-Metal Earring",
+            "Secret-Silver Earring", "SSE", "EME", "LE", "Lich King's Pride", "Lich King Pride",
+            // Takılar - kolye ve kemer
+            "Iron Necklace", "Warrior Pendant", "Priest Pendant", "Rogue Pendant", "Elemental Pendant",
+            "White Silver Earring", "Iron Belt", "Glass Belt", "Skeleton Belt", "Bronze Belt", "String of Skulls",
+            "Krowaz Belt", "Belt of Life", "Belt of Intelligence",
+            // Sık kullanılan set / zırh adları
+            "Chitin", "Shell", "Krowaz", "Trial", "Ron's", "Rons", "Dragon Flight",
+            "Warrior Chitin", "Rogue Chitin", "Mage Chitin", "Priest Chitin",
+            "Warrior Shell", "Rogue Shell", "Mage Shell", "Priest Shell"
+        ];
+
         function getKoCatalogList() {
             const catalog = Array.isArray(window.KO_ITEM_CATALOG) ? window.KO_ITEM_CATALOG : [];
             const iconMap = (window.KO_ITEM_ICON_MAP && typeof window.KO_ITEM_ICON_MAP === "object")
                 ? window.KO_ITEM_ICON_MAP
                 : {};
-
-            if (catalog.length) {
-                return catalog.map(name => ({
-                    name,
-                    file: iconMap[name] || `ko-icons/${name}.png`,
-                    icon: '<i class="fa-solid fa-shield-halved"></i>'
-                }));
-            }
-
-            return Object.entries(iconMap).map(([name, file]) => ({
+            const names = catalog.length ? catalog.slice() : Object.keys(iconMap);
+            const seen = new Set(names.map(name => String(name).toLowerCase()));
+            MR_EXTRA_KO_ITEMS.forEach(name => {
+                if (!seen.has(name.toLowerCase())) {
+                    names.push(name);
+                    seen.add(name.toLowerCase());
+                }
+            });
+            return names.map(name => ({
                 name,
-                file,
+                file: iconMap[name] || `ko-icons/${name}.png`,
                 icon: '<i class="fa-solid fa-shield-halved"></i>'
             }));
         }
@@ -6496,7 +6531,7 @@
 
         function updatePickerIconPreview(inputId) {
             const inputEl = document.getElementById(inputId);
-            const iconBox = document.getElementById(`pickerIcon_${inputId}`);
+            const iconBox = document.getElementById(`previewIcon_${inputId}`) || document.getElementById(`pickerIcon_${inputId}`);
             if (!inputEl || !iconBox) return;
             iconBox.innerHTML = getKoItemIconHtml(inputEl.value);
         }
@@ -6558,16 +6593,16 @@
                 const id = el.id;
                 if (!id) return;
 
-                if (!document.getElementById(`pickerIcon_${id}`)) {
+                if (!document.getElementById(`previewIcon_${id}`) && !document.getElementById(`pickerIcon_${id}`)) {
                     const wrap = document.createElement("span");
-                    wrap.className = "mr-picker-icon-preview";
-                    wrap.id = `pickerIcon_${id}`;
+                    wrap.className = "mr-mini-item-icon";
+                    wrap.id = `previewIcon_${id}`;
                     el.insertAdjacentElement("beforebegin", wrap);
                 }
 
                 if (!document.getElementById(`suggestList_${id}`)) {
                     const suggestBox = document.createElement("div");
-                    suggestBox.className = "mr-item-suggest-list";
+                    suggestBox.className = "mr-item-suggest-dropdown";
                     suggestBox.id = `suggestList_${id}`;
                     el.insertAdjacentElement("afterend", suggestBox);
                 }
