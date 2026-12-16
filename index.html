@@ -2379,6 +2379,14 @@
                 <div id="tabWhatsapp" class="admin-tab-content">
                     <h3><i class="fa-brands fa-whatsapp" style="color: #25d366;"></i> WHATSAPP GRUP YÖNETİMİ</h3>
                     <div class="form-group">
+                        <label>Hangi Oyun Sekmesinde Görünsün?</label>
+                        <select id="newWaGroupGame" class="form-control">
+                            <option value="knight">Knight Online</option>
+                            <option value="rise">Rise Online</option>
+                            <option value="both">İki Tarafa Da Ekle</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
                         <label>Grup / Server İsmi</label>
                         <input type="text" id="newWaGroupTitle" class="form-control" placeholder="Örn: Rise Online Galantis">
                     </div>
@@ -3521,9 +3529,9 @@
         const ADMIN_UID = "h6dkLUGyioWet1jszC07PrFawqG2";
 
         const DEFAULT_WA_GROUPS = [
-            { id: "default_1", title: "Rise Galantis Tıkla", url: "https://chat.whatsapp.com/GqQdDxcYNj0DfJruk4RVyO" },
-            { id: "default_2", title: "Rise Mobil Tıkla", url: "https://chat.whatsapp.com/HEhizXzHOHX9wm26t3B4te?s=cl&p=a&mlu=4&ilr=4" },
-            { id: "default_3", title: "Knight Yeni Server Tıkla", url: "https://chat.whatsapp.com/I84huNYeVwaJkigmmq8rXg?s=cl&p=a&mlu=4&ilr=4" }
+            { id: "default_1", game: "rise", title: "Rise Galantis Tıkla", url: "https://chat.whatsapp.com/GqQdDxcYNj0DfJruk4RVyO" },
+            { id: "default_2", game: "rise", title: "Rise Mobil Tıkla", url: "https://chat.whatsapp.com/HEhizXzHOHX9wm26t3B4te?s=cl&p=a&mlu=4&ilr=4" },
+            { id: "default_3", game: "knight", title: "Knight Yeni Server Tıkla", url: "https://chat.whatsapp.com/I84huNYeVwaJkigmmq8rXg?s=cl&p=a&mlu=4&ilr=4" }
         ];
 
         // SABİT PUS VE OYUN İÇİ MASRAF ORANLARI (TDZ hatası olmaması için en üstte tanımlı)
@@ -5445,6 +5453,7 @@
             }
 
             filterAndSortAll();
+            renderWhatsappGroups();
             renderStreamersWithApiCheck();
         }
 
@@ -5557,11 +5566,35 @@
             });
         }
 
+        function inferWhatsappGame(g) {
+            if (g && (g.game === 'knight' || g.game === 'rise' || g.game === 'both')) {
+                return g.game;
+            }
+            const t = String((g && g.title) || '').toLowerCase();
+            const hasRise = t.includes('rise');
+            const hasKnight = t.includes('knight');
+            if (hasRise && !hasKnight) return 'rise';
+            if (hasKnight && !hasRise) return 'knight';
+            return 'both';
+        }
+
         function renderWhatsappGroups() {
             const grid = document.getElementById('waGroupsGrid');
             if (!grid) return;
             grid.innerHTML = '';
-            globalWhatsappGroups.forEach(g => {
+
+            const filteredGroups = globalWhatsappGroups.filter(g => {
+                const gGame = inferWhatsappGame(g);
+                return gGame === currentSelectedGame || gGame === 'both';
+            });
+
+            if (!filteredGroups.length) {
+                const gameLabel = currentSelectedGame === 'knight' ? 'Knight Online' : 'Rise Online';
+                grid.innerHTML = `<div style="color: var(--text-muted); font-size: 0.9rem; text-align:center; width:100%;">${gameLabel} için kayıtlı WhatsApp grubu bulunmuyor.</div>`;
+                return;
+            }
+
+            filteredGroups.forEach(g => {
                 const a = document.createElement('a');
                 a.href = g.url;
                 a.target = '_blank';
@@ -5581,6 +5614,8 @@
                 return;
             }
             globalWhatsappGroups.forEach(g => {
+                const gGame = inferWhatsappGame(g);
+                const gameBadge = gGame === 'rise' ? 'Rise Online' : (gGame === 'knight' ? 'Knight Online' : 'İki Taraf');
                 const item = document.createElement('div');
                 item.className = 'admin-streamer-item';
                 const delBtnHtml = isAdminLoggedIn && !String(g.id).startsWith('default_')
@@ -5589,7 +5624,7 @@
                 item.innerHTML = `
                     <div class="admin-streamer-info">
                         <i class="fa-brands fa-whatsapp" style="color:#25d366; font-size:1.1rem;"></i>
-                        <span><b>${escapeHtml(g.title)}</b> — <small style="color:#94a3b8;">${escapeHtml(g.url)}</small></span>
+                        <span><b>${escapeHtml(g.title)}</b> <small style="color:var(--gold-primary);">[${gameBadge}]</small> — <small style="color:#94a3b8;">${escapeHtml(g.url)}</small></span>
                     </div>
                     ${delBtnHtml}
                 `;
@@ -5602,6 +5637,8 @@
                 showCustomAlert("Grup eklemek için yönetici olarak giriş yapın.", "YETKİ GEREKLİ");
                 return;
             }
+            const gameEl = document.getElementById('newWaGroupGame');
+            const game = gameEl ? gameEl.value : currentSelectedGame;
             const title = document.getElementById('newWaGroupTitle').value.trim();
             const url = document.getElementById('newWaGroupLink').value.trim();
             if (!title || !url) {
@@ -5609,6 +5646,7 @@
                 return;
             }
             db.collection("whatsappGroups").add({
+                game,
                 title,
                 url,
                 createdAt: firebase.firestore.FieldValue.serverTimestamp()
