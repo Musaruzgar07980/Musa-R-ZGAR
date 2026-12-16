@@ -5844,46 +5844,14 @@
             renderStreamersWithApiCheck();
         }
 
-        // Yönetici panelini aç/kapat. Yetki kontrolünü güncel Firebase oturumundan yapar.
-        // Böylece giriş sonrası rol değişkeninin geç güncellenmesi panel butonunu kilitlemez.
-        window.toggleAdminPanel = function () {
+        function toggleAdminPanel() {
             const panel = document.getElementById('adminPanel');
-            const addItemSection = document.getElementById('addItemSection');
-            const activeUser = auth.currentUser;
-            const sameSignedInUser = !!activeUser && !!currentMemberUser &&
-                activeUser.uid === currentMemberUser.uid;
-            const authorized = !!activeUser && (
-                activeUser.uid === ADMIN_UID || (sameSignedInUser && isAdminLoggedIn)
-            );
-
-            if (!panel || !addItemSection) {
-                console.error('Yönetici paneli HTML öğeleri bulunamadı.');
-                return;
-            }
-
-            if (!authorized) {
+            if (!isAdminLoggedIn) {
                 showCustomAlert("Yetki panelini açmak için yönetici hesabıyla giriş yapın.", "YETKİ GEREKLİ");
                 return;
             }
-
-            const isOpen = panel.style.display === 'block' ||
-                window.getComputedStyle(panel).display !== 'none';
-
-            if (isOpen) {
-                panel.style.display = 'none';
-                return;
-            }
-
-            isAdminLoggedIn = true;
-            addItemSection.style.display = 'block';
-            panel.style.display = 'block';
-
-            // Her açılışta en az bir yönetim sekmesi görünür olsun.
-            if (!document.querySelector('#adminPanel .admin-tab-content.active')) {
-                showAdminTab('tabLogo');
-            }
-            panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        };
+            panel.style.display = (panel.style.display === 'block') ? 'none' : 'block';
+        }
 
         function showAdminTab(tabId) {
             document.querySelectorAll('.admin-tab-content').forEach(t => t.classList.remove('active'));
