@@ -4592,6 +4592,7 @@
                 showCustomAlert("Lütfen alınan eşyanın adını yazın veya seçin.", "UYARI");
                 return;
             }
+            recordKoItemUsage(ad);
             if (isNaN(alisTl) || alisTl <= 0) {
                 showCustomAlert("Lütfen geçerli bir alış fiyatı girin.", "UYARI");
                 return;
@@ -5065,6 +5066,7 @@
                 showCustomAlert("Lütfen çıkan item adını seç veya yaz.", "UYARI");
                 return;
             }
+            recordKoItemUsage(itemAd);
             if (isNaN(adet) || isNaN(mVal) || isNaN(kur) || adet <= 0 || mVal < 0 || kur <= 0) {
                 showCustomAlert("Adet, M fiyatı ve GB kuru 0'dan büyük geçerli sayılar olmalıdır.", "UYARI");
                 return;
@@ -5113,6 +5115,7 @@
                     showCustomAlert("Kaydetmek için önce günün içine en az bir item ekle veya item bilgilerini doldur.", "UYARI");
                     return;
                 }
+                recordKoItemUsage(itemAd);
                 itemler.push({
                     item: itemAd,
                     adet,
@@ -5884,6 +5887,9 @@
             const btn = document.getElementById('uploadBtn');
 
             const isEq = (cat === 'computer' || cat === 'tablet' || cat === 'equipment');
+            if (title) {
+                recordKoItemUsage(title);
+            }
             if (!isEq && upgradeEl && upgradeEl.value) {
                 title = `${title} ${upgradeEl.value}`.trim();
             }
@@ -6005,6 +6011,12 @@
             if (sortByPrice) {
                 filteredItems.sort((a, b) => parsePrice(a.price) - parsePrice(b.price));
                 filteredEq.sort((a, b) => parsePrice(a.price) - parsePrice(b.price));
+            } else {
+                filteredItems.sort((a, b) => {
+                    const uA = getKoItemUsageScore({ name: a.title, file: a.title });
+                    const uB = getKoItemUsageScore({ name: b.title, file: b.title });
+                    return uB - uA;
+                });
             }
 
             renderItemsList(filteredItems, 'itemsContainer', 'own');
@@ -6158,6 +6170,7 @@
                 showCustomAlert("Lütfen almak istediğiniz itemleri yazın.", "UYARI");
                 return;
             }
+            txt.split(/[,\n]+/).map(s => s.trim()).filter(Boolean).forEach(part => recordKoItemUsage(part));
             const gameTitle = currentSelectedGame === 'knight' ? 'Knight Online' : 'Rise Online';
             const msg = `Merhaba, ${gameTitle} için şu eşyalara teklif almak / sipariş vermek istiyorum:\n${txt}`;
             window.open(`https://wa.me/905393112169?text=${encodeURIComponent(msg)}`, '_blank');
@@ -6956,44 +6969,104 @@
             previewEl.innerHTML = getKoItemIconHtml(val);
         }
 
+        const MR_ITEM_USAGE_KEY = "musaruzgar_ko_item_usage_v1";
+        let mrItemUsageCounts = {};
+
+        function loadKoItemUsage() {
+            try {
+                const raw = localStorage.getItem(MR_ITEM_USAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && typeof parsed === "object") {
+                        mrItemUsageCounts = parsed;
+                    }
+                }
+            } catch (e) {
+                mrItemUsageCounts = {};
+            }
+        }
+
+        function saveKoItemUsage() {
+            try {
+                localStorage.setItem(MR_ITEM_USAGE_KEY, JSON.stringify(mrItemUsageCounts));
+            } catch (e) {}
+        }
+
+        function recordKoItemUsage(itemNameOrQuery) {
+            const raw = String(itemNameOrQuery || "").trim();
+            if (!raw) return;
+            const matched = findKoItemByQuery(raw);
+            const canonicalKey = matched ? normalizeKoText(matched.name) : normalizeKoText(raw);
+            if (!canonicalKey) return;
+            mrItemUsageCounts[canonicalKey] = (Number(mrItemUsageCounts[canonicalKey]) || 0) + 1;
+            saveKoItemUsage();
+        }
+
+        function getKoItemUsageScore(item) {
+            if (!item) return 0;
+            const kName = normalizeKoText(item.name);
+            const kFile = normalizeKoText(String(item.file || "").replace(/\.[^.]+$/, ""));
+            const c1 = Number(mrItemUsageCounts[kName]) || 0;
+            const c2 = (kFile && kFile !== kName) ? (Number(mrItemUsageCounts[kFile]) || 0) : 0;
+            return Math.max(c1, c2);
+        }
+
+        loadKoItemUsage();
+
         function searchKoCatalog(queryText) {
             const raw = String(queryText || "").trim();
             if (!raw) {
-                return MR_KO_ITEMS_CATALOG.slice(0, 15);
+                const topUsed = MR_KO_ITEMS_CATALOG
+                    .map((item, idx) => ({ item, usage: getKoItemUsageScore(item), idx }))
+                    .sort((a, b) => (b.usage - a.usage) || (a.idx - b.idx));
+                return topUsed.slice(0, 15).map(x => x.item);
             }
             const normQ = normalizeKoText(raw);
             const tokens = raw.split(/\s+/).map(t => normalizeKoText(t)).filter(Boolean);
             const scored = [];
 
-            for (const item of MR_KO_ITEMS_CATALOG) {
+            for (let idx = 0; idx < MR_KO_ITEMS_CATALOG.length; idx++) {
+                const item = MR_KO_ITEMS_CATALOG[idx];
                 const normName = normalizeKoText(item.name);
                 const normFile = normalizeKoText(item.file.replace(/\.[^.]+$/, ""));
-                let score = 0;
+                let matchTier = 0;
 
                 if (normName === normQ || normFile === normQ) {
-                    score = 120;
+                    matchTier = 100;
                 } else if (normName.startsWith(normQ) || normFile.startsWith(normQ)) {
-                    score = 95;
+                    matchTier = 80;
                 } else if (normName.includes(normQ) || normFile.includes(normQ)) {
-                    score = 80;
+                    matchTier = 60;
                 } else if (tokens.length > 1 && tokens.every(tok => normName.includes(tok) || normFile.includes(tok))) {
-                    score = 75;
+                    matchTier = 55;
                 } else {
                     let qIdx = 0;
                     for (let i = 0; i < normName.length && qIdx < normQ.length; i++) {
                         if (normName[i] === normQ[qIdx]) qIdx++;
                     }
                     if (qIdx === normQ.length && normQ.length >= 2) {
-                        score = 45;
+                        matchTier = 30;
                     }
                 }
 
-                if (score > 0) {
-                    scored.push({ item, score });
+                if (matchTier > 0) {
+                    const usage = getKoItemUsageScore(item);
+                    scored.push({ item, matchTier, usage, idx });
                 }
             }
 
-            scored.sort((a, b) => b.score - a.score || a.item.name.localeCompare(b.item.name, "tr"));
+            // En cok kullanilan itemler (ayni arama eslesmesi icinde veya genel kullanim agirligiyla) en uste cikar
+            scored.sort((a, b) => {
+                if (a.matchTier === b.matchTier) {
+                    if (b.usage !== a.usage) return b.usage - a.usage;
+                    return a.idx - b.idx;
+                }
+                const aEffective = a.matchTier + Math.min(a.usage * 12, 36);
+                const bEffective = b.matchTier + Math.min(b.usage * 12, 36);
+                if (bEffective !== aEffective) return bEffective - aEffective;
+                if (b.usage !== a.usage) return b.usage - a.usage;
+                return a.idx - b.idx;
+            });
             return scored.slice(0, 15).map(s => s.item);
         }
 
@@ -7034,6 +7107,8 @@
             const inputEl = document.getElementById(inputId);
             if (!inputEl) return;
 
+            recordKoItemUsage(itemName);
+
             if (inputId === 'fEntryItemAd' && typeof pazarSelectedLevelTag === 'string' && pazarSelectedLevelTag) {
                 inputEl.value = `${itemName} (${pazarSelectedLevelTag})`;
             } else {
@@ -7065,6 +7140,8 @@
                 showCustomAlert("Lütfen önce eklenecek itemi yazın veya listeden seçin.", "UYARI");
                 return;
             }
+
+            recordKoItemUsage(val);
 
             const currentText = offerTextarea.value.trim();
             offerTextarea.value = currentText ? `${currentText}, ${val}` : val;
