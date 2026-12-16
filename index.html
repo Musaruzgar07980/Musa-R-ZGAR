@@ -1879,6 +1879,37 @@
         }
 
 
+        /* GOLDBAR IKONU VE PAZAR/FARM ITEM PICKER */
+        .mr-gb-banner-icon {
+            width: 32px;
+            height: 32px;
+            object-fit: contain;
+            border-radius: 6px;
+            filter: drop-shadow(0 0 6px rgba(243, 195, 68, 0.45));
+            flex-shrink: 0;
+        }
+        .mr-gb-card-icon {
+            width: 24px;
+            height: 24px;
+            object-fit: contain;
+            border-radius: 4px;
+            flex-shrink: 0;
+        }
+        .mr-farm-gb-icon {
+            width: 22px;
+            height: 22px;
+            object-fit: contain;
+            vertical-align: middle;
+            margin-right: 4px;
+            border-radius: 4px;
+        }
+        .filter-container .mr-item-picker-wrap {
+            flex-grow: 1;
+        }
+        .offer-section .mr-item-picker-wrap {
+            width: 100%;
+        }
+
         /* ITEM SECME VE KUCUK IKON ONIZLEME */
         .mr-item-picker-wrap {
             position: relative;
@@ -2391,14 +2422,17 @@
         <!-- 1. PAZAR ALANI BÖLÜMÜ -->
         <div id="secPazar" class="portal-section hidden-section">
             <a href="https://www.enucuzgb.com/rise-online/gb?d=1" target="_blank" rel="noopener" class="gb-banner-btn">
-                <i class="fa-solid fa-coins" style="font-size: 1.2rem;"></i> GB FİYATLARI VE PİYASA TAKİBİ İÇİN TIKLAYIN
+                <img src="Goldbar.png" alt="Gold Bar" class="mr-gb-banner-icon" onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/Musaruzgar07980/Musa-R-ZGAR/main/Goldbar.png';"> GB FİYATLARI VE PİYASA TAKİBİ İÇİN TIKLAYIN
             </a>
 
             <div class="section-divider">
                 <div class="section-divider-inner">
                     <div class="divider-line"></div>
                     <div class="section-title">
-                        <i class="fa-solid fa-circle title-dot"></i> GB ALIM SATIM BİLGİ HATTI <i class="fa-solid fa-circle title-dot"></i>
+                        <i class="fa-solid fa-circle title-dot"></i>
+                        <img src="Goldbar.png" alt="GB" class="mr-gb-card-icon" onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/Musaruzgar07980/Musa-R-ZGAR/main/Goldbar.png';">
+                        GB ALIM SATIM BİLGİ HATTI
+                        <i class="fa-solid fa-circle title-dot"></i>
                     </div>
                     <div class="divider-line"></div>
                 </div>
@@ -2406,15 +2440,23 @@
 
             <div class="wa-groups-grid">
                 <a href="https://wa.me/905393112169?text=Merhaba,%20Knight%20Online%20Yeni%20Server%20GB%20alım%20satımı%20için%20ulaşıyorum." target="_blank" rel="noopener" class="btn-group-card">
+                    <img src="Goldbar.png" alt="GB" class="mr-gb-card-icon" onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/Musaruzgar07980/Musa-R-ZGAR/main/Goldbar.png';">
                     <i class="fa-brands fa-whatsapp" style="font-size: 1.2rem; color: #25d366;"></i> Knight Online Yeni Server
                 </a>
                 <a href="https://wa.me/905067718812?text=Merhaba,%20Rise%20Online%20Galantis%20GB%20alım%20satımı%20için%20ulaşıyorum." target="_blank" rel="noopener" class="btn-group-card">
+                    <img src="Goldbar.png" alt="GB" class="mr-gb-card-icon" onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/Musaruzgar07980/Musa-R-ZGAR/main/Goldbar.png';">
                     <i class="fa-brands fa-whatsapp" style="font-size: 1.2rem; color: #25d366;"></i> Rise Online Galantis
                 </a>
             </div>
 
             <div class="filter-container">
-                <input type="text" id="searchInput" class="search-input" placeholder="Örnek: Raptor(+9)" oninput="filterAndSortAll()">
+                <div class="mr-item-picker-wrap" data-picker-target="searchInput">
+                    <div class="mr-item-input-row">
+                        <span id="previewIcon_searchInput" class="mr-mini-item-icon" style="width:36px; height:36px; min-width:36px;" title="Aranan item ikonu"><i class="fa-solid fa-magnifying-glass"></i></span>
+                        <input type="text" id="searchInput" class="search-input" data-ko-item-picker autocomplete="off" placeholder="Örnek: Raptor, Shard, Iron Necklace..." oninput="filterAndSortAll()">
+                    </div>
+                    <div id="suggestList_searchInput" class="mr-item-suggest-dropdown"></div>
+                </div>
                 <label class="sort-checkbox-label">
                     <input type="checkbox" id="sortPriceCheck" onchange="filterAndSortAll()"> Ucuzdan Pahalıya Sırala
                 </label>
@@ -2453,6 +2495,16 @@
             </div>
 
             <div class="offer-section">
+                <div class="mr-item-picker-wrap" data-picker-target="offerItemQuickSearch">
+                    <div class="mr-item-input-row">
+                        <span id="previewIcon_offerItemQuickSearch" class="mr-mini-item-icon" style="width:34px; height:34px; min-width:34px;" title="Sipariş item ikonu"><i class="fa-solid fa-shield-halved"></i></span>
+                        <input type="text" id="offerItemQuickSearch" class="search-input" data-ko-item-picker autocomplete="off" placeholder="Listeye item eklemek için arayın (Örn: Raptor, Shard, Iron Belt...)">
+                        <button type="button" onclick="appendSelectedOfferItem()" class="btn-gold" style="padding: 9px 14px; white-space: nowrap;">
+                            <i class="fa-solid fa-plus"></i> Listeye Ekle
+                        </button>
+                    </div>
+                    <div id="suggestList_offerItemQuickSearch" class="mr-item-suggest-dropdown"></div>
+                </div>
                 <textarea id="offerText" class="offer-textarea" placeholder="Örn: Mythril Pad +1 (Reverse), Blue Dragon Necklace +2..."></textarea>
                 <button type="button" onclick="sendOffer()" class="btn-whatsapp" style="max-width: 100%;">
                     <i class="fa-brands fa-whatsapp"></i> TEKLİF AL / SİPARİŞ VER
@@ -2484,7 +2536,7 @@
                     </div>
 
                     <div class="farm-subtabs">
-                        <button type="button" id="farmSubBtnGb" onclick="switchFarmSubTab('gb')" class="farm-subtab-btn active">1. GB Havuzu</button>
+                        <button type="button" id="farmSubBtnGb" onclick="switchFarmSubTab('gb')" class="farm-subtab-btn active"><img src="Goldbar.png" alt="GB" class="mr-farm-gb-icon" onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/Musaruzgar07980/Musa-R-ZGAR/main/Goldbar.png';">1. GB Havuzu</button>
                         <button type="button" id="farmSubBtnPazar" onclick="switchFarmSubTab('pazar')" class="farm-subtab-btn">2. Pazar Raporu</button>
                         <button type="button" id="farmSubBtnEvil" onclick="switchFarmSubTab('evil')" class="farm-subtab-btn">3. Farm Raporu</button>
                     </div>
@@ -2503,7 +2555,7 @@
 
                     <div class="farm-cards-4">
                         <div class="farm-stat-box">
-                            <span class="farm-stat-label">GÜNCEL GB / MİKTAR</span>
+                            <span class="farm-stat-label"><img src="Goldbar.png" alt="GB" class="mr-farm-gb-icon" style="width:16px;height:16px;" onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/Musaruzgar07980/Musa-R-ZGAR/main/Goldbar.png';">GÜNCEL GB / MİKTAR</span>
                             <span class="farm-stat-val" id="fLblGuncelGb" style="color:#60a5fa;">0 GB (0 M)</span>
                         </div>
                         <div class="farm-stat-box">
@@ -2522,7 +2574,7 @@
 
                     <div class="farm-forms-2">
                         <div class="farm-box-card">
-                            <div style="font-weight:800; color:#34d399; font-size:0.95rem;">GB ALIŞ GİRİŞİ</div>
+                            <div style="font-weight:800; color:#34d399; font-size:0.95rem;"><img src="Goldbar.png" alt="GB" class="mr-farm-gb-icon" onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/Musaruzgar07980/Musa-R-ZGAR/main/Goldbar.png';">GB ALIŞ GİRİŞİ</div>
                             <div class="farm-row-input">
                                 <span>Alınan Adet (1 = 100M):</span>
                                 <input type="text" id="fEntryAlisAdet" class="form-control" style="width:140px;" placeholder="Örn: 5">
@@ -2537,7 +2589,7 @@
                         </div>
 
                         <div class="farm-box-card">
-                            <div style="font-weight:800; color:#fb923c; font-size:0.95rem;">GB SATIŞ GİRİŞİ (HAVUZDAN DÜŞER)</div>
+                            <div style="font-weight:800; color:#fb923c; font-size:0.95rem;"><img src="Goldbar.png" alt="GB" class="mr-farm-gb-icon" onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/Musaruzgar07980/Musa-R-ZGAR/main/Goldbar.png';">GB SATIŞ GİRİŞİ (HAVUZDAN DÜŞER)</div>
                             <div class="farm-row-input">
                                 <span>Satılan Adet (1 = 100M):</span>
                                 <input type="text" id="fEntrySatisAdet" class="form-control" style="width:140px;" placeholder="Örn: 2">
@@ -2714,7 +2766,10 @@
 
                             <div class="farm-row-input">
                                 <span>Satılan Eşya:</span>
-                                <select id="fComboSatisItem" class="form-control" style="width:185px;" onchange="farmSatisOnizleme()"></select>
+                                <div style="display:flex; align-items:center; gap:6px; width:215px;">
+                                    <span id="previewIcon_fComboSatisItem" class="mr-mini-item-icon" title="Seçili stok item ikonu"><i class="fa-solid fa-shield-halved"></i></span>
+                                    <select id="fComboSatisItem" class="form-control" style="flex:1; min-width:0;" onchange="farmSatisOnizleme()"></select>
+                                </div>
                             </div>
 
                             <div class="farm-row-input">
@@ -4503,9 +4558,15 @@
 
         function farmSatisOnizleme() {
             const lbl = document.getElementById('fLblSatisKarOnizleme');
-            if (!lbl) return;
             const key = document.getElementById('fComboSatisItem')?.value;
             const item = farmSecimMap[key];
+            const satisIconBox = document.getElementById('previewIcon_fComboSatisItem');
+            if (satisIconBox) {
+                satisIconBox.innerHTML = (item && typeof getKoItemIconHtml === 'function')
+                    ? getKoItemIconHtml(item.ad || item.etiket || '')
+                    : '<i class="fa-solid fa-shield-halved"></i>';
+            }
+            if (!lbl) return;
             const { satisGb, sKur, satisTl } = readPazarSatisValues(item);
 
             if (!item || isNaN(satisGb) || satisGb <= 0 || isNaN(satisTl) || satisTl <= 0) {
@@ -4925,12 +4986,15 @@
                 chipBox.innerHTML = "";
                 return;
             }
-            chipBox.innerHTML = farmState.evil_taslak_itemler.map((it, idx) => `
+            chipBox.innerHTML = farmState.evil_taslak_itemler.map((it, idx) => {
+                const iconHtml = typeof getKoItemIconHtml === 'function' ? getKoItemIconHtml(it.item || "") : "";
+                return `
                 <span style="display:inline-flex; align-items:center; gap:6px; background:#232a3b; border:1px solid rgba(243,195,68,0.4); color:#fff; padding:3px 9px; border-radius:999px; font-size:0.78rem;">
-                    ${Number(it.adet || 0)}x ${escapeHtml(it.item || "")} (${formatFarmTl(it.tl_deger || 0)})
+                    <span class="mr-inline-item-badge">${iconHtml}<span>${Number(it.adet || 0)}x ${escapeHtml(it.item || "")}</span></span> (${formatFarmTl(it.tl_deger || 0)})
                     <button type="button" onclick="farmEvilTaslakSil(${idx})" style="background:none; border:none; color:#f87171; cursor:pointer; font-weight:800;">×</button>
                 </span>
-            `).join('');
+            `;
+            }).join('');
         }
 
         function farmEvilTaslakSil(idx) {
@@ -6097,6 +6161,23 @@
 
         function switchYtSort() {
             renderStreamersWithApiCheck();
+        }
+
+        function appendSelectedOfferItem() {
+            const quickInp = document.getElementById('offerItemQuickSearch');
+            const area = document.getElementById('offerText');
+            if (!quickInp || !area) return;
+            const val = quickInp.value.trim();
+            if (!val) {
+                showCustomAlert("Önce aramadan bir item adı yazın veya seçin.", "UYARI");
+                return;
+            }
+            const current = area.value.trim();
+            area.value = current ? `${current}, ${val}` : val;
+            quickInp.value = "";
+            if (typeof updatePickerIconPreview === 'function') {
+                updatePickerIconPreview('offerItemQuickSearch');
+            }
         }
 
         function sendOffer() {
