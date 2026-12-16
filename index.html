@@ -2141,6 +2141,136 @@
             border-color: #ffe89e;
         }
 
+    
+        /* GÖSTERİŞLİ SERVER SEÇİCİ BAR */
+        .mr-server-selector-panel {
+            background: linear-gradient(135deg, rgba(38, 24, 10, 0.96) 0%, rgba(16, 18, 26, 0.98) 50%, rgba(34, 21, 9, 0.96) 100%);
+            border: 1.5px solid var(--gold-primary);
+            border-radius: 14px;
+            padding: 12px 16px;
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 236, 168, 0.35), 0 0 16px rgba(243, 195, 68, 0.22);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .mr-server-selector-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .mr-server-selector-title {
+            font-family: 'Cinzel', serif;
+            font-size: 0.95rem;
+            font-weight: 900;
+            color: #fff3c4;
+            letter-spacing: 1px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-shadow: 0 0 10px rgba(243, 195, 68, 0.45);
+        }
+        .mr-active-server-badge {
+            background: linear-gradient(180deg, #f5d77f 0%, #d49f17 100%);
+            color: #160e02;
+            font-family: 'Cinzel', serif;
+            font-weight: 900;
+            font-size: 0.82rem;
+            padding: 4px 12px;
+            border-radius: 999px;
+            border: 1px solid #fff3c4;
+            box-shadow: 0 0 12px rgba(243, 195, 68, 0.5);
+            letter-spacing: 0.8px;
+        }
+        .mr-server-pills-grid {
+            display: grid;
+            grid-template-columns: repeat(10, minmax(0, 1fr));
+            gap: 7px;
+        }
+        @media (max-width: 1100px) {
+            .mr-server-pills-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+        }
+        @media (max-width: 560px) {
+            .mr-server-pills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        .mr-server-pill-btn {
+            position: relative;
+            background: linear-gradient(180deg, rgba(26, 31, 44, 0.95) 0%, rgba(14, 17, 25, 0.98) 100%);
+            border: 1px solid rgba(212, 159, 23, 0.45);
+            border-radius: 9px;
+            padding: 8px 6px;
+            color: #e2e8f0;
+            font-family: 'Cinzel', serif;
+            font-weight: 800;
+            font-size: 0.82rem;
+            letter-spacing: 0.6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            transition: all 0.2s ease;
+            overflow: hidden;
+        }
+        .mr-server-pill-btn:hover {
+            border-color: var(--gold-primary);
+            color: #fff;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(243, 195, 68, 0.25);
+        }
+        .mr-server-pill-btn.active {
+            background: linear-gradient(180deg, #f5d77f 0%, #d49f17 60%, #996e06 100%);
+            border-color: #fff3c4;
+            color: #160e02;
+            box-shadow: 0 0 18px rgba(243, 195, 68, 0.55), inset 0 1px 0 rgba(255,255,255,0.65);
+            transform: translateY(-2px);
+        }
+        .mr-server-pill-btn .srv-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #25d366;
+            box-shadow: 0 0 6px #25d366;
+            display: none;
+        }
+        .mr-server-pill-btn.has-data .srv-dot {
+            display: inline-block;
+        }
+        .mr-server-pill-btn.active .srv-dot {
+            background: #160e02;
+            box-shadow: none;
+        }
+        .mr-migration-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            margin-top: 4px;
+        }
+        .mr-migration-srv-btn {
+            background: linear-gradient(180deg, rgba(28, 34, 48, 0.96) 0%, rgba(16, 20, 30, 0.98) 100%);
+            border: 1.5px solid rgba(212, 159, 23, 0.55);
+            border-radius: 10px;
+            padding: 11px 12px;
+            color: #fff3c4;
+            font-family: 'Cinzel', serif;
+            font-weight: 800;
+            font-size: 0.92rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+        }
+        .mr-migration-srv-btn:hover {
+            background: linear-gradient(180deg, #f5d77f 0%, #d49f17 100%);
+            color: #160e02;
+            border-color: #fff3c4;
+            transform: translateY(-2px);
+            box-shadow: 0 0 16px rgba(243, 195, 68, 0.45);
+        }
+
     </style>
 </head>
 <body>
@@ -2533,6 +2663,23 @@
             </div>
 
             <div class="farm-kitap-wrapper">
+                <!-- GÖSTERİŞLİ SERVER SEÇİM ALANI -->
+                <div class="mr-server-selector-panel" id="farmServerSelectorPanel">
+                    <div class="mr-server-selector-header">
+                        <div class="mr-server-selector-title">
+                            <i class="fa-solid fa-crown" style="color:var(--gold-primary);"></i>
+                            SERVER SEÇİMİ (HER SERVER AYRI VERİTABANI)
+                        </div>
+                        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                            <span style="font-size:0.76rem; color:#94a3b8;">● Yeşil nokta: Kayıtlı veri var</span>
+                            <span class="mr-active-server-badge" id="activeFarmServerBadge">
+                                <i class="fa-solid fa-server"></i> AKTİF SERVER: ZERO
+                            </span>
+                        </div>
+                    </div>
+                    <div class="mr-server-pills-grid" id="farmServerButtonsGrid"></div>
+                </div>
+
                 <div class="farm-kitap-topbar">
                     <div>
                         <div style="font-family:'Cinzel',serif; color:var(--gold-primary); font-weight:800; font-size:1rem;">
@@ -3504,6 +3651,24 @@
         </div>
     </div>
 
+        <!-- MEVCUT VERİLERİ SERVERA AKTARMA MODALI (TEK SEFERLİK) -->
+    <div id="serverMigrationModalOverlay" class="custom-modal-overlay" style="z-index: 100001;">
+        <div class="custom-modal-box" style="max-width: 520px; border-width: 2.5px;">
+            <div class="custom-modal-title" style="font-size: 1.2rem;">
+                <i class="fa-solid fa-server" style="color: var(--gold-primary);"></i> VERİLERİNİZ HANGİ SERVERA AKTARILSIN?
+            </div>
+            <div class="custom-modal-msg" style="font-size: 0.92rem; color: #e2e8f0;">
+                Hesabınızda daha önce kaydedilmiş <b style="color:var(--gold-primary);">GB Havuzu, Pazar Raporu ve Farm Raporu</b> verileri bulundu.<br>
+                Çoklu server sistemine geçildiği için mevcut verilerinizin hangi server altına aktarılacağını <b>1 defaya mahsus</b> seçin:
+            </div>
+            <div id="migrationDataSummaryBox" style="background: rgba(10, 14, 22, 0.9); border: 1px solid rgba(243, 195, 68, 0.4); border-radius: 10px; padding: 9px 12px; font-size: 0.82rem; color: #34d399; font-weight: 700;"></div>
+            <div class="mr-migration-grid" id="migrationServerButtonsGrid"></div>
+            <div style="font-size: 0.76rem; color: #94a3b8; margin-top: 2px;">
+                Seçtiğiniz servera tüm eski kayıtlarınız aktarılır ve diğer serverlar temiz bir sayfayla açılır.
+            </div>
+        </div>
+    </div>
+
     <div id="customAlertOverlay" class="custom-modal-overlay">
         <div class="custom-modal-box">
             <div class="custom-modal-title" id="customAlertTitle"><i class="fa-solid fa-circle-info"></i> BİLGİLENDİRME</div>
@@ -3561,15 +3726,36 @@
         let currentAngle = 0;
         let isSpinning = false;
 
-        let farmState = {
-            islemler: [],
-            stok_itemler: [],
-            satis_gecmisi: [],
-            item_sayaclari: {},
-            evil_gunler: [],
-            evil_taslak_itemler: [],
-            evil_siralama_modu: "gun_artan"
-        };
+        const FARM_SERVERS_LIST = [
+            "Zero", "Destan", "Oreads", "Minark", "Dryads",
+            "Atlas", "Oracle", "Luna", "Carnac", "Zion"
+        ];
+        const ACTIVE_SERVER_STORAGE_KEY = "musaruzgar_active_farm_server_v1";
+
+        function createEmptyFarmState() {
+            return {
+                islemler: [],
+                stok_itemler: [],
+                satis_gecmisi: [],
+                item_sayaclari: {},
+                evil_gunler: [],
+                evil_taslak_itemler: [],
+                evil_siralama_modu: "gun_artan"
+            };
+        }
+
+        let currentFarmServer = localStorage.getItem(ACTIVE_SERVER_STORAGE_KEY) || "Zero";
+        if (!FARM_SERVERS_LIST.includes(currentFarmServer)) currentFarmServer = "Zero";
+
+        // Her server için ayrı veri deposu: farmServersData["Zero"] = { ... }
+        let farmServersData = {};
+        FARM_SERVERS_LIST.forEach(srv => {
+            farmServersData[srv] = createEmptyFarmState();
+        });
+        let farmServerMigrated = false;
+        let pendingLegacyMigrationData = null;
+
+        let farmState = farmServersData[currentFarmServer];
         let farmKalanGb = 0.0;
         let farmHavuzMaliyetTl = 0.0;
         let farmToplamSatisKari = 0.0;
@@ -3781,6 +3967,166 @@
             }
         }
 
+
+        function serverHasAnyData(srvName) {
+            const st = farmServersData[srvName];
+            if (!st) return false;
+            return (
+                (Array.isArray(st.islemler) && st.islemler.length > 0) ||
+                (Array.isArray(st.stok_itemler) && st.stok_itemler.length > 0) ||
+                (Array.isArray(st.satis_gecmisi) && st.satis_gecmisi.length > 0) ||
+                (Array.isArray(st.evil_gunler) && st.evil_gunler.length > 0) ||
+                (Array.isArray(st.evil_taslak_itemler) && st.evil_taslak_itemler.length > 0)
+            );
+        }
+
+        function renderFarmServerButtons() {
+            const grid = document.getElementById('farmServerButtonsGrid');
+            const badge = document.getElementById('activeFarmServerBadge');
+            if (badge) {
+                badge.innerHTML = `<i class="fa-solid fa-server"></i> AKTİF SERVER: ${escapeHtml(currentFarmServer.toUpperCase())}`;
+            }
+            if (!grid) return;
+            grid.innerHTML = FARM_SERVERS_LIST.map(srv => {
+                const isActive = srv === currentFarmServer;
+                const hasData = serverHasAnyData(srv);
+                return `
+                    <button type="button"
+                        class="mr-server-pill-btn ${isActive ? 'active' : ''} ${hasData ? 'has-data' : ''}"
+                        onclick="switchFarmServer('${srv}')"
+                        title="${srv} server verilerini aç">
+                        <span class="srv-dot"></span>
+                        <span>${escapeHtml(srv)}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function syncCurrentServerPointer() {
+            if (!farmServersData[currentFarmServer]) {
+                farmServersData[currentFarmServer] = createEmptyFarmState();
+            }
+            farmState = farmServersData[currentFarmServer];
+        }
+
+        function resetFarmTransientSelections() {
+            farmKalanGb = 0.0;
+            farmHavuzMaliyetTl = 0.0;
+            farmToplamSatisKari = 0.0;
+            farmSelectedGbIdx = null;
+            farmSelectedStokUid = null;
+            farmSelectedEvilUid = null;
+            activeModalEvilUid = null;
+            isEditingEvilModal = false;
+            farmSecimMap = {};
+        }
+
+        function switchFarmServer(srvName) {
+            if (!FARM_SERVERS_LIST.includes(srvName)) return;
+            // Mevcut server state'ini koru ve yeni servera geç
+            farmServersData[currentFarmServer] = farmState;
+            currentFarmServer = srvName;
+            try {
+                localStorage.setItem(ACTIVE_SERVER_STORAGE_KEY, currentFarmServer);
+            } catch (e) {}
+
+            syncCurrentServerPointer();
+            resetFarmTransientSelections();
+
+            const gunInput = document.getElementById('fEntryEvilGun');
+            if (gunInput) {
+                const nextGun = (farmState.evil_gunler || []).reduce((mx, g) => Math.max(mx, Number(g.gun) || 0), 0) + 1;
+                gunInput.value = String(nextGun);
+            }
+
+            renderFarmServerButtons();
+            farmHavuzuYenidenHesapla();
+            farmPazariYenidenHesapla();
+            farmEvilListeyiYenile();
+
+            const syncStatus = document.getElementById('farmSyncStatus');
+            if (syncStatus && currentMemberUser) {
+                syncStatus.innerText = `Aktif Server: ${currentFarmServer} • Otomatik kayıt aktif`;
+                syncStatus.style.color = "#34d399";
+            }
+        }
+
+        function hasLegacyRootFarmData(d) {
+            if (!d || typeof d !== 'object') return false;
+            return (
+                (Array.isArray(d.islemler) && d.islemler.length > 0) ||
+                (Array.isArray(d.stok_itemler) && d.stok_itemler.length > 0) ||
+                (Array.isArray(d.satis_gecmisi) && d.satis_gecmisi.length > 0) ||
+                (Array.isArray(d.evil_gunler) && d.evil_gunler.length > 0) ||
+                (Array.isArray(d.evil_taslak_itemler) && d.evil_taslak_itemler.length > 0)
+            );
+        }
+
+        function openServerMigrationModal(legacyData) {
+            pendingLegacyMigrationData = legacyData;
+            const summaryBox = document.getElementById('migrationDataSummaryBox');
+            const grid = document.getElementById('migrationServerButtonsGrid');
+
+            if (summaryBox) {
+                const gbCnt = (legacyData.islemler || []).length;
+                const stokCnt = (legacyData.stok_itemler || []).length;
+                const satisCnt = (legacyData.satis_gecmisi || []).length;
+                const farmGunCnt = (legacyData.evil_gunler || []).length;
+                summaryBox.innerText = `Aktarılacak Kayıtlar: ${gbCnt} GB İşlemi • ${stokCnt} Pazar Stoğu • ${satisCnt} Pazar Satışı • ${farmGunCnt} Farm Günü`;
+            }
+
+            if (grid) {
+                grid.innerHTML = FARM_SERVERS_LIST.map(srv => `
+                    <button type="button" class="mr-migration-srv-btn" onclick="confirmServerMigration('${srv}')">
+                        <i class="fa-solid fa-shield-halved"></i> ${escapeHtml(srv)}
+                    </button>
+                `).join('');
+            }
+
+            const overlay = document.getElementById('serverMigrationModalOverlay');
+            if (overlay) overlay.style.display = 'flex';
+        }
+
+        async function confirmServerMigration(targetServer) {
+            if (!FARM_SERVERS_LIST.includes(targetServer)) return;
+            const legacy = pendingLegacyMigrationData || createEmptyFarmState();
+
+            FARM_SERVERS_LIST.forEach(srv => {
+                if (!farmServersData[srv]) farmServersData[srv] = createEmptyFarmState();
+            });
+
+            farmServersData[targetServer] = {
+                islemler: Array.isArray(legacy.islemler) ? legacy.islemler : [],
+                stok_itemler: Array.isArray(legacy.stok_itemler) ? legacy.stok_itemler : [],
+                satis_gecmisi: Array.isArray(legacy.satis_gecmisi) ? legacy.satis_gecmisi : [],
+                item_sayaclari: (legacy.item_sayaclari && typeof legacy.item_sayaclari === 'object') ? legacy.item_sayaclari : {},
+                evil_gunler: Array.isArray(legacy.evil_gunler) ? legacy.evil_gunler : [],
+                evil_taslak_itemler: Array.isArray(legacy.evil_taslak_itemler) ? legacy.evil_taslak_itemler : [],
+                evil_siralama_modu: legacy.evil_siralama_modu || "gun_artan"
+            };
+
+            farmServerMigrated = true;
+            pendingLegacyMigrationData = null;
+            currentFarmServer = targetServer;
+            try {
+                localStorage.setItem(ACTIVE_SERVER_STORAGE_KEY, currentFarmServer);
+            } catch (e) {}
+
+            syncCurrentServerPointer();
+            resetFarmTransientSelections();
+
+            const overlay = document.getElementById('serverMigrationModalOverlay');
+            if (overlay) overlay.style.display = 'none';
+
+            renderFarmServerButtons();
+            farmHavuzuYenidenHesapla();
+            farmPazariYenidenHesapla();
+            farmEvilListeyiYenile();
+
+            await saveMemberFarmData(true);
+            showCustomAlert(`Tüm mevcut kayıtlarınız "${targetServer}" serverına aktarıldı! Diğer serverlar boş olarak hazırlandı.`, "AKTARIM TAMAMLANDI");
+        }
+
         window.addEventListener('DOMContentLoaded', () => {
             const tarihInput = document.getElementById('fEntryEvilTarih');
             if (tarihInput) {
@@ -3800,6 +4146,7 @@
             loadDigerPusLocal();
             writeDigerPusToInputs(digerPusState);
             renderDigerPusUI();
+            renderFarmServerButtons();
             farmHavuzuYenidenHesapla();
             farmPazariYenidenHesapla();
             farmEvilListeyiYenile();
@@ -4076,15 +4423,14 @@
                 addItemSection.style.display = 'none';
                 userEmailSpan.innerText = '';
 
-                farmState = {
-                    islemler: [],
-                    stok_itemler: [],
-                    satis_gecmisi: [],
-                    item_sayaclari: {},
-                    evil_gunler: [],
-                    evil_taslak_itemler: [],
-                    evil_siralama_modu: "gun_artan"
-                };
+                FARM_SERVERS_LIST.forEach(srv => {
+                    farmServersData[srv] = createEmptyFarmState();
+                });
+                farmServerMigrated = false;
+                pendingLegacyMigrationData = null;
+                syncCurrentServerPointer();
+                resetFarmTransientSelections();
+                renderFarmServerButtons();
                 farmHavuzuYenidenHesapla();
                 farmPazariYenidenHesapla();
                 farmEvilListeyiYenile();
@@ -4140,67 +4486,104 @@
             await loadMemberFarmData(user.uid);
         }
 
+        function normalizeServerPayload(raw) {
+            const d = (raw && typeof raw === 'object') ? raw : {};
+            return {
+                islemler: Array.isArray(d.islemler) ? d.islemler : [],
+                stok_itemler: Array.isArray(d.stok_itemler) ? d.stok_itemler : [],
+                satis_gecmisi: Array.isArray(d.satis_gecmisi) ? d.satis_gecmisi : [],
+                item_sayaclari: (d.item_sayaclari && typeof d.item_sayaclari === 'object') ? d.item_sayaclari : {},
+                evil_gunler: Array.isArray(d.evil_gunler) ? d.evil_gunler : [],
+                evil_taslak_itemler: Array.isArray(d.evil_taslak_itemler) ? d.evil_taslak_itemler : [],
+                evil_siralama_modu: d.evil_siralama_modu || "gun_artan"
+            };
+        }
+
         async function loadMemberFarmData(uid) {
             const syncStatus = document.getElementById('farmSyncStatus');
+            let shouldAskMigration = false;
+            let legacyPayload = null;
+
             try {
                 const doc = await db.collection("users").doc(uid).collection("farmNotes").doc("hesapKitap").get();
+                FARM_SERVERS_LIST.forEach(srv => {
+                    farmServersData[srv] = createEmptyFarmState();
+                });
+
                 if (doc.exists) {
                     const d = doc.data();
-                    farmState = {
-                        islemler: Array.isArray(d.islemler) ? d.islemler : [],
-                        stok_itemler: Array.isArray(d.stok_itemler) ? d.stok_itemler : [],
-                        satis_gecmisi: Array.isArray(d.satis_gecmisi) ? d.satis_gecmisi : [],
-                        item_sayaclari: (d.item_sayaclari && typeof d.item_sayaclari === 'object') ? d.item_sayaclari : {},
-                        evil_gunler: Array.isArray(d.evil_gunler) ? d.evil_gunler : [],
-                        evil_taslak_itemler: Array.isArray(d.evil_taslak_itemler) ? d.evil_taslak_itemler : [],
-                        evil_siralama_modu: d.evil_siralama_modu || "gun_artan"
-                    };
                     if (d.diger_pus && typeof d.diger_pus === 'object') {
                         digerPusState = { ...defaultDigerPusState, ...d.diger_pus };
                         saveDigerPusLocal();
                         writeDigerPusToInputs(digerPusState);
                     }
+
+                    const serversObj = (d.servers && typeof d.servers === 'object') ? d.servers : {};
+                    FARM_SERVERS_LIST.forEach(srv => {
+                        if (serversObj[srv]) {
+                            farmServersData[srv] = normalizeServerPayload(serversObj[srv]);
+                        }
+                    });
+
+                    farmServerMigrated = Boolean(d.serverMigrated);
+
+                    // Eğer henüz server seçimi yapılmamışsa ve eski kök veriler varsa 1 defa sor
+                    if (!farmServerMigrated && hasLegacyRootFarmData(d)) {
+                        shouldAskMigration = true;
+                        legacyPayload = normalizeServerPayload(d);
+                    }
                 } else {
-                    farmState = {
-                        islemler: [],
-                        stok_itemler: [],
-                        satis_gecmisi: [],
-                        item_sayaclari: {},
-                        evil_gunler: [],
-                        evil_taslak_itemler: [],
-                        evil_siralama_modu: "gun_artan"
-                    };
+                    farmServerMigrated = true;
                 }
             } catch (err) {
                 console.error("Farm notları yüklenemedi:", err);
             }
 
+            syncCurrentServerPointer();
+            resetFarmTransientSelections();
+            renderFarmServerButtons();
             farmHavuzuYenidenHesapla();
             farmPazariYenidenHesapla();
             farmEvilListeyiYenile();
+
             if (syncStatus) {
-                syncStatus.innerText = "Kayıtlı notlar yüklendi • Otomatik kayıt aktif";
+                syncStatus.innerText = `Aktif Server: ${currentFarmServer} • Kayıtlı notlar yüklendi ✓`;
                 syncStatus.style.color = "#34d399";
+            }
+
+            if (shouldAskMigration && legacyPayload) {
+                openServerMigrationModal(legacyPayload);
             }
         }
 
-        async function saveMemberFarmData() {
+        async function saveMemberFarmData(clearLegacyRoot = false) {
             if (!currentMemberUser) return;
             const syncStatus = document.getElementById('farmSyncStatus');
+            farmServersData[currentFarmServer] = farmState;
+            renderFarmServerButtons();
+
             try {
-                await db.collection("users").doc(currentMemberUser.uid).collection("farmNotes").doc("hesapKitap").set({
-                    islemler: farmState.islemler,
-                    stok_itemler: farmState.stok_itemler,
-                    satis_gecmisi: farmState.satis_gecmisi,
-                    item_sayaclari: farmState.item_sayaclari,
-                    evil_gunler: farmState.evil_gunler,
-                    evil_taslak_itemler: farmState.evil_taslak_itemler,
-                    evil_siralama_modu: farmState.evil_siralama_modu,
+                const payload = {
+                    servers: farmServersData,
+                    serverMigrated: true,
+                    lastActiveServer: currentFarmServer,
                     diger_pus: digerPusState,
                     updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-                }, { merge: true });
+                };
+
+                if (clearLegacyRoot) {
+                    payload.islemler = firebase.firestore.FieldValue.delete();
+                    payload.stok_itemler = firebase.firestore.FieldValue.delete();
+                    payload.satis_gecmisi = firebase.firestore.FieldValue.delete();
+                    payload.item_sayaclari = firebase.firestore.FieldValue.delete();
+                    payload.evil_gunler = firebase.firestore.FieldValue.delete();
+                    payload.evil_taslak_itemler = firebase.firestore.FieldValue.delete();
+                }
+
+                await db.collection("users").doc(currentMemberUser.uid).collection("farmNotes").doc("hesapKitap").set(payload, { merge: true });
+                farmServerMigrated = true;
                 if (syncStatus) {
-                    syncStatus.innerText = "Hesabınıza otomatik kaydedildi ✓";
+                    syncStatus.innerText = `${currentFarmServer} serverına otomatik kaydedildi ✓`;
                     syncStatus.style.color = "#34d399";
                 }
             } catch (err) {
@@ -5978,8 +6361,7 @@
                 card.className = "eq-card-container";
                 const innerId = `eq_inner_${eq.id}`;
 
-                const specsLines = String(eq.specs || "").split('
-').filter(l => l.trim());
+                const specsLines = String(eq.specs || "").split('\n').filter(l => l.trim());
                 const specsHtml = specsLines.map(line => {
                     const idx = line.indexOf(':');
                     if (idx > -1) {
@@ -6233,8 +6615,7 @@ ${text}`);
 
         function loadManualComments() {
             const lines = document.getElementById('manualCommentsText').value
-                .split('
-')
+                .split('\n')
                 .map(l => l.trim())
                 .filter(Boolean);
             if (!lines.length) {
