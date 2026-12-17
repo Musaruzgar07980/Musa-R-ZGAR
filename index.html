@@ -2141,136 +2141,6 @@
             border-color: #ffe89e;
         }
 
-    
-        /* GÖSTERİŞLİ SERVER SEÇİCİ BAR */
-        .mr-server-selector-panel {
-            background: linear-gradient(135deg, rgba(38, 24, 10, 0.96) 0%, rgba(16, 18, 26, 0.98) 50%, rgba(34, 21, 9, 0.96) 100%);
-            border: 1.5px solid var(--gold-primary);
-            border-radius: 14px;
-            padding: 12px 16px;
-            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 236, 168, 0.35), 0 0 16px rgba(243, 195, 68, 0.22);
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-        .mr-server-selector-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-        .mr-server-selector-title {
-            font-family: 'Cinzel', serif;
-            font-size: 0.95rem;
-            font-weight: 900;
-            color: #fff3c4;
-            letter-spacing: 1px;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            text-shadow: 0 0 10px rgba(243, 195, 68, 0.45);
-        }
-        .mr-active-server-badge {
-            background: linear-gradient(180deg, #f5d77f 0%, #d49f17 100%);
-            color: #160e02;
-            font-family: 'Cinzel', serif;
-            font-weight: 900;
-            font-size: 0.82rem;
-            padding: 4px 12px;
-            border-radius: 999px;
-            border: 1px solid #fff3c4;
-            box-shadow: 0 0 12px rgba(243, 195, 68, 0.5);
-            letter-spacing: 0.8px;
-        }
-        .mr-server-pills-grid {
-            display: grid;
-            grid-template-columns: repeat(10, minmax(0, 1fr));
-            gap: 7px;
-        }
-        @media (max-width: 1100px) {
-            .mr-server-pills-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-        }
-        @media (max-width: 560px) {
-            .mr-server-pills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-        }
-        .mr-server-pill-btn {
-            position: relative;
-            background: linear-gradient(180deg, rgba(26, 31, 44, 0.95) 0%, rgba(14, 17, 25, 0.98) 100%);
-            border: 1px solid rgba(212, 159, 23, 0.45);
-            border-radius: 9px;
-            padding: 8px 6px;
-            color: #e2e8f0;
-            font-family: 'Cinzel', serif;
-            font-weight: 800;
-            font-size: 0.82rem;
-            letter-spacing: 0.6px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 5px;
-            transition: all 0.2s ease;
-            overflow: hidden;
-        }
-        .mr-server-pill-btn:hover {
-            border-color: var(--gold-primary);
-            color: #fff;
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(243, 195, 68, 0.25);
-        }
-        .mr-server-pill-btn.active {
-            background: linear-gradient(180deg, #f5d77f 0%, #d49f17 60%, #996e06 100%);
-            border-color: #fff3c4;
-            color: #160e02;
-            box-shadow: 0 0 18px rgba(243, 195, 68, 0.55), inset 0 1px 0 rgba(255,255,255,0.65);
-            transform: translateY(-2px);
-        }
-        .mr-server-pill-btn .srv-dot {
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background: #25d366;
-            box-shadow: 0 0 6px #25d366;
-            display: none;
-        }
-        .mr-server-pill-btn.has-data .srv-dot {
-            display: inline-block;
-        }
-        .mr-server-pill-btn.active .srv-dot {
-            background: #160e02;
-            box-shadow: none;
-        }
-        .mr-migration-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 8px;
-            margin-top: 4px;
-        }
-        .mr-migration-srv-btn {
-            background: linear-gradient(180deg, rgba(28, 34, 48, 0.96) 0%, rgba(16, 20, 30, 0.98) 100%);
-            border: 1.5px solid rgba(212, 159, 23, 0.55);
-            border-radius: 10px;
-            padding: 11px 12px;
-            color: #fff3c4;
-            font-family: 'Cinzel', serif;
-            font-weight: 800;
-            font-size: 0.92rem;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            transition: all 0.2s ease;
-        }
-        .mr-migration-srv-btn:hover {
-            background: linear-gradient(180deg, #f5d77f 0%, #d49f17 100%);
-            color: #160e02;
-            border-color: #fff3c4;
-            transform: translateY(-2px);
-            box-shadow: 0 0 16px rgba(243, 195, 68, 0.45);
-        }
-
     </style>
 </head>
 <body>
@@ -2663,23 +2533,6 @@
             </div>
 
             <div class="farm-kitap-wrapper">
-                <!-- GÖSTERİŞLİ SERVER SEÇİM ALANI -->
-                <div class="mr-server-selector-panel" id="farmServerSelectorPanel">
-                    <div class="mr-server-selector-header">
-                        <div class="mr-server-selector-title">
-                            <i class="fa-solid fa-crown" style="color:var(--gold-primary);"></i>
-                            SERVER SEÇİMİ (HER SERVER AYRI VERİTABANI)
-                        </div>
-                        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                            <span style="font-size:0.76rem; color:#94a3b8;">● Yeşil nokta: Kayıtlı veri var</span>
-                            <span class="mr-active-server-badge" id="activeFarmServerBadge">
-                                <i class="fa-solid fa-server"></i> AKTİF SERVER: ZERO
-                            </span>
-                        </div>
-                    </div>
-                    <div class="mr-server-pills-grid" id="farmServerButtonsGrid"></div>
-                </div>
-
                 <div class="farm-kitap-topbar">
                     <div>
                         <div style="font-family:'Cinzel',serif; color:var(--gold-primary); font-weight:800; font-size:1rem;">
@@ -3651,24 +3504,6 @@
         </div>
     </div>
 
-        <!-- MEVCUT VERİLERİ SERVERA AKTARMA MODALI (TEK SEFERLİK) -->
-    <div id="serverMigrationModalOverlay" class="custom-modal-overlay" style="z-index: 100001;">
-        <div class="custom-modal-box" style="max-width: 520px; border-width: 2.5px;">
-            <div class="custom-modal-title" style="font-size: 1.2rem;">
-                <i class="fa-solid fa-server" style="color: var(--gold-primary);"></i> VERİLERİNİZ HANGİ SERVERA AKTARILSIN?
-            </div>
-            <div class="custom-modal-msg" style="font-size: 0.92rem; color: #e2e8f0;">
-                Hesabınızda daha önce kaydedilmiş <b style="color:var(--gold-primary);">GB Havuzu, Pazar Raporu ve Farm Raporu</b> verileri bulundu.<br>
-                Çoklu server sistemine geçildiği için mevcut verilerinizin hangi server altına aktarılacağını <b>1 defaya mahsus</b> seçin:
-            </div>
-            <div id="migrationDataSummaryBox" style="background: rgba(10, 14, 22, 0.9); border: 1px solid rgba(243, 195, 68, 0.4); border-radius: 10px; padding: 9px 12px; font-size: 0.82rem; color: #34d399; font-weight: 700;"></div>
-            <div class="mr-migration-grid" id="migrationServerButtonsGrid"></div>
-            <div style="font-size: 0.76rem; color: #94a3b8; margin-top: 2px;">
-                Seçtiğiniz servera tüm eski kayıtlarınız aktarılır ve diğer serverlar temiz bir sayfayla açılır.
-            </div>
-        </div>
-    </div>
-
     <div id="customAlertOverlay" class="custom-modal-overlay">
         <div class="custom-modal-box">
             <div class="custom-modal-title" id="customAlertTitle"><i class="fa-solid fa-circle-info"></i> BİLGİLENDİRME</div>
@@ -3726,36 +3561,15 @@
         let currentAngle = 0;
         let isSpinning = false;
 
-        const FARM_SERVERS_LIST = [
-            "Zero", "Destan", "Oreads", "Minark", "Dryads",
-            "Atlas", "Oracle", "Luna", "Carnac", "Zion"
-        ];
-        const ACTIVE_SERVER_STORAGE_KEY = "musaruzgar_active_farm_server_v1";
-
-        function createEmptyFarmState() {
-            return {
-                islemler: [],
-                stok_itemler: [],
-                satis_gecmisi: [],
-                item_sayaclari: {},
-                evil_gunler: [],
-                evil_taslak_itemler: [],
-                evil_siralama_modu: "gun_artan"
-            };
-        }
-
-        let currentFarmServer = localStorage.getItem(ACTIVE_SERVER_STORAGE_KEY) || "Zero";
-        if (!FARM_SERVERS_LIST.includes(currentFarmServer)) currentFarmServer = "Zero";
-
-        // Her server için ayrı veri deposu: farmServersData["Zero"] = { ... }
-        let farmServersData = {};
-        FARM_SERVERS_LIST.forEach(srv => {
-            farmServersData[srv] = createEmptyFarmState();
-        });
-        let farmServerMigrated = false;
-        let pendingLegacyMigrationData = null;
-
-        let farmState = farmServersData[currentFarmServer];
+        let farmState = {
+            islemler: [],
+            stok_itemler: [],
+            satis_gecmisi: [],
+            item_sayaclari: {},
+            evil_gunler: [],
+            evil_taslak_itemler: [],
+            evil_siralama_modu: "gun_artan"
+        };
         let farmKalanGb = 0.0;
         let farmHavuzMaliyetTl = 0.0;
         let farmToplamSatisKari = 0.0;
@@ -3967,166 +3781,6 @@
             }
         }
 
-
-        function serverHasAnyData(srvName) {
-            const st = farmServersData[srvName];
-            if (!st) return false;
-            return (
-                (Array.isArray(st.islemler) && st.islemler.length > 0) ||
-                (Array.isArray(st.stok_itemler) && st.stok_itemler.length > 0) ||
-                (Array.isArray(st.satis_gecmisi) && st.satis_gecmisi.length > 0) ||
-                (Array.isArray(st.evil_gunler) && st.evil_gunler.length > 0) ||
-                (Array.isArray(st.evil_taslak_itemler) && st.evil_taslak_itemler.length > 0)
-            );
-        }
-
-        function renderFarmServerButtons() {
-            const grid = document.getElementById('farmServerButtonsGrid');
-            const badge = document.getElementById('activeFarmServerBadge');
-            if (badge) {
-                badge.innerHTML = `<i class="fa-solid fa-server"></i> AKTİF SERVER: ${escapeHtml(currentFarmServer.toUpperCase())}`;
-            }
-            if (!grid) return;
-            grid.innerHTML = FARM_SERVERS_LIST.map(srv => {
-                const isActive = srv === currentFarmServer;
-                const hasData = serverHasAnyData(srv);
-                return `
-                    <button type="button"
-                        class="mr-server-pill-btn ${isActive ? 'active' : ''} ${hasData ? 'has-data' : ''}"
-                        onclick="switchFarmServer('${srv}')"
-                        title="${srv} server verilerini aç">
-                        <span class="srv-dot"></span>
-                        <span>${escapeHtml(srv)}</span>
-                    </button>
-                `;
-            }).join('');
-        }
-
-        function syncCurrentServerPointer() {
-            if (!farmServersData[currentFarmServer]) {
-                farmServersData[currentFarmServer] = createEmptyFarmState();
-            }
-            farmState = farmServersData[currentFarmServer];
-        }
-
-        function resetFarmTransientSelections() {
-            farmKalanGb = 0.0;
-            farmHavuzMaliyetTl = 0.0;
-            farmToplamSatisKari = 0.0;
-            farmSelectedGbIdx = null;
-            farmSelectedStokUid = null;
-            farmSelectedEvilUid = null;
-            activeModalEvilUid = null;
-            isEditingEvilModal = false;
-            farmSecimMap = {};
-        }
-
-        function switchFarmServer(srvName) {
-            if (!FARM_SERVERS_LIST.includes(srvName)) return;
-            // Mevcut server state'ini koru ve yeni servera geç
-            farmServersData[currentFarmServer] = farmState;
-            currentFarmServer = srvName;
-            try {
-                localStorage.setItem(ACTIVE_SERVER_STORAGE_KEY, currentFarmServer);
-            } catch (e) {}
-
-            syncCurrentServerPointer();
-            resetFarmTransientSelections();
-
-            const gunInput = document.getElementById('fEntryEvilGun');
-            if (gunInput) {
-                const nextGun = (farmState.evil_gunler || []).reduce((mx, g) => Math.max(mx, Number(g.gun) || 0), 0) + 1;
-                gunInput.value = String(nextGun);
-            }
-
-            renderFarmServerButtons();
-            farmHavuzuYenidenHesapla();
-            farmPazariYenidenHesapla();
-            farmEvilListeyiYenile();
-
-            const syncStatus = document.getElementById('farmSyncStatus');
-            if (syncStatus && currentMemberUser) {
-                syncStatus.innerText = `Aktif Server: ${currentFarmServer} • Otomatik kayıt aktif`;
-                syncStatus.style.color = "#34d399";
-            }
-        }
-
-        function hasLegacyRootFarmData(d) {
-            if (!d || typeof d !== 'object') return false;
-            return (
-                (Array.isArray(d.islemler) && d.islemler.length > 0) ||
-                (Array.isArray(d.stok_itemler) && d.stok_itemler.length > 0) ||
-                (Array.isArray(d.satis_gecmisi) && d.satis_gecmisi.length > 0) ||
-                (Array.isArray(d.evil_gunler) && d.evil_gunler.length > 0) ||
-                (Array.isArray(d.evil_taslak_itemler) && d.evil_taslak_itemler.length > 0)
-            );
-        }
-
-        function openServerMigrationModal(legacyData) {
-            pendingLegacyMigrationData = legacyData;
-            const summaryBox = document.getElementById('migrationDataSummaryBox');
-            const grid = document.getElementById('migrationServerButtonsGrid');
-
-            if (summaryBox) {
-                const gbCnt = (legacyData.islemler || []).length;
-                const stokCnt = (legacyData.stok_itemler || []).length;
-                const satisCnt = (legacyData.satis_gecmisi || []).length;
-                const farmGunCnt = (legacyData.evil_gunler || []).length;
-                summaryBox.innerText = `Aktarılacak Kayıtlar: ${gbCnt} GB İşlemi • ${stokCnt} Pazar Stoğu • ${satisCnt} Pazar Satışı • ${farmGunCnt} Farm Günü`;
-            }
-
-            if (grid) {
-                grid.innerHTML = FARM_SERVERS_LIST.map(srv => `
-                    <button type="button" class="mr-migration-srv-btn" onclick="confirmServerMigration('${srv}')">
-                        <i class="fa-solid fa-shield-halved"></i> ${escapeHtml(srv)}
-                    </button>
-                `).join('');
-            }
-
-            const overlay = document.getElementById('serverMigrationModalOverlay');
-            if (overlay) overlay.style.display = 'flex';
-        }
-
-        async function confirmServerMigration(targetServer) {
-            if (!FARM_SERVERS_LIST.includes(targetServer)) return;
-            const legacy = pendingLegacyMigrationData || createEmptyFarmState();
-
-            FARM_SERVERS_LIST.forEach(srv => {
-                if (!farmServersData[srv]) farmServersData[srv] = createEmptyFarmState();
-            });
-
-            farmServersData[targetServer] = {
-                islemler: Array.isArray(legacy.islemler) ? legacy.islemler : [],
-                stok_itemler: Array.isArray(legacy.stok_itemler) ? legacy.stok_itemler : [],
-                satis_gecmisi: Array.isArray(legacy.satis_gecmisi) ? legacy.satis_gecmisi : [],
-                item_sayaclari: (legacy.item_sayaclari && typeof legacy.item_sayaclari === 'object') ? legacy.item_sayaclari : {},
-                evil_gunler: Array.isArray(legacy.evil_gunler) ? legacy.evil_gunler : [],
-                evil_taslak_itemler: Array.isArray(legacy.evil_taslak_itemler) ? legacy.evil_taslak_itemler : [],
-                evil_siralama_modu: legacy.evil_siralama_modu || "gun_artan"
-            };
-
-            farmServerMigrated = true;
-            pendingLegacyMigrationData = null;
-            currentFarmServer = targetServer;
-            try {
-                localStorage.setItem(ACTIVE_SERVER_STORAGE_KEY, currentFarmServer);
-            } catch (e) {}
-
-            syncCurrentServerPointer();
-            resetFarmTransientSelections();
-
-            const overlay = document.getElementById('serverMigrationModalOverlay');
-            if (overlay) overlay.style.display = 'none';
-
-            renderFarmServerButtons();
-            farmHavuzuYenidenHesapla();
-            farmPazariYenidenHesapla();
-            farmEvilListeyiYenile();
-
-            await saveMemberFarmData(true);
-            showCustomAlert(`Tüm mevcut kayıtlarınız "${targetServer}" serverına aktarıldı! Diğer serverlar boş olarak hazırlandı.`, "AKTARIM TAMAMLANDI");
-        }
-
         window.addEventListener('DOMContentLoaded', () => {
             const tarihInput = document.getElementById('fEntryEvilTarih');
             if (tarihInput) {
@@ -4146,7 +3800,6 @@
             loadDigerPusLocal();
             writeDigerPusToInputs(digerPusState);
             renderDigerPusUI();
-            renderFarmServerButtons();
             farmHavuzuYenidenHesapla();
             farmPazariYenidenHesapla();
             farmEvilListeyiYenile();
@@ -4423,14 +4076,15 @@
                 addItemSection.style.display = 'none';
                 userEmailSpan.innerText = '';
 
-                FARM_SERVERS_LIST.forEach(srv => {
-                    farmServersData[srv] = createEmptyFarmState();
-                });
-                farmServerMigrated = false;
-                pendingLegacyMigrationData = null;
-                syncCurrentServerPointer();
-                resetFarmTransientSelections();
-                renderFarmServerButtons();
+                farmState = {
+                    islemler: [],
+                    stok_itemler: [],
+                    satis_gecmisi: [],
+                    item_sayaclari: {},
+                    evil_gunler: [],
+                    evil_taslak_itemler: [],
+                    evil_siralama_modu: "gun_artan"
+                };
                 farmHavuzuYenidenHesapla();
                 farmPazariYenidenHesapla();
                 farmEvilListeyiYenile();
@@ -4486,104 +4140,67 @@
             await loadMemberFarmData(user.uid);
         }
 
-        function normalizeServerPayload(raw) {
-            const d = (raw && typeof raw === 'object') ? raw : {};
-            return {
-                islemler: Array.isArray(d.islemler) ? d.islemler : [],
-                stok_itemler: Array.isArray(d.stok_itemler) ? d.stok_itemler : [],
-                satis_gecmisi: Array.isArray(d.satis_gecmisi) ? d.satis_gecmisi : [],
-                item_sayaclari: (d.item_sayaclari && typeof d.item_sayaclari === 'object') ? d.item_sayaclari : {},
-                evil_gunler: Array.isArray(d.evil_gunler) ? d.evil_gunler : [],
-                evil_taslak_itemler: Array.isArray(d.evil_taslak_itemler) ? d.evil_taslak_itemler : [],
-                evil_siralama_modu: d.evil_siralama_modu || "gun_artan"
-            };
-        }
-
         async function loadMemberFarmData(uid) {
             const syncStatus = document.getElementById('farmSyncStatus');
-            let shouldAskMigration = false;
-            let legacyPayload = null;
-
             try {
                 const doc = await db.collection("users").doc(uid).collection("farmNotes").doc("hesapKitap").get();
-                FARM_SERVERS_LIST.forEach(srv => {
-                    farmServersData[srv] = createEmptyFarmState();
-                });
-
                 if (doc.exists) {
                     const d = doc.data();
+                    farmState = {
+                        islemler: Array.isArray(d.islemler) ? d.islemler : [],
+                        stok_itemler: Array.isArray(d.stok_itemler) ? d.stok_itemler : [],
+                        satis_gecmisi: Array.isArray(d.satis_gecmisi) ? d.satis_gecmisi : [],
+                        item_sayaclari: (d.item_sayaclari && typeof d.item_sayaclari === 'object') ? d.item_sayaclari : {},
+                        evil_gunler: Array.isArray(d.evil_gunler) ? d.evil_gunler : [],
+                        evil_taslak_itemler: Array.isArray(d.evil_taslak_itemler) ? d.evil_taslak_itemler : [],
+                        evil_siralama_modu: d.evil_siralama_modu || "gun_artan"
+                    };
                     if (d.diger_pus && typeof d.diger_pus === 'object') {
                         digerPusState = { ...defaultDigerPusState, ...d.diger_pus };
                         saveDigerPusLocal();
                         writeDigerPusToInputs(digerPusState);
                     }
-
-                    const serversObj = (d.servers && typeof d.servers === 'object') ? d.servers : {};
-                    FARM_SERVERS_LIST.forEach(srv => {
-                        if (serversObj[srv]) {
-                            farmServersData[srv] = normalizeServerPayload(serversObj[srv]);
-                        }
-                    });
-
-                    farmServerMigrated = Boolean(d.serverMigrated);
-
-                    // Eğer henüz server seçimi yapılmamışsa ve eski kök veriler varsa 1 defa sor
-                    if (!farmServerMigrated && hasLegacyRootFarmData(d)) {
-                        shouldAskMigration = true;
-                        legacyPayload = normalizeServerPayload(d);
-                    }
                 } else {
-                    farmServerMigrated = true;
+                    farmState = {
+                        islemler: [],
+                        stok_itemler: [],
+                        satis_gecmisi: [],
+                        item_sayaclari: {},
+                        evil_gunler: [],
+                        evil_taslak_itemler: [],
+                        evil_siralama_modu: "gun_artan"
+                    };
                 }
             } catch (err) {
                 console.error("Farm notları yüklenemedi:", err);
             }
 
-            syncCurrentServerPointer();
-            resetFarmTransientSelections();
-            renderFarmServerButtons();
             farmHavuzuYenidenHesapla();
             farmPazariYenidenHesapla();
             farmEvilListeyiYenile();
-
             if (syncStatus) {
-                syncStatus.innerText = `Aktif Server: ${currentFarmServer} • Kayıtlı notlar yüklendi ✓`;
+                syncStatus.innerText = "Kayıtlı notlar yüklendi • Otomatik kayıt aktif";
                 syncStatus.style.color = "#34d399";
-            }
-
-            if (shouldAskMigration && legacyPayload) {
-                openServerMigrationModal(legacyPayload);
             }
         }
 
-        async function saveMemberFarmData(clearLegacyRoot = false) {
+        async function saveMemberFarmData() {
             if (!currentMemberUser) return;
             const syncStatus = document.getElementById('farmSyncStatus');
-            farmServersData[currentFarmServer] = farmState;
-            renderFarmServerButtons();
-
             try {
-                const payload = {
-                    servers: farmServersData,
-                    serverMigrated: true,
-                    lastActiveServer: currentFarmServer,
+                await db.collection("users").doc(currentMemberUser.uid).collection("farmNotes").doc("hesapKitap").set({
+                    islemler: farmState.islemler,
+                    stok_itemler: farmState.stok_itemler,
+                    satis_gecmisi: farmState.satis_gecmisi,
+                    item_sayaclari: farmState.item_sayaclari,
+                    evil_gunler: farmState.evil_gunler,
+                    evil_taslak_itemler: farmState.evil_taslak_itemler,
+                    evil_siralama_modu: farmState.evil_siralama_modu,
                     diger_pus: digerPusState,
                     updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-                };
-
-                if (clearLegacyRoot) {
-                    payload.islemler = firebase.firestore.FieldValue.delete();
-                    payload.stok_itemler = firebase.firestore.FieldValue.delete();
-                    payload.satis_gecmisi = firebase.firestore.FieldValue.delete();
-                    payload.item_sayaclari = firebase.firestore.FieldValue.delete();
-                    payload.evil_gunler = firebase.firestore.FieldValue.delete();
-                    payload.evil_taslak_itemler = firebase.firestore.FieldValue.delete();
-                }
-
-                await db.collection("users").doc(currentMemberUser.uid).collection("farmNotes").doc("hesapKitap").set(payload, { merge: true });
-                farmServerMigrated = true;
+                }, { merge: true });
                 if (syncStatus) {
-                    syncStatus.innerText = `${currentFarmServer} serverına otomatik kaydedildi ✓`;
+                    syncStatus.innerText = "Hesabınıza otomatik kaydedildi ✓";
                     syncStatus.style.color = "#34d399";
                 }
             } catch (err) {
@@ -6548,8 +6165,7 @@
                 showCustomAlert("Lütfen sipariş vermek istediğiniz itemleri yazın veya listeden ekleyin.", "UYARI");
                 return;
             }
-            const msg = encodeURIComponent(`Merhaba, şu itemler için teklif / sipariş oluşturmak istiyorum:
-${text}`);
+            const msg = encodeURIComponent(`Merhaba, şu itemler için teklif / sipariş oluşturmak istiyorum:\n${text}`);
             window.open(`https://wa.me/905393112169?text=${msg}`, '_blank', 'noopener');
         }
 
@@ -6799,51 +6415,204 @@ ${text}`);
 
             // GitHub reposundaki tum item ikonlari (uzantilariyla birlikte)
             const KO_GITHUB_ICON_FILES = [
-                "Abyss Gem.png", "Abyss Blessing.png", "Amulet of Curse.png", "Amulet of Dexterity.png",
-                "Amulet of Goddes.png", "Amulet of Health.png", "Amulet of Intelligence.png", "Amulet of Magic Power.png",
-                "Amulet of Strength.png", "Ararat.png", "Ararat's Bow.png", "Ararat's Crossbow.png",
-                "Ararat's Dagger.png", "Ararat's Greatsword.png", "Ararat's Mace.png", "Ararat's Shield.png",
-                "Ararat's Spear.png", "Ararat's Staff.png", "Ararat's Sword.png", "Ararat's Tomahawk.png",
-                "Ararat's War Hammer.png", "Avedon.png", "Baal.png", "Blessed Upgrade Scroll.png",
-                "Blessed Upgrade Scroll.jpg", "Buz.png", "Chitin Shield.png", "Cleric Earring.png",
-                "Cockatrice Egg.png", "Crystal.png", "Dark Knight Crossbow.png", "Dark Knight Dagger.png",
-                "Dark Knight Greatsword.png", "Dark Knight Jamadar.png", "Dark Knight Mace.png", "Dark Knight Shield.png",
-                "Dark Knight Spear.png", "Dark Knight Staff.png", "Dark Knight Sword.png", "Dark Knight Tomahawk.png",
-                "Dark Knight War Hammer.png", "Dark Vane.png", "Deep Scar.png", "Dexterity Earring.png",
-                "Diamond Ring.png", "Dragon Box.png", "Dragon Scale.png", "Dread Shield.png",
-                "Dual Horn Crossbow.png", "Eagle's Eye.png", "Electrocution.png", "Elixir Staff.png",
-                "Emblem.png", "Enion Bow.png", "Faun.png", "Feather of Harpy Queen.png",
-                "Fire.png", "Flint.png", "Fragment of Avarice.png", "Fragment of Envy.png",
-                "Fragment of Gluttony.png", "Fragment of Greed.png", "Fragment of Lechery.png", "Fragment of Pride.png",
-                "Fragment of Sloth.png", "Foverin.png", "Garuda.png", "Gavolt.png",
-                "Gem of Contribution.png", "Gem of Defense.png", "Gem of Experience.png", "Gem of Friendship.png",
-                "Gem of Glory.png", "Gem of Life.png", "Gem of Sorrow.png", "Gem of Viciousness.png",
-                "Gem of Wealth.png", "Giga Hammer.png", "Glacier Ergo.png", "Glave.png",
-                "Goldbar.png", "Gordions Wooden Shield.png", "Hanguk Sword.png", "Hell Blood.png",
-                "Hell Breaker.png", "Hercules Helmet.png", "Hercules Pauldron.png", "Hero's Valor.png",
-                "Holy Animor.png", "Ifrit's Scroll.png", "Illusion.png", "Imir Ring.png",
-                "Intelligence Earring.png", "Iron Belt.png", "Iron Impact.png", "Iron Necklace.png",
-                "Krowaz Helmet.png", "Krowaz Pauldron.png", "Krowaz Trousers.png", "Krowaz Gauntlets.png",
-                "Krowaz Boots.png", "Lobo Hammer.png", "Lobo Pendant.png", "Lobo Staff.png",
-                "Lydian.png", "Lycaon Hammer.png", "Lycaon Pendant.png", "Lycaon Staff.png",
-                "Magic Bag.png", "Magic Power Earring.png", "Magic Shield Potion.png", "Magical Stone.png",
-                "Mino.png", "Mirage Dagger.png", "Mirage Sword.png", "Moonlight.png",
-                "Nebula.png", "Opal Earring.png", "Pathos Gloves.png", "Platinum Earring.png",
-                "Potion of Soul.png", "Power of Lion.png", "Priest Pendant.png", "Quest Bow.png",
-                "Quest Dagger.png", "Quest Greatsword.png", "Quest Mace.png", "Quest Shield.png",
-                "Quest Spear.png", "Quest Staff.png", "Quest Sword.png", "Quest Tomahawk.png",
-                "Quest War Hammer.png", "Raptor.png", "Ring of Courage.png", "Ring of Felankor.png",
-                "Ring of Life.png", "Ring of Magic.png", "Ring of Poison.png", "Ring of the Felankor.png",
-                "Ring of Wizardry.png", "Roc.png", "Rol.png", "Ruby Earring.png",
-                "Ruler of the Legend.png", "Sapphire Earring.png", "Scorpion Shield.png", "Shard.png",
-                "Sherion.png", "Silver Bar.png", "Ske Belt.png", "Skeleton Belt.png",
-                "Ske.png", "Smite Hammer.png", "Socket.png", "Spirit of Raven.png",
-                "Strength Earring.png", "Süd.png", "Tail of Lesath.png", "Tail of Shaula.png",
-                "Totamic Spear.png", "Trina's Piece.png", "Undying.png", "Unholy Armor.png",
-                "Valkyrie Helmet.png", "Valkyrie Pauldron.png", "War Tattoo.png", "Warrior Pendant.png",
-                "Windforce.png", "Wirinom.png", "Wizard Staff.png", "Wreath of Erenion.png",
-                "Yellow Gem.png", "Blue Gem.png", "Green Gem.png", "Black Gem.png",
-                "Red Gem.png", "Silly Gem.png"
+                "A lump of Destroyer's Spirit stone from Dragon Tribe.png", "Abyss Gem.png", "Abyss Jamadar.png", "Accessory box.png",
+                "Adaga (selfname).png", "Agate Earring.png", "Agate Ring.png", "Ahgada.png",
+                "Akara's Agate Earrings.png", "Akara's Agility Necklace.png", "Akara's Black Dragon Necklace.png", "Akara's Cockatrice Earrings.png",
+                "Akara's Crystal Belt.png", "Akara's Crystal Earrings.png", "Akara's Elemental Pendant.png", "Akara's Elf Belt.png",
+                "Akara's Elf Metal Earrings.png", "Akara's Flame Ring.png", "Akara's Hero's Valor.png", "Akara's Imir Ring.png",
+                "Akara's Iron Belt.png", "Akara's Iron Necklace.png", "Akara's Legionnaire Band.png", "Akara's Lich King's Earring.png",
+                "Akara's Lillime Earrings.png", "Akara's Mage Earrings.png", "Akara's Minotaur Earrings.png", "Akara's Opal Earrings.png",
+                "Akara's Platinum Earrings.png", "Akara's Priest Earrings.png", "Akara's Ring of Courage.png", "Akara's Ring of Life.png",
+                "Akara's Rogue Earrings.png", "Akara's Secret Silver Earrings.png", "Akara's Shio Tears.png", "Akara's Silver Earrings.png",
+                "Akara's Skeleton Belt.png", "Akara's Strength Necklace.png", "Akara's String of Skulls.png", "Akara's Warrior Earrings.png",
+                "Akara's White Silver Earrings.png", "Alkeradeua's Essence.png", "Amulet of Curse.png", "Amulet of Dexterity.png",
+                "Amulet of Goddess.png", "Amulet of Health.png", "Amulet of Intelligence.png", "Amulet of Magic Power.png",
+                "Amulet of Strength.png", "Ancient Dragon Tribe Spiritual Wizard's Blessed Stone.png", "Ancient Dragon Tribe Swordsman's Blessed Stone.png", "Ancient Dragon Tribe Therapist's Blessed Stone.png",
+                "Antalya Ring.png", "Ararat Belt.png", "Ararat Ring.png", "Ararat's Pendant.png",
+                "Ascalon.png", "Assassin Earring.png", "Assassin Ring.png", "Azagai.png",
+                "Baal.png", "Bamboo Bow.png", "Belt of Curse.png", "Belt of Dexterity.png",
+                "Belt of Harpy.png", "Belt of Intelligence.png", "Belt of Life.png", "Belt of Quickness.png",
+                "Belt of Strength.png", "Bipennis.png", "Black Dragon Necklace.png", "Black Gem.png",
+                "Black Treasure Chest.png", "Blade Axe.png", "Blessed-Enchant-Scroll.png", "Blessed-Upgrade-Scroll.png",
+                "Bloody Bow.png", "Bloody Mace.png", "Bloody Shield.png", "Bloody Sword.png",
+                "Bloody dagger.png", "Bloody two-hand Sword.png", "Blue Dragon Necklace.png", "Blue Gem.png",
+                "Blue Treasure Chest.png", "Body Belt.png", "Bone Breaker.png", "Book of wisdom (Ice).png",
+                "Boots of Trial.png", "Broken Maul of Grave Reaper.png", "Bronze Belt.png", "Bronze Earring.png",
+                "Buju (selfname).png", "Buju.png", "Candy Cane Belt.png", "Castellan's teachings.png",
+                "Celestial Dragon Halberd.png", "Chaos Crystal.png", "Chaotic Staff.png", "Chitin Armor Pads.png",
+                "Chitin Armor Pauldron.png", "Chitin Boots.png", "Chitin Bow.png", "Chitin Gauntlets.png",
+                "Chitin Helmet.png", "Chitin Shell Boots.png", "Chitin Shell Gauntlets.png", "Chitin Shell Helmet.png",
+                "Chitin Shell Pads.png", "Chitin Shell Pauldron.png", "Christmas Cross.png", "Clarence's Training Bow.png",
+                "Cleaver Axe.png", "Cleric Earring.png", "Cleric Pendant.png", "Cockatrice's Earrings.png",
+                "Colmicola's Essence.png", "Complete Boots.png", "Complete Glove.png", "Complete Helmet.png",
+                "Complete Pants.png", "Complete Robe.png", "Crimson Boots.png", "Crimson Gloves.png",
+                "Crimson Helmet.png", "Crimson Pants.png", "Crimson Robe.png", "Crystal Belt.png",
+                "Crystal Earring.png", "Crystal Necklace.png", "Crystal Ring.png", "Cut Snake Tail.png",
+                "Dark Fragment of Envy.png", "Dark Fragment of Gluttony.png", "Dark Fragment of Greed.png", "Dark Fragment of Lust.png",
+                "Dark Fragment of Pride.png", "Dark Fragment of Sloth.png", "Dark Fragment of Wrath.png", "Dark Knight Axe.png",
+                "Dark Knight Dagger.png", "Dark Knight Jamadar.png", "Dark Knight Shield.png", "Dark Vane.png",
+                "Dead Priest Ashes.png", "Deep Scar.png", "Determined decision.png", "Diamond Ring.png",
+                "Dinged Orc Tribe Shield.png", "Double Axe.png", "Double Dragon Claw Jamadar.png", "Double Possession.png",
+                "Dragon Horn Shield.png", "Dragon Scale Armor Pants.png", "Dragon Scale Armor Top.png", "Dragon Scale Boots.png",
+                "Dragon Scale Gauntlet.png", "Dragon Scale Helmet.png", "Draki Legion Mage Coat.png", "Draki Legion Mage Crown.png",
+                "Draki Legion Mage Gloves.png", "Draki Legion Mage Leggings.png", "Draki Legion Mage Shoes.png", "Draki Legion Priest Coat.png",
+                "Draki Legion Priest Crown.png", "Draki Legion Priest Gloves.png", "Draki Legion Priest Leggings.png", "Draki Legion Priest Shoes.png",
+                "Draki Legion Rogue Boots.png", "Draki Legion Rogue Gauntlets.png", "Draki Legion Rogue Helm.png", "Draki Legion Rogue Pads.png",
+                "Draki Legion Rogue Pauldrons.png", "Draki Legion Warrior Boots.png", "Draki Legion Warrior Gauntlets.png", "Draki Legion Warrior Helm.png",
+                "Draki Legion Warrior Pads.png", "Draki Legion Warrior Pauldrons.png", "Draki's Pendant.png", "Dryad.png",
+                "Durandal.png", "Eagle's Eye.png", "Earrings of the Cool-Headed King.png", "Earrings of the Great King.png",
+                "Earrings of the Intelligent King.png", "Earrings of the Wise King.png", "Eerie Skull Cane.png", "Elemental Earring.png",
+                "Elemental Necklace.png", "Elemental Pendant.png", "Elf Belt.png", "Elf Ring.png",
+                "Elf-Metal Earring.png", "Elysium.png", "Ember candle.png", "Emerald Ring.png",
+                "Excalted Iron Bow.png", "Excalted Iron Impact.png", "Excalted Raptor.png", "Excalted Shard.png",
+                "Exceptional Blade Axe.png", "Exceptional Boots of Trial.png", "Exceptional Deep Scar.png", "Exceptional Dragon Flight Boots.png",
+                "Exceptional Dragon Flight Gauntlet.png", "Exceptional Dragon Flight Helmet.png", "Exceptional Dragon Flight Pad.png", "Exceptional Dragon Flight Pauldron.png",
+                "Exceptional Gauntlet of Trial.png", "Exceptional Graham.png", "Exceptional Helmet of Trial.png", "Exceptional Impact.png",
+                "Exceptional Iron Bow.png", "Exceptional Iron Impact.png", "Exceptional Mythril Boots.png", "Exceptional Mythril Gauntlet.png",
+                "Exceptional Mythril Helmet.png", "Exceptional Mythril Pad.png", "Exceptional Mythril Pauldron.png", "Exceptional Pads of Trial.png",
+                "Exceptional Pauldron of Trial.png", "Exceptional Raptor.png", "Exceptional Ron's Boots.png", "Exceptional Ron's Gloves.png",
+                "Exceptional Ron's Helmet.png", "Exceptional Ron's Pants.png", "Exceptional Ron's Robe.png", "Exceptional Shard.png",
+                "Exceptional Totamic Spear.png", "Exceptional True silver.png", "Fantastic Armor-shaped Frame.png", "Fantastic Boots-shaped Frame.png",
+                "Fantastic Gaiter-shaped Frame.png", "Fantastic Gauntlets-shaped Frame.png", "Fantastic Helmet-shaped Frame.png", "Feather of Hellfire Dragon.png",
+                "Fire Belt.png", "Fire Bloody Staff.png", "Fire Codex Gigas (selfname).png", "Fire Dark Knight Staff.png",
+                "Fire Dragon Saddle.png", "Fire Earring.png", "Fire Garges Staff.png", "Fire Kerykeion.png",
+                "Flame Ring.png", "Forgotten Accessory Box.png", "Foverin.png", "Fragment of Arrogance.png",
+                "Fragment of Avarice.png", "Fragment of Gluttony.png", "Fragment of Jealousy.png", "Fragment of Leechery.png",
+                "Fragment of Rage.png", "Fragment of Sloth.png", "Full Plate Armor Boots.png", "Full Plate Armor Gauntlet.png",
+                "Full Plate Armor Helmet.png", "Full Plate Armor Pads.png", "Full Plate Armor Pauldron.png", "Garges Bow.png",
+                "Garges Dagger.png", "Garges Mace.png", "Garges Scythe.png", "Garges Shield.png",
+                "Garges Two-handed Sword.png", "GaruKonga's Essence.png", "Gauntlet of Trial.png", "Giantic Axe (One-handed).png",
+                "Giantic Axe (Two-handed).png", "Gift from Great Wizard.png", "Glacier Erenion.png", "Glass Belt.png",
+                "Glave.png", "Gold Ring.png", "Goldbar.png", "Golden Dragon Crescent Blade.png",
+                "Golden Earring.png", "Graham.png", "Great Mace.png", "Green Dragon Amulet.png",
+                "Green Gem.png", "Green Treasure Chest.png", "Guardian Shield of Captain.png", "Halberd.png",
+                "Hand Axe.png", "Helmet of Trial.png", "Hepa's Blade Axe.png", "Hepa's Chitin Armor Pads.png",
+                "Hepa's Chitin Armor Pauldron.png", "Hepa's Chitin Boots.png", "Hepa's Chitin Gauntlets.png", "Hepa's Chitin Helmet.png",
+                "Hepa's Chitin Shell Boots.png", "Hepa's Chitin Shell Gauntlets.png", "Hepa's Chitin Shell Helmet.png", "Hepa's Chitin Shell Pads.png",
+                "Hepa's Chitin Shell Pauldron.png", "Hepa's Complete Boots.png", "Hepa's Complete Glove.png", "Hepa's Complete Helmet.png",
+                "Hepa's Complete Pants.png", "Hepa's Complete Robe.png", "Hepa's Crimson Boots.png", "Hepa's Crimson Gloves.png",
+                "Hepa's Crimson Helmet.png", "Hepa's Crimson Pants.png", "Hepa's Crimson Robe.png", "Hepa's Deep Scar.png",
+                "Hepa's Durandal.png", "Hepa's Excalted Iron Bow.png", "Hepa's Excalted Iron Impact.png", "Hepa's Excalted Raptor.png",
+                "Hepa's Excalted Shard.png", "Hepa's Exceptional Blade Axe.png", "Hepa's Exceptional Deep Scar.png", "Hepa's Exceptional Graham.png",
+                "Hepa's Exceptional Impact.png", "Hepa's Exceptional Iron Bow.png", "Hepa's Exceptional Iron Impact.png", "Hepa's Exceptional Raptor.png",
+                "Hepa's Exceptional Shard.png", "Hepa's Exceptional Totamic Spear.png", "Hepa's Glave.png", "Hepa's Graham.png",
+                "Hepa's Impact.png", "Hepa's Iron Bow.png", "Hepa's Iron Impact.png", "Hepa's Novice Bow.png",
+                "Hepa's Novice Priest Maul.png", "Hepa's Novice Staff.png", "Hepa's Priest Chitin Armor Pads.png", "Hepa's Priest Chitin Armor Pauldron.png",
+                "Hepa's Priest Chitin Boots.png", "Hepa's Priest Chitin Gauntlets.png", "Hepa's Priest Chitin Helmet.png", "Hepa's Priest Chitin Shell Boots.png",
+                "Hepa's Priest Chitin Shell Gauntlets.png", "Hepa's Priest Chitin Shell Helmet.png", "Hepa's Priest Chitin Shell Pads.png", "Hepa's Priest Chitin Shell Pauldron.png",
+                "Hepa's Raptor.png", "Hepa's Rogue Chitin Armor Pads.png", "Hepa's Rogue Chitin Armor Pauldron.png", "Hepa's Rogue Chitin Boots.png",
+                "Hepa's Rogue Chitin Gauntlets.png", "Hepa's Rogue Chitin Helmet.png", "Hepa's Rogue Chitin Shell Boots.png", "Hepa's Rogue Chitin Shell Gauntlets.png",
+                "Hepa's Rogue Chitin Shell Helmet.png", "Hepa's Rogue Chitin Shell Pads.png", "Hepa's Rogue Chitin Shell Pauldron.png", "Hepa's Shard.png",
+                "Hepa's Slayer.png", "Hepa's Tomahawk.png", "Hepa's Totamic Club.png", "Hepa's Totamic Spear.png",
+                "Hero's Valor.png", "Hidden Secret Bone Crusher.png", "Hidden Secret Holy Shield.png", "Hidden Secret Staff.png",
+                "Holy Animor.png", "Holy Armor.png", "Holy Judge's Hammer of Moradon.png", "Holy Knight Assassin Boots.png",
+                "Holy Knight Assassin Gauntlets.png", "Holy Knight Assassin Helmet.png", "Holy Knight Assassin Pads.png", "Holy Knight Assassin Pauldron.png",
+                "Holy Knight Mage Boots.png", "Holy Knight Mage Gloves.png", "Holy Knight Mage Helmet.png", "Holy Knight Mage Pants.png",
+                "Holy Knight Mage Robe.png", "Holy Knight Portu Boots.png", "Holy Knight Portu Gauntlets.png", "Holy Knight Portu Helmet.png",
+                "Holy Knight Portu Pads.png", "Holy Knight Portu Pauldron.png", "Holy Knight Priest Boots.png", "Holy Knight Priest Gauntlets.png",
+                "Holy Knight Priest Helmet.png", "Holy Knight Priest Pads.png", "Holy Knight Priest Pauldron.png", "Holy Knight Warrior Boots.png",
+                "Holy Knight Warrior Gauntlets.png", "Holy Knight Warrior Helmet.png", "Holy Knight Warrior Pads.png", "Holy Knight Warrior Pauldron.png",
+                "Horn Crossbow.png", "Horned Staff.png", "Hrunting.png", "Ice Belt.png",
+                "Ice Bloody Staff.png", "Ice Codex Gigas (selfname).png", "Ice Dark Knight Staff.png", "Ice Dragon Saddle.png",
+                "Ice Earring.png", "Ice Garges Staff.png", "Ice Kerykeion.png", "Imir Ring.png",
+                "Impact.png", "Iron Belt.png", "Iron Bow.png", "Iron Earring.png",
+                "Iron Impact.png", "Iron Necklace.png", "Javana Axe (One-handed).png", "Javana Axe (Two-handed).png",
+                "Jewel of Absorbtion.png", "Jewel of Dexterity.png", "Jewel of Hardness.png", "Jewel of Intelligence.png",
+                "Jewel of Magic.png", "Jewel of Philosopher.png", "Jewel of Strength.png", "Judicious Belt.png",
+                "Kekuri Belt.png", "Kekuri Ring.png", "Khanjar.png", "Knight's Returnee Emblem.png",
+                "Kodeks Gigas.png", "Kojahan Ring.png", "Krowaz Assassin Boots.png", "Krowaz Assassin Gauntlets.png",
+                "Krowaz Assassin Helmet.png", "Krowaz Assassin Lower Garment.png", "Krowaz Assassin Upper Garment.png", "Krowaz Mage Boots.png",
+                "Krowaz Mage Gauntlets.png", "Krowaz Mage Helmet.png", "Krowaz Mage Pants.png", "Krowaz Mage Robe.png",
+                "Krowaz Portu Boots.png", "Krowaz Portu Bottom.png", "Krowaz Portu Gauntlet.png", "Krowaz Portu Helmet.png",
+                "Krowaz Portu Top.png", "Krowaz Priest Boots.png", "Krowaz Priest Gauntlet.png", "Krowaz Priest Helmet.png",
+                "Krowaz Priest Lower Garment.png", "Krowaz Priest Upper Garment.png", "Krowaz Warrior Boots.png", "Krowaz Warrior Gauntlets.png",
+                "Krowaz Warrior Helmet.png", "Krowaz Warrior Lower Garment.png", "Krowaz Warrior Upper Garment.png", "Kukry.png",
+                "Large Axe.png", "Large Breaker.png", "Large Hacker.png", "Legionnaire Band.png",
+                "Leonard.png", "Lich King's Earrings.png", "Light Belt of Life.png", "Lightning Belt.png",
+                "Lightning Bloody Staff.png", "Lightning Dark Knight Staff.png", "Lightning Dragon Saddle.png", "Lightning Earring.png",
+                "Lightning Erenion.png", "Lightning Garges Staff.png", "Lightning Kerykeion.png", "Lillime's Earring.png",
+                "Lobo Pendant.png", "Lugias.png", "Lunar Tattoo.png", "Lupus Pendant.png",
+                "Lycaon Pendant.png", "Mage Earring (quest).png", "Mage Earring.png", "Mage Pendant.png",
+                "Magic Earring.png", "Mana Belt.png", "Massive Horn Maul.png", "Mercenary Ring.png",
+                "Messenger Ring.png", "Military Pick.png", "Minotaur's Earring.png", "Mjolnir.png",
+                "Molok.png", "Monk's Staff of Destruction.png", "Moonlight (selfname).png", "Moonlight.png",
+                "Moradon Elite Bow.png", "Moradon Valedictorian Mage Staff.png", "Mythril Boots.png", "Mythril Gauntlet.png",
+                "Mythril Helmet.png", "Mythril Pad.png", "Mythril Pauldron.png", "Necklace of Quickness.png",
+                "Nepilim.png", "Nightmare Crystal.png", "Nimbus Tattoo.png", "Oasis Staff.png",
+                "Old Agility Necklace.png", "Old Belt of Curse.png", "Old Belt of Dexterity.png", "Old Belt of Harpy.png",
+                "Old Belt of Intelligence.png", "Old Belt of Life.png", "Old Belt of Quickness.png", "Old Belt of Strength.png",
+                "Old Black Dragon Necklace.png", "Old Blue Dragon Necklace.png", "Old Bronze Belt.png", "Old Bronze Earring.png",
+                "Old Combined Blade.png", "Old Crystal Belt.png", "Old Crystal Earring.png", "Old Crystal Necklace.png",
+                "Old Crystal Ring.png", "Old Curse Necklace.png", "Old Diamond Ring.png", "Old Draki Supply Box.png",
+                "Old Elemental Necklace.png", "Old Elemental Pendant.png", "Old Elf Belt.png", "Old Elf Metal Earring.png",
+                "Old Elf Ring.png", "Old Emerald Ring.png", "Old Fire Belt.png", "Old Flame Ring.png",
+                "Old Goddess Necklace.png", "Old Gold Earring.png", "Old Gold Ring.png", "Old Green Dragon Necklace.png",
+                "Old Health Necklace.png", "Old Ice Belt.png", "Old Imir Ring.png", "Old Intelligence Necklace.png",
+                "Old Kekuri Belt.png", "Old Lightning Belt.png", "Old Mage Earring.png", "Old Magic Power Necklace.png",
+                "Old Mana Belt.png", "Old Mano Earring.png", "Old Mano Ring.png", "Old Necklace of Quickness.png",
+                "Old Opal Earring.png", "Old Opal Ring.png", "Old Platinum Earring.png", "Old Platinum Ring.png",
+                "Old Priest Pendant.png", "Old Priest's Earring.png", "Old Red Dragon Necklace.png", "Old Ring of Courage.png",
+                "Old Ring of Life.png", "Old Rogue's Earring.png", "Old Ruby Ring.png", "Old Secret Silver Earring.png",
+                "Old Shio Tears.png", "Old Short Blade.png", "Old Silver Earring.png", "Old Silver Ring.png",
+                "Old Skeleton Belt.png", "Old Strength Necklace.png", "Old War Hammer.png", "Old Warrior Pendant.png",
+                "Old Warrior's Earring.png", "Old White Dragon Necklace.png", "Old White Silver Earring.png", "Opal Earring.png",
+                "Opal Ring.png", "Orc Shaman Staff.png", "Pads of Trial.png", "Pauldron of Trial.png",
+                "Persistent Orc Tracker.png", "Plate Armor Boots.png", "Plate Armor Gauntlet.png", "Plate Armor Helmet.png",
+                "Plate Armor Pads.png", "Plate Armor Pauldron.png", "Platinum Earring.png", "Platinum Ring.png",
+                "Pole of selfname.png", "Pontus's Belt.png", "Pontus's Pendant.png", "Pontus's Ring.png",
+                "Priest Chitin Armor Pads.png", "Priest Chitin Armor Pauldron.png", "Priest Chitin Boots.png", "Priest Chitin Gauntlets.png",
+                "Priest Chitin Helmet.png", "Priest Chitin Shell Boots.png", "Priest Chitin Shell Gauntlets.png", "Priest Chitin Shell Helmet.png",
+                "Priest Chitin Shell Pads.png", "Priest Chitin Shell Pauldron.png", "Priest Earring (quest).png", "Priest Pendant.png",
+                "Priest Ring.png", "Red Dragon Necklace.png", "Red Gem.png", "Red Treasure Chest.png",
+                "Ring of Courage.png", "Ring of Life.png", "Ring of Magic.png", "Ring of Purity.png",
+                "Ring of the Felankor.png", "Rings of the Cool-Headed King.png", "Rings of the Great King.png", "Rings of the Intelligent King.png",
+                "Rings of the Wise King.png", "Rogue Chitin Armor Pads.png", "Rogue Chitin Armor Pauldron.png", "Rogue Chitin Boots.png",
+                "Rogue Chitin Gauntlets.png", "Rogue Chitin Helmet.png", "Rogue Chitin Shell Boots.png", "Rogue Chitin Shell Gauntlets.png",
+                "Rogue Chitin Shell Helmet.png", "Rogue Chitin Shell Pads.png", "Rogue Chitin Shell Pauldron.png", "Rogue Earring.png",
+                "Rogue Full Plate Armor Boots.png", "Rogue Full Plate Armor Gauntlet.png", "Rogue Full Plate Armor Helmet.png", "Rogue Full Plate Armor Pads.png",
+                "Rogue Full Plate Armor Pauldron.png", "Ron's Boots.png", "Ron's Gloves.png", "Ron's Helmet.png",
+                "Ron's Pants.png", "Ron's Robe.png", "Ron's Staff.png", "Rosetta Assassin Boots.png",
+                "Rosetta Assassin Bottom.png", "Rosetta Assassin Gauntlet.png", "Rosetta Assassin Helmet.png", "Rosetta Assassin Top.png",
+                "Rosetta Mage Boots.png", "Rosetta Mage Gloves.png", "Rosetta Mage Helmet.png", "Rosetta Mage Pants.png",
+                "Rosetta Mage Robe.png", "Rosetta Priest Boots.png", "Rosetta Priest Bottom.png", "Rosetta Priest Gauntlet.png",
+                "Rosetta Priest Helmet.png", "Rosetta Priest Top.png", "Rosetta Warrior Boots.png", "Rosetta Warrior Bottom.png",
+                "Rosetta Warrior Gauntlet.png", "Rosetta Warrior Helmet.png", "Rosetta Warrior Top.png", "Ruahue (selfname).png",
+                "Ruahue.png", "Ruby Ring.png", "Ruler of the Legend - Black Tortoise.png", "Ruler of the Legend - Blue Dragon.png",
+                "Ruler of the Legend - Diana's Deer.png", "Ruler of the Legend - Fenrir.png", "Ruler of the Legend - Pegasus (Fire).png", "Ruler of the Legend - Pegasus (Ice).png",
+                "Ruler of the Legend - Pegasus (Lightning).png", "Ruler of the Legend - Phoenix.png", "Ruler of the Legend - Serpent.png", "Ruler of the Legend - White Tiger.png",
+                "Sacred Weapon Breaker Boots.png", "Sacred Weapon Breaker Gauntlets.png", "Sacred Weapon Breaker Helmet.png", "Sacred Weapon Breaker Lower Garment.png",
+                "Sacred Weapon Breaker Upper Garment.png", "Saint Valentine Ring.png", "Saronga.png", "Sash of Sorrows.png",
+                "Scorpion Scythe.png", "Secret Assassin Boot.png", "Secret Assassin Bottom.png", "Secret Assassin Gauntlet.png",
+                "Secret Assassin Helmet.png", "Secret Assassin Top.png", "Secret Mage Boot.png", "Secret Mage Glove.png",
+                "Secret Mage Helmet.png", "Secret Mage Pants.png", "Secret Mage Robe.png", "Secret Portu Boots.png",
+                "Secret Portu Bottom.png", "Secret Portu Gauntlet.png", "Secret Portu Helmet.png", "Secret Portu Top.png",
+                "Secret Priest Boot.png", "Secret Priest Bottom.png", "Secret Priest Gauntlet.png", "Secret Priest Helmet.png",
+                "Secret Priest Top.png", "Secret Warrior Boot.png", "Secret Warrior Bottom.png", "Secret Warrior Gauntlet.png",
+                "Secret Warrior Helmet.png", "Secret Warrior Top.png", "Secret-Silver Earring.png", "Secular Fan.png",
+                "Shard.png", "Shio Tears.png", "Shrewd Weapon Breaker Boots.png", "Shrewd Weapon Breaker Gauntlets.png",
+                "Shrewd Weapon Breaker Helmet.png", "Shrewd Weapon Breaker Lower Garment.png", "Shrewd Weapon Breaker Upper Garment.png", "Silver Earring.png",
+                "Silver Ring.png", "Silvery Gem.png", "Skeleton Belt.png", "Skull hammer.png",
+                "Slayer.png", "Smart castellan's sword.png", "Smite Hammer.png", "Solar Tattoo.png",
+                "Spell Stone Powder.png", "Stellar Tattoo.png", "Stern castellan's sword.png", "Stone Splitter.png",
+                "String of Skulls.png", "Sturdy Weapon Breaker Boots.png", "Sturdy Weapon Breaker Gauntlets.png", "Sturdy Weapon Breaker Helmet.png",
+                "Sturdy Weapon Breaker Lower Garment.png", "Sturdy Weapon Breaker Upper Garment.png", "Superior Draki Supply Box.png", "Swift Weapon Breaker Boots.png",
+                "Swift Weapon Breaker Gauntlets.png", "Swift Weapon Breaker Helmet.png", "Swift Weapon Breaker Lower Garment.png", "Swift Weapon Breaker Upper Garment.png",
+                "Swift Wolf Hunter.png", "Sword Breaker.png", "Sword of the Dead.png", "Syphioric.png",
+                "Tamed Orc Punisher.png", "Taurus Belt.png", "Taurus Ring.png", "Taurus's Pendant.png",
+                "Tendon of Grave Reaper.png", "Tomahawk.png", "Torose Ring.png", "Totamic Club.png",
+                "Totamic Spear.png", "Trethonz's Essence.png", "Troll Armor_ Boots.png", "Troll Armor_ Gauntlets.png",
+                "Troll Armor_ Helmet.png", "Troll Armor_ Lower Garment.png", "Troll Armor_ Upper Garment.png", "Trophy of bloody battle.png",
+                "Trophy of flame.png", "True silver.png", "Unstable Kentaraus' Heart.png", "Urkthron's Essence.png",
+                "Vulture Hunting Bow.png", "Vulture Mace.png", "War Helmet.png", "War Tattoo.png",
+                "Warrior Axe.png", "Warrior Earring (quest).png", "Warrior Earring.png", "Warrior Pendant (quest).png",
+                "Warrior Pendant.png", "Weapon Breaker.png", "Weight Hammer.png", "White Dragon Necklace.png",
+                "White-Silver Earring.png", "Windforce.png", "Wolf Slayer Shield.png", "Wolf Tail Staff.png",
+                "Wood Cutter.png", "Wrath of Erenion.png", "Wrath of the Dragon.png", "Wrist Cutter.png",
+                "Yellow Gem.png", "armor-enchant-scroll.png", "blessed-elemental-scroll.png", "blessed-reduce-scroll.png",
+                "elemental-scroll-middle-class-item.png", "elemental-scroll.png", "enchant-scroll-dex-middle-class-item.png", "enchant-scroll-dex.png",
+                "immune-scroll.png", "judgment-scroll.png", "magic-shield-scroll.png", "reduce-scroll-middle-class-item.png",
+                "scroll-of-shell.png", "scroll-of-upgrade-training.png", "scroll-of-weapon-enchant.png", "transformation-scroll.png",
+                "upgrade-scroll-middle-class-item.png", "upgrade-scroll.png", "weapon-enchant-scroll.png"
             ];
 
             // Turkce / alternatif / kisaltma isim eslestirmeleri (uzantisiz dosya adina gore)
