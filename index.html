@@ -2793,6 +2793,7 @@
                                     <th>İşlem Tutarı</th>
                                     <th>Satış Kâr/Zarar</th>
                                     <th>Kalan GB</th>
+                                    <th>İşlem</th>
                                 </tr>
                             </thead>
                             <tbody id="fGbTableBody"></tbody>
@@ -2988,6 +2989,7 @@
                                         <th>Alış GB</th>
                                         <th>GB Kur</th>
                                         <th>Alış TL</th>
+                                        <th>İşlem</th>
                                     </tr>
                                 </thead>
                                 <tbody id="fStokTableBody"></tbody>
@@ -3007,6 +3009,7 @@
                                         <th>Alış (TL/GB)</th>
                                         <th>Satış (TL/GB)</th>
                                         <th>Kâr / Zarar (TL &amp; GB)</th>
+                                        <th>İşlem</th>
                                     </tr>
                                 </thead>
                                 <tbody id="fSatisTableBody"></tbody>
@@ -3019,7 +3022,7 @@
                 <div id="farmPaneEvil" class="farm-module-pane">
                     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
                         <span style="font-size:0.85rem; color:#94a3b8; font-style:italic;">
-                            24 saat drop &amp; PUS/TS maliyet hesabını tutar. Kayda tıklayınca gün detayını açar, Düzenle ile güncelleyebilirsiniz.
+                            24 saat drop &amp; PUS/TS maliyet hesabını tutar. Satıra tıklayınca günü seçer; 'Detayı Gör' butonu ile gün içindeki itemleri görebilir, silebilir veya düzenleyebilirsiniz.
                         </span>
                         <button type="button" onclick="farmEviliSifirla()" class="farm-mini-btn" style="background:#2b1d22; color:#f87171;">
                             Sadece Farm Rapor Kayıtlarını Sıfırla
@@ -3365,6 +3368,7 @@
                             <th>Oyun İçi M</th>
                             <th>GB Kur (TL)</th>
                             <th>İtem TL Değeri</th>
+                            <th>İşlem</th>
                         </tr>
                     </thead>
                     <tbody id="evilDetailBody"></tbody>
@@ -4707,6 +4711,34 @@
             saveMemberFarmData();
         }
 
+        function farmGbIslemiSil(idx) {
+            if (!requireMemberForWrite()) return;
+            if (idx < 0 || idx >= farmState.islemler.length) return;
+            farmState.islemler.splice(idx, 1);
+            farmSelectedGbIdx = null;
+            farmHavuzuYenidenHesapla();
+            saveMemberFarmData();
+        }
+
+        function farmGbIslemiDuzenle(idx) {
+            if (!requireMemberForWrite()) return;
+            const islem = farmState.islemler[idx];
+            if (!islem) return;
+            const yeniAdetRaw = prompt(`${islem.tur === 'ALIS' ? 'Alış' : 'Satış'} Miktarı (GB, 1 = 100M):`, String(islem.adet));
+            if (yeniAdetRaw === null) return;
+            const yeniKurRaw = prompt(`100M (1 GB) Kuru (TL):`, String(islem.kur));
+            if (yeniKurRaw === null) return;
+            const yeniAdet = parseFarmNum(yeniAdetRaw);
+            const yeniKur = parseFarmNum(yeniKurRaw);
+            if (isNaN(yeniAdet) || yeniAdet <= 0 || isNaN(yeniKur) || yeniKur <= 0) {
+                showCustomAlert("Lütfen 0'dan büyük geçerli sayılar girin.", "UYARI");
+                return;
+            }
+            farmState.islemler[idx] = { ...islem, adet: yeniAdet, kur: yeniKur };
+            farmHavuzuYenidenHesapla();
+            saveMemberFarmData();
+        }
+
         function farmHavuzuSifirla() {
             if (!requireMemberForWrite()) return;
             farmState.islemler = [];
@@ -4788,6 +4820,10 @@
                     <td>${escapeHtml(r.tutar)}</td>
                     <td>${escapeHtml(r.karEtki)}</td>
                     <td>${escapeHtml(r.kalanGb)}</td>
+                    <td onclick="event.stopPropagation();" style="white-space:nowrap;">
+                        <button type="button" onclick="farmGbIslemiDuzenle(${r.idx})" class="farm-mini-btn" style="background:#1d4ed8; color:#fff; margin-right:4px;">Düzenle</button>
+                        <button type="button" onclick="farmGbIslemiSil(${r.idx})" class="farm-mini-btn" style="background:#7f1d1d; color:#fca5a5;">Sil</button>
+                    </td>
                 `;
                 tbody.appendChild(tr);
             });
@@ -5132,6 +5168,84 @@
             saveMemberFarmData();
         }
 
+        function farmStokSilByUid(uid) {
+            if (!requireMemberForWrite()) return;
+            farmState.stok_itemler = farmState.stok_itemler.filter(x => x.uid !== uid);
+            if (farmSelectedStokUid === uid) farmSelectedStokUid = null;
+            farmPazariYenidenHesapla();
+            saveMemberFarmData();
+        }
+
+        function farmStokDuzenle(uid) {
+            if (!requireMemberForWrite()) return;
+            const idx = farmState.stok_itemler.findIndex(x => x.uid === uid);
+            if (idx === -1) return;
+            const kayit = farmState.stok_itemler[idx];
+            const yeniAd = prompt("Eşya Adı:", kayit.ad || kayit.etiket || "");
+            if (yeniAd === null) return;
+            const yeniGbRaw = prompt("Alış Fiyatı (GB):", String(kayit.alis_gb || 0));
+            if (yeniGbRaw === null) return;
+            const yeniKurRaw = prompt("1 GB TL Kuru:", String(kayit.gb_kur || 0));
+            if (yeniKurRaw === null) return;
+            const yeniGb = parseFarmNum(yeniGbRaw);
+            const yeniKur = parseFarmNum(yeniKurRaw);
+            if (!yeniAd.trim() || isNaN(yeniGb) || yeniGb <= 0 || isNaN(yeniKur) || yeniKur <= 0) {
+                showCustomAlert("Geçerli eşya adı, GB ve kur değerleri girin.", "UYARI");
+                return;
+            }
+            farmState.stok_itemler[idx] = {
+                ...kayit,
+                ad: yeniAd.trim(),
+                etiket: yeniAd.trim(),
+                alis_gb: yeniGb,
+                gb_kur: yeniKur,
+                alis_tl: yeniGb * yeniKur
+            };
+            farmPazariYenidenHesapla();
+            saveMemberFarmData();
+        }
+
+        function farmSatisSil(idx) {
+            if (!requireMemberForWrite()) return;
+            if (idx < 0 || idx >= farmState.satis_gecmisi.length) return;
+            farmState.satis_gecmisi.splice(idx, 1);
+            farmPazariYenidenHesapla();
+            saveMemberFarmData();
+        }
+
+        function farmSatisDuzenle(idx) {
+            if (!requireMemberForWrite()) return;
+            const s = farmState.satis_gecmisi[idx];
+            if (!s) return;
+            const yeniAd = prompt("Eşya Adı:", s.ad || s.etiket || "");
+            if (yeniAd === null) return;
+            const yeniSatisGbRaw = prompt("Satış Fiyatı (GB):", String(s.satis_gb || 0));
+            if (yeniSatisGbRaw === null) return;
+            const yeniSatisKurRaw = prompt("Satış Anı 1 GB TL Kuru:", String(s.satis_kur || 0));
+            if (yeniSatisKurRaw === null) return;
+            const yeniSatisGb = parseFarmNum(yeniSatisGbRaw);
+            const yeniSatisKur = parseFarmNum(yeniSatisKurRaw);
+            if (!yeniAd.trim() || isNaN(yeniSatisGb) || yeniSatisGb <= 0 || isNaN(yeniSatisKur) || yeniSatisKur <= 0) {
+                showCustomAlert("Geçerli eşya adı, satış GB ve kur değerleri girin.", "UYARI");
+                return;
+            }
+            const yeniSatisTl = yeniSatisGb * yeniSatisKur;
+            const alisTl = Number(s.alis_tl || 0);
+            const alisGb = Number(s.alis_gb || 0);
+            farmState.satis_gecmisi[idx] = {
+                ...s,
+                ad: yeniAd.trim(),
+                etiket: yeniAd.trim(),
+                satis_gb: yeniSatisGb,
+                satis_kur: yeniSatisKur,
+                satis_tl: yeniSatisTl,
+                kar_tl: yeniSatisTl - alisTl,
+                kar_gb: yeniSatisGb - alisGb
+            };
+            farmPazariYenidenHesapla();
+            saveMemberFarmData();
+        }
+
         function farmPazariSifirla() {
             if (!requireMemberForWrite()) return;
             farmState.stok_itemler = [];
@@ -5200,6 +5314,10 @@
                     <td>${aGb.toFixed(2).replace('.', ',')} GB</td>
                     <td>${formatFarmTl(kur)}</td>
                     <td>${formatFarmTl(aTl)}</td>
+                    <td onclick="event.stopPropagation();" style="white-space:nowrap;">
+                        <button type="button" onclick="farmStokDuzenle('${escapeHtml(kayit.uid)}')" class="farm-mini-btn" style="background:#1d4ed8; color:#fff; margin-right:4px;">Düzenle</button>
+                        <button type="button" onclick="farmStokSilByUid('${escapeHtml(kayit.uid)}')" class="farm-mini-btn" style="background:#7f1d1d; color:#fca5a5;">Sil</button>
+                    </td>
                 `;
                 stokBody.appendChild(tr);
             });
@@ -5237,7 +5355,8 @@
                 }
             });
 
-            farmState.satis_gecmisi.slice().reverse().forEach(s => {
+            farmState.satis_gecmisi.slice().reverse().forEach((s, revIdx) => {
+                const realIdx = farmState.satis_gecmisi.length - 1 - revIdx;
                 const kTl = Number(s.kar_tl || 0);
                 const kGb = Number(s.kar_gb !== undefined ? s.kar_gb : (Number(s.satis_gb || 0) - Number(s.alis_gb || 0)));
                 const gbSign = kGb > 0 ? "+" : "";
@@ -5250,6 +5369,10 @@
                     <td>${formatFarmTl(s.satis_tl || 0)}<br><small style="color:#94a3b8;">${Number(s.satis_gb || 0).toFixed(2)} GB</small></td>
                     <td style="font-weight:800; color:${kTl >= 0 ? '#34d399' : '#f87171'};">
                         ${formatFarmTl(kTl, true)}<br><small>${gbSign}${kGb.toFixed(2).replace('.', ',')} GB</small>
+                    </td>
+                    <td onclick="event.stopPropagation();" style="white-space:nowrap;">
+                        <button type="button" onclick="farmSatisDuzenle(${realIdx})" class="farm-mini-btn" style="background:#1d4ed8; color:#fff; margin-right:4px;">Düzenle</button>
+                        <button type="button" onclick="farmSatisSil(${realIdx})" class="farm-mini-btn" style="background:#7f1d1d; color:#fca5a5;">Sil</button>
                     </td>
                 `;
                 satisBody.appendChild(tr);
@@ -5692,7 +5815,7 @@
 
             const body = document.getElementById('evilDetailBody');
             body.innerHTML = "";
-            (gun.itemler || []).forEach(it => {
+            (gun.itemler || []).forEach((it, itemIdx) => {
                 const itKur = Number(it.gb_kur || gun.gun_gb_kur || 0);
                 const itTl = Number(it.tl_deger !== undefined ? it.tl_deger : ((Number(it.adet || 0) * Number(it.m_fiyat || 0) / 100.0) * itKur));
                 const iconHtml = typeof getKoItemIconHtml === 'function' ? getKoItemIconHtml(it.item || '') : '';
@@ -5703,6 +5826,10 @@
                     <td>${Number(it.m_fiyat || 0)} M</td>
                     <td>${formatFarmTl(itKur)}</td>
                     <td style="color:#34d399; font-weight:800;">${formatFarmTl(itTl)}</td>
+                    <td style="white-space:nowrap;">
+                        <button type="button" onclick="editEvilDayItem('${gun.uid}', ${itemIdx})" class="farm-mini-btn" style="background:#1d4ed8; color:#fff; margin-right:4px;">Düzenle</button>
+                        <button type="button" onclick="deleteEvilDayItem('${gun.uid}', ${itemIdx})" class="farm-mini-btn" style="background:#7f1d1d; color:#fca5a5;">Sil</button>
+                    </td>
                 `;
                 body.appendChild(tr);
             });
@@ -5803,6 +5930,83 @@
             isEditingEvilModal = false;
         }
 
+        function deleteEvilDayItem(gunUid, itemIdx) {
+            if (!requireMemberForWrite()) return;
+            const gIdx = farmState.evil_gunler.findIndex(g => g.uid === gunUid);
+            if (gIdx === -1) return;
+            const gun = farmState.evil_gunler[gIdx];
+            if (!Array.isArray(gun.itemler) || itemIdx < 0 || itemIdx >= gun.itemler.length) return;
+            gun.itemler.splice(itemIdx, 1);
+
+            const aktifKur = Number(gun.gun_gb_kur || gun.gb_kur || 0);
+            let dropToplam = 0;
+            gun.itemler.forEach(it => {
+                const itKur = Number(it.gb_kur || aktifKur);
+                const itTl = (Number(it.adet || 0) * Number(it.m_fiyat || 0) / 100.0) * itKur;
+                it.tl_deger = itTl;
+                dropToplam += itTl;
+            });
+            const maliyetToplam = hesaplaGunMaliyet(gun);
+            gun.drop_toplam = dropToplam;
+            gun.maliyet_toplam = maliyetToplam;
+            gun.net_kar = dropToplam - maliyetToplam;
+
+            farmEvilListeyiYenile();
+            saveMemberFarmData();
+            openEvilDetailModal(gunUid);
+        }
+
+        function editEvilDayItem(gunUid, itemIdx) {
+            if (!requireMemberForWrite()) return;
+            const gIdx = farmState.evil_gunler.findIndex(g => g.uid === gunUid);
+            if (gIdx === -1) return;
+            const gun = farmState.evil_gunler[gIdx];
+            if (!Array.isArray(gun.itemler) || itemIdx < 0 || itemIdx >= gun.itemler.length) return;
+            const it = gun.itemler[itemIdx];
+
+            const yeniAd = prompt("İtem Adı:", it.item || "");
+            if (yeniAd === null) return;
+            const yeniAdetRaw = prompt("Adet:", String(it.adet || 0));
+            if (yeniAdetRaw === null) return;
+            const yeniMRaw = prompt("M Fiyatı:", String(it.m_fiyat || 0));
+            if (yeniMRaw === null) return;
+            const yeniKurRaw = prompt("GB Kur (TL):", String(it.gb_kur || gun.gun_gb_kur || 0));
+            if (yeniKurRaw === null) return;
+
+            const yeniAdet = parseFarmNum(yeniAdetRaw);
+            const yeniM = parseFarmNum(yeniMRaw);
+            const yeniKur = parseFarmNum(yeniKurRaw);
+            if (!yeniAd.trim() || isNaN(yeniAdet) || yeniAdet <= 0 || isNaN(yeniM) || yeniM < 0 || isNaN(yeniKur) || yeniKur <= 0) {
+                showCustomAlert("Lütfen geçerli item adı, adet, M fiyatı ve GB kuru girin.", "UYARI");
+                return;
+            }
+
+            gun.itemler[itemIdx] = {
+                ...it,
+                item: yeniAd.trim(),
+                adet: yeniAdet,
+                m_fiyat: yeniM,
+                gb_kur: yeniKur,
+                tl_deger: (yeniAdet * yeniM / 100.0) * yeniKur
+            };
+
+            let dropToplam = 0;
+            gun.itemler.forEach(x => {
+                const xKur = Number(x.gb_kur || gun.gun_gb_kur || 0);
+                const xTl = (Number(x.adet || 0) * Number(x.m_fiyat || 0) / 100.0) * xKur;
+                x.tl_deger = xTl;
+                dropToplam += xTl;
+            });
+            const maliyetToplam = hesaplaGunMaliyet(gun);
+            gun.drop_toplam = dropToplam;
+            gun.maliyet_toplam = maliyetToplam;
+            gun.net_kar = dropToplam - maliyetToplam;
+
+            farmEvilListeyiYenile();
+            saveMemberFarmData();
+            openEvilDetailModal(gunUid);
+        }
+
         function farmEvilListeyiYenile() {
             const tbody = document.getElementById('fEvilTableBody');
             if (!tbody) return;
@@ -5834,7 +6038,6 @@
                 tr.onclick = () => {
                     farmSelectedEvilUid = gun.uid;
                     farmEvilListeyiYenile();
-                    openEvilDetailModal(gun.uid);
                 };
                 tr.innerHTML = `
                     <td>${gun.gun}. Gün</td>
@@ -5845,7 +6048,7 @@
                     <td style="color:#f87171; font-weight:700;">${formatFarmTl(maliyetToplam)}</td>
                     <td style="color:${netKar >= 0 ? '#34d399' : '#f87171'}; font-weight:800;">${formatFarmTl(netKar, true)}</td>
                     <td onclick="event.stopPropagation();">
-                        <button type="button" onclick="openEvilDetailModal('${gun.uid}')" class="farm-mini-btn" style="background:#2563eb; color:#fff;">Detay / Düzenle</button>
+                        <button type="button" onclick="openEvilDetailModal('${gun.uid}')" class="farm-mini-btn" style="background:#2563eb; color:#fff;">Detayı Gör</button>
                     </td>
                 `;
                 tbody.appendChild(tr);
@@ -6825,51 +7028,251 @@ ${text}`);
 
             // GitHub reposundaki tum item ikonlari (uzantilariyla birlikte)
             const KO_GITHUB_ICON_FILES = [
-                "Abyss Gem.png", "Abyss Blessing.png", "Amulet of Curse.png", "Amulet of Dexterity.png",
-                "Amulet of Goddes.png", "Amulet of Health.png", "Amulet of Intelligence.png", "Amulet of Magic Power.png",
-                "Amulet of Strength.png", "Ararat.png", "Ararat's Bow.png", "Ararat's Crossbow.png",
-                "Ararat's Dagger.png", "Ararat's Greatsword.png", "Ararat's Mace.png", "Ararat's Shield.png",
-                "Ararat's Spear.png", "Ararat's Staff.png", "Ararat's Sword.png", "Ararat's Tomahawk.png",
-                "Ararat's War Hammer.png", "Avedon.png", "Baal.png", "Blessed Upgrade Scroll.png",
-                "Blessed Upgrade Scroll.jpg", "Buz.png", "Chitin Shield.png", "Cleric Earring.png",
-                "Cockatrice Egg.png", "Crystal.png", "Dark Knight Crossbow.png", "Dark Knight Dagger.png",
-                "Dark Knight Greatsword.png", "Dark Knight Jamadar.png", "Dark Knight Mace.png", "Dark Knight Shield.png",
-                "Dark Knight Spear.png", "Dark Knight Staff.png", "Dark Knight Sword.png", "Dark Knight Tomahawk.png",
-                "Dark Knight War Hammer.png", "Dark Vane.png", "Deep Scar.png", "Dexterity Earring.png",
-                "Diamond Ring.png", "Dragon Box.png", "Dragon Scale.png", "Dread Shield.png",
-                "Dual Horn Crossbow.png", "Eagle's Eye.png", "Electrocution.png", "Elixir Staff.png",
-                "Emblem.png", "Enion Bow.png", "Faun.png", "Feather of Harpy Queen.png",
-                "Fire.png", "Flint.png", "Fragment of Avarice.png", "Fragment of Envy.png",
-                "Fragment of Gluttony.png", "Fragment of Greed.png", "Fragment of Lechery.png", "Fragment of Pride.png",
-                "Fragment of Sloth.png", "Foverin.png", "Garuda.png", "Gavolt.png",
-                "Gem of Contribution.png", "Gem of Defense.png", "Gem of Experience.png", "Gem of Friendship.png",
-                "Gem of Glory.png", "Gem of Life.png", "Gem of Sorrow.png", "Gem of Viciousness.png",
-                "Gem of Wealth.png", "Giga Hammer.png", "Glacier Ergo.png", "Glave.png",
-                "Goldbar.png", "Gordions Wooden Shield.png", "Hanguk Sword.png", "Hell Blood.png",
-                "Hell Breaker.png", "Hercules Helmet.png", "Hercules Pauldron.png", "Hero's Valor.png",
-                "Holy Animor.png", "Ifrit's Scroll.png", "Illusion.png", "Imir Ring.png",
-                "Intelligence Earring.png", "Iron Belt.png", "Iron Impact.png", "Iron Necklace.png",
-                "Krowaz Helmet.png", "Krowaz Pauldron.png", "Krowaz Trousers.png", "Krowaz Gauntlets.png",
-                "Krowaz Boots.png", "Lobo Hammer.png", "Lobo Pendant.png", "Lobo Staff.png",
-                "Lydian.png", "Lycaon Hammer.png", "Lycaon Pendant.png", "Lycaon Staff.png",
-                "Magic Bag.png", "Magic Power Earring.png", "Magic Shield Potion.png", "Magical Stone.png",
-                "Mino.png", "Mirage Dagger.png", "Mirage Sword.png", "Moonlight.png",
-                "Nebula.png", "Opal Earring.png", "Pathos Gloves.png", "Platinum Earring.png",
-                "Potion of Soul.png", "Power of Lion.png", "Priest Pendant.png", "Quest Bow.png",
-                "Quest Dagger.png", "Quest Greatsword.png", "Quest Mace.png", "Quest Shield.png",
-                "Quest Spear.png", "Quest Staff.png", "Quest Sword.png", "Quest Tomahawk.png",
-                "Quest War Hammer.png", "Raptor.png", "Ring of Courage.png", "Ring of Felankor.png",
-                "Ring of Life.png", "Ring of Magic.png", "Ring of Poison.png", "Ring of the Felankor.png",
-                "Ring of Wizardry.png", "Roc.png", "Rol.png", "Ruby Earring.png",
-                "Ruler of the Legend.png", "Sapphire Earring.png", "Scorpion Shield.png", "Shard.png",
-                "Sherion.png", "Silver Bar.png", "Ske Belt.png", "Skeleton Belt.png",
-                "Ske.png", "Smite Hammer.png", "Socket.png", "Spirit of Raven.png",
-                "Strength Earring.png", "Süd.png", "Tail of Lesath.png", "Tail of Shaula.png",
-                "Totamic Spear.png", "Trina's Piece.png", "Undying.png", "Unholy Armor.png",
-                "Valkyrie Helmet.png", "Valkyrie Pauldron.png", "War Tattoo.png", "Warrior Pendant.png",
-                "Windforce.png", "Wirinom.png", "Wizard Staff.png", "Wreath of Erenion.png",
-                "Yellow Gem.png", "Blue Gem.png", "Green Gem.png", "Black Gem.png",
-                "Red Gem.png", "Silly Gem.png"
+                "Abyss Gem.png",
+                "Abyss Blessing.png",
+                "Amulet of Curse.png",
+                "Amulet of Dexterity.png",
+                "Amulet of Goddes.png",
+                "Amulet of Health.png",
+                "Amulet of Intelligence.png",
+                "Amulet of Magic Power.png",
+                "Amulet of Strength.png",
+                "Ararat.png",
+                "Ararat's Bow.png",
+                "Ararat's Crossbow.png",
+                "Ararat's Dagger.png",
+                "Ararat's Greatsword.png",
+                "Ararat's Mace.png",
+                "Ararat's Shield.png",
+                "Ararat's Spear.png",
+                "Ararat's Staff.png",
+                "Ararat's Sword.png",
+                "Ararat's Tomahawk.png",
+                "Ararat's War Hammer.png",
+                "Avedon.png",
+                "Baal.png",
+                "Blessed Upgrade Scroll.png",
+                "Blessed Upgrade Scroll.jpg",
+                "Buz.png",
+                "Chitin Shield.png",
+                "Cleric Earring.png",
+                "Cockatrice Egg.png",
+                "Crystal.png",
+                "Dark Knight Crossbow.png",
+                "Dark Knight Dagger.png",
+                "Dark Knight Greatsword.png",
+                "Dark Knight Jamadar.png",
+                "Dark Knight Mace.png",
+                "Dark Knight Shield.png",
+                "Dark Knight Spear.png",
+                "Dark Knight Staff.png",
+                "Dark Knight Sword.png",
+                "Dark Knight Tomahawk.png",
+                "Dark Knight War Hammer.png",
+                "Dark Vane.png",
+                "Deep Scar.png",
+                "Dexterity Earring.png",
+                "Diamond Ring.png",
+                "Dragon Box.png",
+                "Dragon Scale.png",
+                "Dread Shield.png",
+                "Dual Horn Crossbow.png",
+                "Eagle's Eye.png",
+                "Electrocution.png",
+                "Elixir Staff.png",
+                "Emblem.png",
+                "Enion Bow.png",
+                "Faun.png",
+                "Feather of Harpy Queen.png",
+                "Fire.png",
+                "Flint.png",
+                "Fragment of Avarice.png",
+                "Fragment of Envy.png",
+                "Fragment of Gluttony.png",
+                "Fragment of Greed.png",
+                "Fragment of Lechery.png",
+                "Fragment of Pride.png",
+                "Fragment of Sloth.png",
+                "Foverin.png",
+                "Garuda.png",
+                "Gavolt.png",
+                "Gem of Contribution.png",
+                "Gem of Defense.png",
+                "Gem of Experience.png",
+                "Gem of Friendship.png",
+                "Gem of Glory.png",
+                "Gem of Life.png",
+                "Gem of Sorrow.png",
+                "Gem of Viciousness.png",
+                "Gem of Wealth.png",
+                "Giga Hammer.png",
+                "Glacier Ergo.png",
+                "Glave.png",
+                "Goldbar.png",
+                "Gordions Wooden Shield.png",
+                "Hanguk Sword.png",
+                "Hell Blood.png",
+                "Hell Breaker.png",
+                "Hercules Helmet.png",
+                "Hercules Pauldron.png",
+                "Hero's Valor.png",
+                "Holy Animor.png",
+                "Ifrit's Scroll.png",
+                "Illusion.png",
+                "Imir Ring.png",
+                "Intelligence Earring.png",
+                "Iron Belt.png",
+                "Iron Impact.png",
+                "Iron Necklace.png",
+                "Krowaz Helmet.png",
+                "Krowaz Pauldron.png",
+                "Krowaz Trousers.png",
+                "Krowaz Gauntlets.png",
+                "Krowaz Boots.png",
+                "Lobo Hammer.png",
+                "Lobo Pendant.png",
+                "Lobo Staff.png",
+                "Lydian.png",
+                "Lycaon Hammer.png",
+                "Lycaon Pendant.png",
+                "Lycaon Staff.png",
+                "Magic Bag.png",
+                "Magic Power Earring.png",
+                "Magic Shield Potion.png",
+                "Magical Stone.png",
+                "Mino.png",
+                "Mirage Dagger.png",
+                "Mirage Sword.png",
+                "Moonlight.png",
+                "Nebula.png",
+                "Opal Earring.png",
+                "Pathos Gloves.png",
+                "Platinum Earring.png",
+                "Potion of Soul.png",
+                "Power of Lion.png",
+                "Priest Pendant.png",
+                "Quest Bow.png",
+                "Quest Dagger.png",
+                "Quest Greatsword.png",
+                "Quest Mace.png",
+                "Quest Shield.png",
+                "Quest Spear.png",
+                "Quest Staff.png",
+                "Quest Sword.png",
+                "Quest Tomahawk.png",
+                "Quest War Hammer.png",
+                "Raptor.png",
+                "Ring of Courage.png",
+                "Ring of Felankor.png",
+                "Ring of Life.png",
+                "Ring of Magic.png",
+                "Ring of Poison.png",
+                "Ring of the Felankor.png",
+                "Ring of Wizardry.png",
+                "Roc.png",
+                "Rol.png",
+                "Ruby Earring.png",
+                "Ruler of the Legend.png",
+                "Sapphire Earring.png",
+                "Scorpion Shield.png",
+                "Shard.png",
+                "Sherion.png",
+                "Silver Bar.png",
+                "Ske Belt.png",
+                "Skeleton Belt.png",
+                "Ske.png",
+                "Smite Hammer.png",
+                "Socket.png",
+                "Spirit of Raven.png",
+                "Strength Earring.png",
+                "Süd.png",
+                "Tail of Lesath.png",
+                "Tail of Shaula.png",
+                "Totamic Spear.png",
+                "Trina's Piece.png",
+                "Undying.png",
+                "Unholy Armor.png",
+                "Valkyrie Helmet.png",
+                "Valkyrie Pauldron.png",
+                "War Tattoo.png",
+                "Warrior Pendant.png",
+                "Windforce.png",
+                "Wirinom.png",
+                "Wizard Staff.png",
+                "Wreath of Erenion.png",
+                "Yellow Gem.png",
+                "Blue Gem.png",
+                "Green Gem.png",
+                "Black Gem.png",
+                "Red Gem.png",
+                "Silly Gem.png",
+                "Old Agility Necklace.png",
+                "Old Belt of Curse.png",
+                "Old Belt of Dexterity.png",
+                "Old Belt of Harpy.png",
+                "Old Belt of Intelligence.png",
+                "Old Belt of Life.png",
+                "Old Belt of Quickness.png",
+                "Old Belt of Strength.png",
+                "Old Black Dragon Necklace.png",
+                "Old Blue Dragon Necklace.png",
+                "Old Bronze Belt.png",
+                "Old Bronze Earring.png",
+                "Old Combined Blade.png",
+                "Old Crystal Belt.png",
+                "Old Crystal Earring.png",
+                "Old Crystal Necklace.png",
+                "Old Crystal Ring.png",
+                "Old Curse Necklace.png",
+                "Old Diamond Ring.png",
+                "Old Draki Supply Box.png",
+                "Old Elemental Necklace.png",
+                "Old Elemental Pendant.png",
+                "Old Elf Belt.png",
+                "Old Elf Metal Earring.png",
+                "Old Elf Ring.png",
+                "Old Emerald Ring.png",
+                "Old Fire Belt.png",
+                "Old Flame Ring.png",
+                "Old Goddess Necklace.png",
+                "Old Gold Earring.png",
+                "Old Gold Ring.png",
+                "Old Green Dragon Necklace.png",
+                "Old Health Necklace.png",
+                "Old Ice Belt.png",
+                "Old Imir Ring.png",
+                "Old Intelligence Necklace.png",
+                "Old Kekuri Belt.png",
+                "Old Lightning Belt.png",
+                "Old Mage Earring.png",
+                "Old Magic Power Necklace.png",
+                "Old Mana Belt.png",
+                "Old Mano Earring.png",
+                "Old Mano Ring.png",
+                "Old Necklace of Quickness.png",
+                "Old Opal Earring.png",
+                "Old Opal Ring.png",
+                "Old Platinum Earring.png",
+                "Old Platinum Ring.png",
+                "Old Priest Pendant.png",
+                "Old Priest's Earring.png",
+                "Old Red Dragon Necklace.png",
+                "Old Ring of Courage.png",
+                "Old Ring of Life.png",
+                "Old Rogue's Earring.png",
+                "Old Ruby Ring.png",
+                "Old Secret Silver Earring.png",
+                "Old Shio Tears.png",
+                "Old Short Blade.png",
+                "Old Silver Earring.png",
+                "Old Silver Ring.png",
+                "Old Skeleton Belt.png",
+                "Old Strength Necklace.png",
+                "Old War Hammer.png",
+                "Old Warrior Pendant.png",
+                "Old Warrior's Earring.png",
+                "Old White Dragon Necklace.png",
+                "Old White Silver Earring.png"
             ];
 
             // Turkce / alternatif / kisaltma isim eslestirmeleri (uzantisiz dosya adina gore)
