@@ -3090,8 +3090,10 @@
                                     <span class="pus-rate-pill">400 Cash: <b>242,27 TL</b></span>
                                     <span class="pus-rate-pill">1x Genie (1 Saat): <b>7,45 Cash (4,51 TL)</b></span>
                                     <span class="pus-rate-pill">1x Genie Hammer: <b>3,30 Cash (2,00 TL)</b></span>
-                                    <span class="pus-rate-pill">1x TS (Oyun İçi): <b>400K (0,004 GB)</b></span>
-                                    <span class="pus-rate-pill">Oyun İçi Gold: <b>M ÷ 100 × GB Kuru</b></span>
+                                    <span class="pus-rate-pill">1x TS: <b>400K (0,4M)</b></span>
+                                    <span class="pus-rate-pill">Hera TS (20'li 249 KC): <b>12,45 Cash</b></span>
+                                    <span class="pus-rate-pill">Oreads (Mor Peri): <b>699 Cash ÷ 30 Gün</b></span>
+                                    <span class="pus-rate-pill">1 GB = <b>100M</b></span>
                                 </div>
                             </div>
 
@@ -3109,9 +3111,54 @@
                                 </div>
 
                                 <div class="pus-input-card">
-                                    <label>TS (Trans. Scroll) <span class="unit-tag">Adet (400K)</span></label>
-                                    <input type="text" id="fEntryTsAdet" class="form-control" style="padding:6px 8px;" placeholder="Örn: 40" oninput="farmTaslakOzetGuncelle()">
-                                    <div class="sub-calc" id="fLblTsTl">0,00 TL (0,00 GB)</div>
+                                    <label>TS (Trans. Scroll) <span class="unit-tag">Adet &amp; Fiyat (K)</span></label>
+                                    <div style="display:flex; gap:4px;">
+                                        <input type="text" id="fEntryTsAdet" class="form-control" style="padding:6px 6px; width:50%;" placeholder="Adet" oninput="farmTaslakOzetGuncelle()">
+                                        <input type="text" id="fEntryTsFiyat" class="form-control" style="padding:6px 6px; width:50%;" placeholder="400 (K)" value="400" oninput="farmTaslakOzetGuncelle()">
+                                    </div>
+                                    <div class="sub-calc" id="fLblTsTl">0,00 TL (0,000 GB)</div>
+                                </div>
+
+                                <div class="pus-input-card">
+                                    <label>Mana Gideri <span class="unit-tag">Adet &amp; Fiyat (K)</span></label>
+                                    <div style="display:flex; gap:4px;">
+                                        <input type="text" id="fEntryManaAdet" class="form-control" style="padding:6px 6px; width:50%;" placeholder="Adet" oninput="farmTaslakOzetGuncelle()">
+                                        <input type="text" id="fEntryManaFiyat" class="form-control" style="padding:6px 6px; width:50%;" placeholder="4 (K)" value="4" oninput="farmTaslakOzetGuncelle()">
+                                    </div>
+                                    <div class="sub-calc" id="fLblManaTl">0,00 TL (0,000 GB)</div>
+                                </div>
+
+                                <div class="pus-input-card">
+                                    <label>Magic Hammer <span class="unit-tag">Adet &amp; Fiyat (K)</span></label>
+                                    <div style="display:flex; gap:4px;">
+                                        <input type="text" id="fEntryMagicHammerAdet" class="form-control" style="padding:6px 6px; width:50%;" placeholder="Adet" oninput="farmTaslakOzetGuncelle()">
+                                        <input type="text" id="fEntryMagicHammerFiyat" class="form-control" style="padding:6px 6px; width:50%;" placeholder="100 (K)" value="100" oninput="farmTaslakOzetGuncelle()">
+                                    </div>
+                                    <div class="sub-calc" id="fLblMagicHammerTl">0,00 TL (0,000 GB)</div>
+                                </div>
+
+                                <div class="pus-input-card">
+                                    <label>Hera TS (El Morad) <span class="unit-tag">249 KC / 20 Adet</span></label>
+                                    <input type="text" id="fEntryHeraTsAdet" class="form-control" style="padding:6px 8px;" placeholder="Kullanılan Adet" oninput="farmTaslakOzetGuncelle()">
+                                    <div class="sub-calc" id="fLblHeraTsTl">0,00 TL (0,00 Cash)</div>
+                                </div>
+
+                                <div class="pus-input-card">
+                                    <label>Basic Attack Scroll <span class="unit-tag">Adet &amp; Fiyat (K)</span></label>
+                                    <div style="display:flex; gap:4px;">
+                                        <input type="text" id="fEntryBasicAttackAdet" class="form-control" style="padding:6px 6px; width:50%;" placeholder="Adet" oninput="farmTaslakOzetGuncelle()">
+                                        <input type="text" id="fEntryBasicAttackFiyat" class="form-control" style="padding:6px 6px; width:50%;" placeholder="200 (K)" value="200" oninput="farmTaslakOzetGuncelle()">
+                                    </div>
+                                    <div class="sub-calc" id="fLblBasicAttackTl">0,00 TL (0,000 GB)</div>
+                                </div>
+
+                                <div class="pus-input-card">
+                                    <label>Basic Defense Scroll <span class="unit-tag">Adet &amp; Fiyat (K)</span></label>
+                                    <div style="display:flex; gap:4px;">
+                                        <input type="text" id="fEntryBasicDefenseAdet" class="form-control" style="padding:6px 6px; width:50%;" placeholder="Adet" oninput="farmTaslakOzetGuncelle()">
+                                        <input type="text" id="fEntryBasicDefenseFiyat" class="form-control" style="padding:6px 6px; width:50%;" placeholder="150 (K)" value="150" oninput="farmTaslakOzetGuncelle()">
+                                    </div>
+                                    <div class="sub-calc" id="fLblBasicDefenseTl">0,00 TL (0,000 GB)</div>
                                 </div>
 
                                 <div class="pus-input-card">
@@ -3352,8 +3399,38 @@
                     <label style="font-size:0.82rem; color:#cbd5e1;">TS (Adet):
                         <input type="text" id="editEvilTsInput" class="form-control" style="width:75px; display:inline-block;" oninput="recalcModalEditCostPreview()">
                     </label>
+                    <label style="font-size:0.82rem; color:#cbd5e1;">TS Fiyat (K):
+                        <input type="text" id="editEvilTsFiyatInput" class="form-control" style="width:75px; display:inline-block;" oninput="recalcModalEditCostPreview()">
+                    </label>
                     <label style="font-size:0.82rem; color:#cbd5e1;">Oyun İçi Gold (M):
                         <input type="text" id="editEvilEkstraInput" class="form-control" style="width:90px; display:inline-block;" oninput="recalcModalEditCostPreview()">
+                    </label>
+                    <label style="font-size:0.82rem; color:#cbd5e1;">Mana Adet:
+                        <input type="text" id="editEvilManaAdetInput" class="form-control" style="width:65px; display:inline-block;" oninput="recalcModalEditCostPreview()">
+                    </label>
+                    <label style="font-size:0.82rem; color:#cbd5e1;">Mana Fiyat (K):
+                        <input type="text" id="editEvilManaFiyatInput" class="form-control" style="width:75px; display:inline-block;" oninput="recalcModalEditCostPreview()">
+                    </label>
+                    <label style="font-size:0.82rem; color:#cbd5e1;">Magic Hammer Adet:
+                        <input type="text" id="editEvilMagicHammerAdetInput" class="form-control" style="width:65px; display:inline-block;" oninput="recalcModalEditCostPreview()">
+                    </label>
+                    <label style="font-size:0.82rem; color:#cbd5e1;">Magic Hammer Fiyat (K):
+                        <input type="text" id="editEvilMagicHammerFiyatInput" class="form-control" style="width:75px; display:inline-block;" oninput="recalcModalEditCostPreview()">
+                    </label>
+                    <label style="font-size:0.82rem; color:#cbd5e1;">Hera TS Adet:
+                        <input type="text" id="editEvilHeraTsAdetInput" class="form-control" style="width:65px; display:inline-block;" oninput="recalcModalEditCostPreview()">
+                    </label>
+                    <label style="font-size:0.82rem; color:#cbd5e1;">Basic Attack Adet:
+                        <input type="text" id="editEvilBasicAttackAdetInput" class="form-control" style="width:65px; display:inline-block;" oninput="recalcModalEditCostPreview()">
+                    </label>
+                    <label style="font-size:0.82rem; color:#cbd5e1;">Basic Attack Fiyat (K):
+                        <input type="text" id="editEvilBasicAttackFiyatInput" class="form-control" style="width:75px; display:inline-block;" oninput="recalcModalEditCostPreview()">
+                    </label>
+                    <label style="font-size:0.82rem; color:#cbd5e1;">Basic Defense Adet:
+                        <input type="text" id="editEvilBasicDefenseAdetInput" class="form-control" style="width:65px; display:inline-block;" oninput="recalcModalEditCostPreview()">
+                    </label>
+                    <label style="font-size:0.82rem; color:#cbd5e1;">Basic Defense Fiyat (K):
+                        <input type="text" id="editEvilBasicDefenseFiyatInput" class="form-control" style="width:75px; display:inline-block;" oninput="recalcModalEditCostPreview()">
                     </label>
                 </div>
                 <div id="editEvilCostPreviewText" style="margin-top:8px; font-size:0.82rem; font-weight:700; color:#34d399;"></div>
@@ -3551,6 +3628,28 @@
                 </div>
             </div>
 
+            <!-- 8. Oreads Voucher (Mor Peri) -->
+            <div class="pus-item-row">
+                <div>
+                    <div class="pus-item-title">Oreads Voucher (Mor Peri)</div>
+                    <div class="pus-item-sub">699 Cash ÷ 30 gün × Kendi Karakter Adedi (1 karaktere alınır)</div>
+                </div>
+                <div class="pus-item-controls">
+                    <label class="pus-pill-check">
+                        <input type="checkbox" id="pusOreadsCheck" onchange="onDigerPusInputChange()">
+                        <span>Aktif</span>
+                    </label>
+                    <label style="font-size:0.78rem; color:#cbd5e1; display:inline-flex; align-items:center; gap:5px;">
+                        <span>Karakter:</span>
+                        <input type="number" id="pusOreadsKarAdetInput" class="form-control" min="0" step="1" value="1" style="width:74px; padding:5px 7px; text-align:center;" oninput="onDigerPusInputChange()">
+                    </label>
+                </div>
+                <div class="pus-item-total">
+                    <div class="tl-main" id="pusOreadsTlLbl">0,00 TL/gün</div>
+                    <div class="cash-sub" id="pusOreadsCashLbl">0,00 Cash/gün</div>
+                </div>
+            </div>
+
             <div class="pus-summary-bar" style="margin-top:4px;">
                 <div>
                     <div style="font-weight:800; color:#fff; font-size:0.95rem;">
@@ -3726,6 +3825,10 @@
         const GENIE_1_SAAT_CASH = 149.0 / 20.0;        // 7.45 Cash
         const HAMMER_1_ADET_CASH = 99.0 / 30.0;        // 3.30 Cash
         const TS_1_ADET_M = 0.4;                       // 400.000 Coin = 0.4 M (0.004 GB)
+        const HERA_400_CASH_TL = 237.50;
+        const HERA_1_CASH_TL = HERA_400_CASH_TL / 400.0;
+        const HERA_1_ADET_CASH = 249.0 / 20.0;         // 12.45 Cash
+        const OREADS_AYLIK_CASH = 699.0;               // 699 Cash / 30 gün
 
         let currentMemberUser = null;
         let isAdminLoggedIn = false;
@@ -3799,7 +3902,9 @@
             pathosSag: false,
             pathosSol: false,
             tattooAktif: false,
-            wingsAktif: false
+            wingsAktif: false,
+            oreadsAktif: false,
+            oreadsKarAdet: 1
         };
         let digerPusState = { ...defaultDigerPusState };
 
@@ -3836,6 +3941,8 @@
             setChk('pusPathosSolCheck', st.pathosSol);
             setChk('pusTattooCheck', st.tattooAktif);
             setChk('pusWingsCheck', st.wingsAktif);
+            setChk('pusOreadsCheck', st.oreadsAktif);
+            setVal('pusOreadsKarAdetInput', st.oreadsKarAdet ?? 1);
         }
 
         function readDigerPusFromInputs() {
@@ -3857,7 +3964,9 @@
                 pathosSag: chk('pusPathosSagCheck'),
                 pathosSol: chk('pusPathosSolCheck'),
                 tattooAktif: chk('pusTattooCheck'),
-                wingsAktif: chk('pusWingsCheck')
+                wingsAktif: chk('pusWingsCheck'),
+                oreadsAktif: chk('pusOreadsCheck'),
+                oreadsKarAdet: numOr('pusOreadsKarAdetInput', 0)
             };
             return digerPusState;
         }
@@ -3890,7 +3999,11 @@
             // Dragon Wings: 899 Cash / 30 gun * karakter sayisi
             const wingsCash = st.wingsAktif ? ((899.0 / 30.0) * chars) : 0;
 
-            const totalCash = dcCash + vipCash + bagCash + valkyrieCash + pathosCash + tattooCash + wingsCash;
+            // Oreads Voucher (Mor Peri): 699 Cash / 30 gun * kendi karakter adedi
+            const oreadsKar = Math.max(0, Number(st.oreadsKarAdet) || 0);
+            const oreadsCash = st.oreadsAktif ? ((OREADS_AYLIK_CASH / 30.0) * oreadsKar) : 0;
+
+            const totalCash = dcCash + vipCash + bagCash + valkyrieCash + pathosCash + tattooCash + wingsCash + oreadsCash;
             const totalTl = totalCash * birimCashTl;
 
             return {
@@ -3904,6 +4017,7 @@
                 pathos: { cash: pathosCash, tl: pathosCash * birimCashTl },
                 tattoo: { cash: tattooCash, tl: tattooCash * birimCashTl },
                 wings: { cash: wingsCash, tl: wingsCash * birimCashTl },
+                oreads: { cash: oreadsCash, tl: oreadsCash * birimCashTl, kar: oreadsKar },
                 totalCash,
                 totalTl,
                 monthlyTl: totalTl * 30
@@ -3930,6 +4044,7 @@
             setPair('pusPathosTlLbl', 'pusPathosCashLbl', r.pathos);
             setPair('pusTattooTlLbl', 'pusTattooCashLbl', r.tattoo);
             setPair('pusWingsTlLbl', 'pusWingsCashLbl', r.wings);
+            setPair('pusOreadsTlLbl', 'pusOreadsCashLbl', r.oreads);
 
             const mTl = document.getElementById('pusModalToplamTl');
             const mCash = document.getElementById('pusModalToplamCash');
@@ -5435,7 +5550,16 @@
             farmPazariYenidenHesapla();
         });
 
-        function hesaplaDetayliGunMaliyeti(genieSaat, hammerAdet, tsAdet, goldM, gbKur, legacySabitTl = 0) {
+        function formatMFromK(kAmount) {
+            const mVal = (Number(kAmount) || 0) / 1000.0;
+            if (Math.abs(mVal) >= 100) {
+                const gbVal = mVal / 100.0;
+                return `${mVal.toLocaleString('tr-TR', { maximumFractionDigits: 1 })}M (${gbVal.toFixed(2).replace('.', ',')} GB)`;
+            }
+            return `${mVal.toLocaleString('tr-TR', { maximumFractionDigits: 2 })}M`;
+        }
+
+        function hesaplaDetayliGunMaliyeti(genieSaat, hammerAdet, tsAdet, goldM, gbKur, legacySabitTl = 0, extra = {}) {
             const gSaat = Math.max(0, Number(genieSaat) || 0);
             const hAdet = Math.max(0, Number(hammerAdet) || 0);
             const tAdet = Math.max(0, Number(tsAdet) || 0);
@@ -5443,14 +5567,43 @@
             const kur = Math.max(0, Number(gbKur) || 0);
             const eskiTl = Math.max(0, Number(legacySabitTl) || 0);
 
+            const tsFiyatK = (extra.ts_fiyat !== undefined && extra.ts_fiyat !== null) ? Math.max(0, Number(extra.ts_fiyat) || 0) : 400; // K
+            const tsGb = (tAdet * tsFiyatK) / 100000.0; // 100000 K = 100 M = 1 GB
+            const tsTl = tsGb * kur;
+
+            const manaAdet = Math.max(0, Number(extra.mana_adet) || 0);
+            const manaFiyat = Math.max(0, Number(extra.mana_fiyat) || 0); // K (4 = 4k = 4.000)
+            const manaGb = (manaAdet * manaFiyat) / 100000.0;
+            const manaTl = manaGb * kur;
+
+            const mhAdet = Math.max(0, Number(extra.magic_hammer_adet) || 0);
+            const mhFiyat = Math.max(0, Number(extra.magic_hammer_fiyat) || 0); // K
+            const mhGb = (mhAdet * mhFiyat) / 100000.0;
+            const mhTl = mhGb * kur;
+
+            const heraAdet = Math.max(0, Number(extra.hera_ts_adet) || 0);
+            const heraCash = heraAdet * HERA_1_ADET_CASH;
+            const heraTl = heraCash * HERA_1_CASH_TL;
+
+            const baAdet = Math.max(0, Number(extra.basic_attack_adet) || 0);
+            const baFiyat = Math.max(0, Number(extra.basic_attack_fiyat) || 0); // K
+            const baGb = (baAdet * baFiyat) / 100000.0;
+            const baTl = baGb * kur;
+
+            const bdAdet = Math.max(0, Number(extra.basic_defense_adet) || 0);
+            const bdFiyat = Math.max(0, Number(extra.basic_defense_fiyat) || 0); // K
+            const bdGb = (bdAdet * bdFiyat) / 100000.0;
+            const bdTl = bdGb * kur;
+
+            const basicAdet = Math.max(0, Number(extra.basic_scroll_adet) || 0);
+            const basicFiyat = Math.max(0, Number(extra.basic_scroll_fiyat) || 0);
+            const basicTl = (basicAdet * basicFiyat / 100.0) * kur;
+
             const genieCash = gSaat * GENIE_1_SAAT_CASH;
             const genieTl = genieCash * PUS_1_CASH_TL;
 
             const hammerCash = hAdet * HAMMER_1_ADET_CASH;
             const hammerTl = hammerCash * PUS_1_CASH_TL;
-
-            const tsGb = (tAdet * TS_1_ADET_M) / 100.0; // 1 GB = 100 M
-            const tsTl = tsGb * kur;
 
             const goldGb = gM / 100.0; // Girilen M miktarı -> GB (100M = 1GB)
             const goldTl = (goldGb * kur) + eskiTl;
@@ -5459,8 +5612,8 @@
             const digerPusCash = digerPusRes.totalCash;
             const digerPusTl = digerPusRes.totalTl;
 
-            const toplamCash = genieCash + hammerCash + digerPusCash;
-            const toplamTl = genieTl + hammerTl + tsTl + goldTl + digerPusTl;
+            const toplamCash = genieCash + hammerCash + heraCash + digerPusCash;
+            const toplamTl = genieTl + hammerTl + tsTl + manaTl + mhTl + heraTl + baTl + bdTl + basicTl + goldTl + digerPusTl;
 
             return {
                 genie_saat: gSaat,
@@ -5470,8 +5623,31 @@
                 hammer_cash: hammerCash,
                 hammer_tl: hammerTl,
                 ts_adet: tAdet,
+                ts_fiyat: tsFiyatK,
                 ts_gb: tsGb,
                 ts_tl: tsTl,
+                mana_adet: manaAdet,
+                mana_fiyat: manaFiyat,
+                mana_gb: manaGb,
+                mana_tl: manaTl,
+                magic_hammer_adet: mhAdet,
+                magic_hammer_fiyat: mhFiyat,
+                magic_hammer_gb: mhGb,
+                magic_hammer_tl: mhTl,
+                hera_ts_adet: heraAdet,
+                hera_ts_cash: heraCash,
+                hera_ts_tl: heraTl,
+                basic_attack_adet: baAdet,
+                basic_attack_fiyat: baFiyat,
+                basic_attack_gb: baGb,
+                basic_attack_tl: baTl,
+                basic_defense_adet: bdAdet,
+                basic_defense_fiyat: bdFiyat,
+                basic_defense_gb: bdGb,
+                basic_defense_tl: bdTl,
+                basic_scroll_adet: basicAdet,
+                basic_scroll_fiyat: basicFiyat,
+                basic_scroll_tl: basicTl,
                 gold_m: gM,
                 gold_gb: goldGb,
                 gold_tl: goldTl,
@@ -5497,7 +5673,21 @@
                     gun.ts_adet || 0,
                     gun.gold_m || 0,
                     gbKur,
-                    0
+                    0,
+                    {
+                        ts_fiyat: gun.ts_fiyat !== undefined ? gun.ts_fiyat : 400,
+                        mana_adet: gun.mana_adet || 0,
+                        mana_fiyat: gun.mana_fiyat || 0,
+                        magic_hammer_adet: gun.magic_hammer_adet || 0,
+                        magic_hammer_fiyat: gun.magic_hammer_fiyat || 0,
+                        hera_ts_adet: gun.hera_ts_adet || 0,
+                        basic_attack_adet: gun.basic_attack_adet || 0,
+                        basic_attack_fiyat: gun.basic_attack_fiyat || 0,
+                        basic_defense_adet: gun.basic_defense_adet || 0,
+                        basic_defense_fiyat: gun.basic_defense_fiyat || 0,
+                        basic_scroll_adet: gun.basic_scroll_adet || 0,
+                        basic_scroll_fiyat: gun.basic_scroll_fiyat || 0
+                    }
                 );
                 const extraPus = Number(gun.diger_pus_tl || 0);
                 if (extraPus > 0 && base.diger_pus_tl === 0) {
@@ -5572,10 +5762,32 @@
             const gSaat = Math.max(0, parseFarmNum(document.getElementById('fEntryGenieSaat')?.value) || 0);
             const hAdet = Math.max(0, parseFarmNum(document.getElementById('fEntryHammerAdet')?.value) || 0);
             const tAdet = Math.max(0, parseFarmNum(document.getElementById('fEntryTsAdet')?.value) || 0);
+            const tFiyat = Math.max(0, parseFarmNum(document.getElementById('fEntryTsFiyat')?.value) || 0);
             const gM = Math.max(0, parseFarmNum(document.getElementById('fEntryEkstraMaliyet')?.value) || 0);
             const kur = Math.max(0, parseFarmNum(document.getElementById('fEntryEvilKur')?.value) || 0);
 
-            const mCost = hesaplaDetayliGunMaliyeti(gSaat, hAdet, tAdet, gM, kur, 0);
+            const manaAdet = Math.max(0, parseFarmNum(document.getElementById('fEntryManaAdet')?.value) || 0);
+            const manaFiyat = Math.max(0, parseFarmNum(document.getElementById('fEntryManaFiyat')?.value) || 0);
+            const mhAdet = Math.max(0, parseFarmNum(document.getElementById('fEntryMagicHammerAdet')?.value) || 0);
+            const mhFiyat = Math.max(0, parseFarmNum(document.getElementById('fEntryMagicHammerFiyat')?.value) || 0);
+            const heraAdet = Math.max(0, parseFarmNum(document.getElementById('fEntryHeraTsAdet')?.value) || 0);
+            const baAdet = Math.max(0, parseFarmNum(document.getElementById('fEntryBasicAttackAdet')?.value) || 0);
+            const baFiyat = Math.max(0, parseFarmNum(document.getElementById('fEntryBasicAttackFiyat')?.value) || 0);
+            const bdAdet = Math.max(0, parseFarmNum(document.getElementById('fEntryBasicDefenseAdet')?.value) || 0);
+            const bdFiyat = Math.max(0, parseFarmNum(document.getElementById('fEntryBasicDefenseFiyat')?.value) || 0);
+
+            const mCost = hesaplaDetayliGunMaliyeti(gSaat, hAdet, tAdet, gM, kur, 0, {
+                ts_fiyat: tFiyat,
+                mana_adet: manaAdet,
+                mana_fiyat: manaFiyat,
+                magic_hammer_adet: mhAdet,
+                magic_hammer_fiyat: mhFiyat,
+                hera_ts_adet: heraAdet,
+                basic_attack_adet: baAdet,
+                basic_attack_fiyat: baFiyat,
+                basic_defense_adet: bdAdet,
+                basic_defense_fiyat: bdFiyat
+            });
 
             const genieSub = document.getElementById('fLblGenieTl');
             if (genieSub) {
@@ -5587,11 +5799,31 @@
             }
             const tsSub = document.getElementById('fLblTsTl');
             if (tsSub) {
-                tsSub.innerText = `${formatFarmTl(mCost.ts_tl)} (${mCost.ts_gb.toFixed(2).replace('.', ',')} GB)`;
+                tsSub.innerText = `${formatFarmTl(mCost.ts_tl)} (${formatMFromK(tAdet * tFiyat)})`;
+            }
+            const manaSub = document.getElementById('fLblManaTl');
+            if (manaSub) {
+                manaSub.innerText = `${formatFarmTl(mCost.mana_tl)} (${formatMFromK(manaAdet * manaFiyat)})`;
+            }
+            const mhSub = document.getElementById('fLblMagicHammerTl');
+            if (mhSub) {
+                mhSub.innerText = `${formatFarmTl(mCost.magic_hammer_tl)} (${formatMFromK(mhAdet * mhFiyat)})`;
+            }
+            const heraSub = document.getElementById('fLblHeraTsTl');
+            if (heraSub) {
+                heraSub.innerText = `${formatFarmTl(mCost.hera_ts_tl)} (${mCost.hera_ts_cash.toFixed(2).replace('.', ',')} Cash)`;
+            }
+            const baSub = document.getElementById('fLblBasicAttackTl');
+            if (baSub) {
+                baSub.innerText = `${formatFarmTl(mCost.basic_attack_tl)} (${formatMFromK(baAdet * baFiyat)})`;
+            }
+            const bdSub = document.getElementById('fLblBasicDefenseTl');
+            if (bdSub) {
+                bdSub.innerText = `${formatFarmTl(mCost.basic_defense_tl)} (${formatMFromK(bdAdet * bdFiyat)})`;
             }
             const extraSub = document.getElementById('fLblEkstraTl');
             if (extraSub) {
-                extraSub.innerText = `${formatFarmTl(mCost.gold_tl)} (${mCost.gold_gb.toFixed(3).replace('.', ',')} GB)`;
+                extraSub.innerText = `${formatFarmTl(mCost.gold_tl)} (${gM.toLocaleString('tr-TR', { maximumFractionDigits: 1 })}M)`;
             }
 
             const totalCostBox = document.getElementById('fLblToplamMasrafKutu');
@@ -5606,6 +5838,11 @@
                     `Genie: <b>${formatFarmTl(mCost.genie_tl)}</b> • ` +
                     `Hammer: <b>${formatFarmTl(mCost.hammer_tl)}</b> • ` +
                     `TS: <b>${formatFarmTl(mCost.ts_tl)}</b> • ` +
+                    `Mana: <b>${formatFarmTl(mCost.mana_tl)}</b> • ` +
+                    `Magic H.: <b>${formatFarmTl(mCost.magic_hammer_tl)}</b> • ` +
+                    `Hera TS: <b>${formatFarmTl(mCost.hera_ts_tl)}</b> • ` +
+                    `Basic Atk: <b>${formatFarmTl(mCost.basic_attack_tl)}</b> • ` +
+                    `Basic Def: <b>${formatFarmTl(mCost.basic_defense_tl)}</b> • ` +
                     `Gold: <b>${formatFarmTl(mCost.gold_tl)}</b> • ` +
                     `Diğer PUS: <b>${formatFarmTl(mCost.diger_pus_tl)}</b>`;
             }
@@ -5698,7 +5935,17 @@
             const gSaat = Math.max(0, parseFarmNum(document.getElementById('fEntryGenieSaat')?.value) || 0);
             const hAdet = Math.max(0, parseFarmNum(document.getElementById('fEntryHammerAdet')?.value) || 0);
             const tAdet = Math.max(0, parseFarmNum(document.getElementById('fEntryTsAdet')?.value) || 0);
+            const tFiyat = Math.max(0, parseFarmNum(document.getElementById('fEntryTsFiyat')?.value) || 0);
             const gM = Math.max(0, parseFarmNum(document.getElementById('fEntryEkstraMaliyet')?.value) || 0);
+            const manaAdet = Math.max(0, parseFarmNum(document.getElementById('fEntryManaAdet')?.value) || 0);
+            const manaFiyat = Math.max(0, parseFarmNum(document.getElementById('fEntryManaFiyat')?.value) || 0);
+            const mhAdet = Math.max(0, parseFarmNum(document.getElementById('fEntryMagicHammerAdet')?.value) || 0);
+            const mhFiyat = Math.max(0, parseFarmNum(document.getElementById('fEntryMagicHammerFiyat')?.value) || 0);
+            const heraAdet = Math.max(0, parseFarmNum(document.getElementById('fEntryHeraTsAdet')?.value) || 0);
+            const baAdet = Math.max(0, parseFarmNum(document.getElementById('fEntryBasicAttackAdet')?.value) || 0);
+            const baFiyat = Math.max(0, parseFarmNum(document.getElementById('fEntryBasicAttackFiyat')?.value) || 0);
+            const bdAdet = Math.max(0, parseFarmNum(document.getElementById('fEntryBasicDefenseAdet')?.value) || 0);
+            const bdFiyat = Math.max(0, parseFarmNum(document.getElementById('fEntryBasicDefenseFiyat')?.value) || 0);
 
             if (isNaN(gunNo) || gunNo <= 0 || !tarih) {
                 showCustomAlert("Lütfen geçerli bir Gün numarası ve Tarih girin.", "UYARI");
@@ -5731,7 +5978,18 @@
                 });
             });
 
-            const mCost = hesaplaDetayliGunMaliyeti(gSaat, hAdet, tAdet, gM, aktifKur, 0);
+            const mCost = hesaplaDetayliGunMaliyeti(gSaat, hAdet, tAdet, gM, aktifKur, 0, {
+                ts_fiyat: tFiyat,
+                mana_adet: manaAdet,
+                mana_fiyat: manaFiyat,
+                magic_hammer_adet: mhAdet,
+                magic_hammer_fiyat: mhFiyat,
+                hera_ts_adet: heraAdet,
+                basic_attack_adet: baAdet,
+                basic_attack_fiyat: baFiyat,
+                basic_defense_adet: bdAdet,
+                basic_defense_fiyat: bdFiyat
+            });
             const maliyetToplam = mCost.toplam_tl;
             const netKar = dropToplam - maliyetToplam;
 
@@ -5743,6 +6001,16 @@
                 genie_saat: gSaat,
                 hammer_adet: hAdet,
                 ts_adet: tAdet,
+                ts_fiyat: tFiyat,
+                mana_adet: manaAdet,
+                mana_fiyat: manaFiyat,
+                magic_hammer_adet: mhAdet,
+                magic_hammer_fiyat: mhFiyat,
+                hera_ts_adet: heraAdet,
+                basic_attack_adet: baAdet,
+                basic_attack_fiyat: baFiyat,
+                basic_defense_adet: bdAdet,
+                basic_defense_fiyat: bdFiyat,
                 gold_m: gM,
                 diger_pus_tl: mCost.diger_pus_tl,
                 diger_pus_snapshot: { ...digerPusState },
@@ -5808,7 +6076,12 @@
                     `<b>PUS &amp; TS Masraf Kırılımı (Kur: ${formatFarmTl(gun.gun_gb_kur || gun.gb_kur || 0)}):</b> ` +
                     `Genie (${bd.genie_saat}s / ${bd.genie_cash.toFixed(1)} Cash) = <b>${formatFarmTl(bd.genie_tl)}</b> • ` +
                     `Hammer (${bd.hammer_adet}ad / ${bd.hammer_cash.toFixed(1)} Cash) = <b>${formatFarmTl(bd.hammer_tl)}</b> • ` +
-                    `TS (${bd.ts_adet}ad / ${bd.ts_gb.toFixed(2)} GB) = <b>${formatFarmTl(bd.ts_tl)}</b> • ` +
+                    `TS (${bd.ts_adet}ad / ${formatMFromK(bd.ts_adet * bd.ts_fiyat)}) = <b>${formatFarmTl(bd.ts_tl)}</b> • ` +
+                    `Mana (${bd.mana_adet}ad) = <b>${formatFarmTl(bd.mana_tl)}</b> • ` +
+                    `Magic H. (${bd.magic_hammer_adet}ad) = <b>${formatFarmTl(bd.magic_hammer_tl)}</b> • ` +
+                    `Hera TS (${bd.hera_ts_adet}ad / ${bd.hera_ts_cash.toFixed(2)} Cash) = <b>${formatFarmTl(bd.hera_ts_tl)}</b> • ` +
+                    `Basic Atk (${bd.basic_attack_adet}ad) = <b>${formatFarmTl(bd.basic_attack_tl)}</b> • ` +
+                    `Basic Def (${bd.basic_defense_adet}ad) = <b>${formatFarmTl(bd.basic_defense_tl)}</b> • ` +
                     `Gold (${bd.gold_m}M / ${bd.gold_gb.toFixed(3)} GB) = <b>${formatFarmTl(bd.gold_tl)}</b> • ` +
                     `Diğer PUS = <b>${formatFarmTl(bd.diger_pus_tl)}</b>`;
             }
@@ -5854,7 +6127,17 @@
             document.getElementById('editEvilGenieInput').value = bd.genie_saat || 0;
             document.getElementById('editEvilHammerInput').value = bd.hammer_adet || 0;
             document.getElementById('editEvilTsInput').value = bd.ts_adet || 0;
+            if (document.getElementById('editEvilTsFiyatInput')) document.getElementById('editEvilTsFiyatInput').value = bd.ts_fiyat !== undefined ? bd.ts_fiyat : 400;
             document.getElementById('editEvilEkstraInput').value = bd.gold_m || 0;
+            document.getElementById('editEvilManaAdetInput').value = bd.mana_adet || 0;
+            document.getElementById('editEvilManaFiyatInput').value = bd.mana_fiyat || 0;
+            document.getElementById('editEvilMagicHammerAdetInput').value = bd.magic_hammer_adet || 0;
+            document.getElementById('editEvilMagicHammerFiyatInput').value = bd.magic_hammer_fiyat || 0;
+            document.getElementById('editEvilHeraTsAdetInput').value = bd.hera_ts_adet || 0;
+            document.getElementById('editEvilBasicAttackAdetInput').value = bd.basic_attack_adet || 0;
+            document.getElementById('editEvilBasicAttackFiyatInput').value = bd.basic_attack_fiyat || 0;
+            document.getElementById('editEvilBasicDefenseAdetInput').value = bd.basic_defense_adet || 0;
+            document.getElementById('editEvilBasicDefenseFiyatInput').value = bd.basic_defense_fiyat || 0;
             recalcModalEditCostPreview();
         }
 
@@ -5862,10 +6145,31 @@
             const gSaat = Math.max(0, parseFarmNum(document.getElementById('editEvilGenieInput')?.value) || 0);
             const hAdet = Math.max(0, parseFarmNum(document.getElementById('editEvilHammerInput')?.value) || 0);
             const tAdet = Math.max(0, parseFarmNum(document.getElementById('editEvilTsInput')?.value) || 0);
+            const tFiyat = Math.max(0, parseFarmNum(document.getElementById('editEvilTsFiyatInput')?.value) || 0);
             const gM = Math.max(0, parseFarmNum(document.getElementById('editEvilEkstraInput')?.value) || 0);
             const kur = Math.max(0, parseFarmNum(document.getElementById('editEvilGunKurInput')?.value) || 0);
+            const manaAdet = Math.max(0, parseFarmNum(document.getElementById('editEvilManaAdetInput')?.value) || 0);
+            const manaFiyat = Math.max(0, parseFarmNum(document.getElementById('editEvilManaFiyatInput')?.value) || 0);
+            const mhAdet = Math.max(0, parseFarmNum(document.getElementById('editEvilMagicHammerAdetInput')?.value) || 0);
+            const mhFiyat = Math.max(0, parseFarmNum(document.getElementById('editEvilMagicHammerFiyatInput')?.value) || 0);
+            const heraAdet = Math.max(0, parseFarmNum(document.getElementById('editEvilHeraTsAdetInput')?.value) || 0);
+            const baAdet = Math.max(0, parseFarmNum(document.getElementById('editEvilBasicAttackAdetInput')?.value) || 0);
+            const baFiyat = Math.max(0, parseFarmNum(document.getElementById('editEvilBasicAttackFiyatInput')?.value) || 0);
+            const bdAdet = Math.max(0, parseFarmNum(document.getElementById('editEvilBasicDefenseAdetInput')?.value) || 0);
+            const bdFiyat = Math.max(0, parseFarmNum(document.getElementById('editEvilBasicDefenseFiyatInput')?.value) || 0);
 
-            const mCost = hesaplaDetayliGunMaliyeti(gSaat, hAdet, tAdet, gM, kur, 0);
+            const mCost = hesaplaDetayliGunMaliyeti(gSaat, hAdet, tAdet, gM, kur, 0, {
+                ts_fiyat: tFiyat,
+                mana_adet: manaAdet,
+                mana_fiyat: manaFiyat,
+                magic_hammer_adet: mhAdet,
+                magic_hammer_fiyat: mhFiyat,
+                hera_ts_adet: heraAdet,
+                basic_attack_adet: baAdet,
+                basic_attack_fiyat: baFiyat,
+                basic_defense_adet: bdAdet,
+                basic_defense_fiyat: bdFiyat
+            });
             const prevEl = document.getElementById('editEvilCostPreviewText');
             if (prevEl) {
                 prevEl.innerText = `Yeni Günlük Masraf: ${formatFarmTl(mCost.toplam_tl)} (${mCost.toplam_cash.toFixed(2).replace('.', ',')} Cash)`;
@@ -5884,7 +6188,17 @@
             const gSaat = Math.max(0, parseFarmNum(document.getElementById('editEvilGenieInput').value) || 0);
             const hAdet = Math.max(0, parseFarmNum(document.getElementById('editEvilHammerInput').value) || 0);
             const tAdet = Math.max(0, parseFarmNum(document.getElementById('editEvilTsInput').value) || 0);
+            const tFiyat = Math.max(0, parseFarmNum(document.getElementById('editEvilTsFiyatInput')?.value) || 0);
             const gM = Math.max(0, parseFarmNum(document.getElementById('editEvilEkstraInput').value) || 0);
+            const manaAdet = Math.max(0, parseFarmNum(document.getElementById('editEvilManaAdetInput')?.value) || 0);
+            const manaFiyat = Math.max(0, parseFarmNum(document.getElementById('editEvilManaFiyatInput')?.value) || 0);
+            const mhAdet = Math.max(0, parseFarmNum(document.getElementById('editEvilMagicHammerAdetInput')?.value) || 0);
+            const mhFiyat = Math.max(0, parseFarmNum(document.getElementById('editEvilMagicHammerFiyatInput')?.value) || 0);
+            const heraAdet = Math.max(0, parseFarmNum(document.getElementById('editEvilHeraTsAdetInput')?.value) || 0);
+            const baAdet = Math.max(0, parseFarmNum(document.getElementById('editEvilBasicAttackAdetInput')?.value) || 0);
+            const baFiyat = Math.max(0, parseFarmNum(document.getElementById('editEvilBasicAttackFiyatInput')?.value) || 0);
+            const bdAdet = Math.max(0, parseFarmNum(document.getElementById('editEvilBasicDefenseAdetInput')?.value) || 0);
+            const bdFiyat = Math.max(0, parseFarmNum(document.getElementById('editEvilBasicDefenseFiyatInput')?.value) || 0);
 
             if (isNaN(yeniGunNo) || yeniGunNo <= 0 || !yeniTarih) {
                 showCustomAlert("Geçerli Gün numarası ve Tarih girin.", "UYARI");
@@ -5900,7 +6214,18 @@
                 return { ...it, gb_kur: itKur, tl_deger: itTl };
             });
 
-            const mCost = hesaplaDetayliGunMaliyeti(gSaat, hAdet, tAdet, gM, aktifKur, 0);
+            const mCost = hesaplaDetayliGunMaliyeti(gSaat, hAdet, tAdet, gM, aktifKur, 0, {
+                ts_fiyat: tFiyat,
+                mana_adet: manaAdet,
+                mana_fiyat: manaFiyat,
+                magic_hammer_adet: mhAdet,
+                magic_hammer_fiyat: mhFiyat,
+                hera_ts_adet: heraAdet,
+                basic_attack_adet: baAdet,
+                basic_attack_fiyat: baFiyat,
+                basic_defense_adet: bdAdet,
+                basic_defense_fiyat: bdFiyat
+            });
             const netKar = dropToplam - mCost.toplam_tl;
 
             farmState.evil_gunler[idx] = {
@@ -5911,6 +6236,16 @@
                 genie_saat: gSaat,
                 hammer_adet: hAdet,
                 ts_adet: tAdet,
+                ts_fiyat: tFiyat,
+                mana_adet: manaAdet,
+                mana_fiyat: manaFiyat,
+                magic_hammer_adet: mhAdet,
+                magic_hammer_fiyat: mhFiyat,
+                hera_ts_adet: heraAdet,
+                basic_attack_adet: baAdet,
+                basic_attack_fiyat: baFiyat,
+                basic_defense_adet: bdAdet,
+                basic_defense_fiyat: bdFiyat,
                 gold_m: gM,
                 diger_pus_tl: mCost.diger_pus_tl,
                 itemler: updatedItems,
@@ -6029,7 +6364,13 @@
                 if (ozetParcalar.length > 3) ozetHtml += ` (+${ozetParcalar.length - 3})`;
 
                 const harcamaOzet =
-                    `G:${bd.genie_saat}s • H:${bd.hammer_adet} • TS:${bd.ts_adet} • M:${bd.gold_m}` +
+                    `G:${bd.genie_saat}s • H:${bd.hammer_adet} • TS:${bd.ts_adet}` +
+                    (bd.mana_adet > 0 ? ` • Mana:${bd.mana_adet}` : '') +
+                    (bd.magic_hammer_adet > 0 ? ` • MH:${bd.magic_hammer_adet}` : '') +
+                    (bd.hera_ts_adet > 0 ? ` • Hera:${bd.hera_ts_adet}` : '') +
+                    (bd.basic_attack_adet > 0 ? ` • BAtk:${bd.basic_attack_adet}` : '') +
+                    (bd.basic_defense_adet > 0 ? ` • BDef:${bd.basic_defense_adet}` : '') +
+                    ` • M:${bd.gold_m}` +
                     (bd.diger_pus_tl > 0 ? ` • PUS:${formatFarmTl(bd.diger_pus_tl)}` : '');
 
                 const tr = document.createElement('tr');
