@@ -2868,8 +2868,8 @@
                             </div>
 
                             <div class="farm-row-input" style="position:relative;">
-                                <span>Alınan Eşya &amp; Seviye:</span>
-                                <div style="display:flex; align-items:center; gap:6px; width:260px; position:relative;">
+                                <span>Alınan Eşya, Seviye &amp; Adet:</span>
+                                <div style="display:flex; align-items:center; gap:6px; width:320px; position:relative;">
                                     <div class="mr-item-picker-wrap" style="flex:1; min-width:0;" data-picker-target="fEntryItemAd">
                                         <div class="mr-item-input-row">
                                             <span id="previewIcon_fEntryItemAd" class="mr-mini-item-icon" title="Seçili item ikonu"><i class="fa-solid fa-shield-halved"></i></span>
@@ -2880,6 +2880,7 @@
                                     <button type="button" id="btnPazarItemLevel" onclick="togglePazarLevelPopover(event)" class="mr-level-picker-btn" title="+1..+10 ve +1 Rev..+21 Rev seviye seç">
                                         Seviye ▾
                                     </button>
+                                    <input type="number" id="fEntryItemAdet" class="form-control" min="1" step="1" value="1" title="Adet" placeholder="Adet" style="width:66px; padding:7px 6px; text-align:center;">
                                     <div id="pazarLevelPopover" class="mr-level-popover">
                                         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
                                             <span class="mr-level-section-title" style="margin:0;">Normal Seviye (+1 / +10)</span>
@@ -5154,6 +5155,8 @@
         function farmItemAlisEkle() {
             if (!requireMemberForWrite()) return;
             const ad = document.getElementById('fEntryItemAd').value.trim();
+            const adetRaw = parseInt(document.getElementById('fEntryItemAdet')?.value, 10);
+            const adet = (!isNaN(adetRaw) && adetRaw > 0) ? adetRaw : 1;
             const tarihIso = document.getElementById('fEntryItemAlisTarih')?.value || getTodayIsoDate();
             const { alisGb, kurGb, alisTl } = readPazarAlisValues();
 
@@ -5174,11 +5177,12 @@
             const anahtar = ad.toLowerCase();
             const sira = (Number(farmState.item_sayaclari[anahtar]) || 0) + 1;
             farmState.item_sayaclari[anahtar] = sira;
-            const etiket = `${ad} #${sira}`;
+            const etiket = adet > 1 ? `${ad} x${adet} #${sira}` : `${ad} #${sira}`;
 
             farmState.stok_itemler.push({
                 uid: `${anahtar}_${sira}_${Date.now()}`,
                 ad,
+                adet,
                 etiket,
                 alis_mode: pazarAlisInputMode,
                 alis_gb: alisGb,
@@ -5189,6 +5193,7 @@
             });
 
             document.getElementById('fEntryItemAd').value = "";
+            if (document.getElementById('fEntryItemAdet')) document.getElementById('fEntryItemAdet').value = "1";
             if (document.getElementById('fEntryItemAlisGb')) document.getElementById('fEntryItemAlisGb').value = "";
             if (document.getElementById('fEntryItemAlisTlInput')) document.getElementById('fEntryItemAlisTlInput').value = "";
             if (document.getElementById('fEntryItemAlisKur')) document.getElementById('fEntryItemAlisKur').value = "";
@@ -5228,6 +5233,7 @@
             farmState.satis_gecmisi.push({
                 uid: hedef.uid,
                 ad: hedef.ad,
+                adet: Number(hedef.adet || 1),
                 etiket: hedef.etiket,
                 alis_gb: alisGb,
                 gb_kur: Number(hedef.gb_kur || 0),
@@ -5260,6 +5266,7 @@
             farmState.stok_itemler.push({
                 uid: son.uid || `geri_${Date.now()}`,
                 ad: son.ad || son.etiket || "Eşya",
+                adet: Number(son.adet || 1),
                 etiket: son.etiket || "Eşya",
                 alis_gb: Number(son.alis_gb || 0),
                 gb_kur: Number(son.gb_kur || 0),
