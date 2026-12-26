@@ -2519,9 +2519,8 @@
                         <label>Detay Özellikler (Örn: İŞLEMCİ: i5&#10;RAM: 16 GB)</label>
                         <textarea id="newEqSpecs" class="form-control" style="height: 70px; resize: none;" placeholder="İŞLEMCİ: i5&#10;RAM: 16 GB"></textarea>
                     </div>
-                    <div class="form-group" id="mainImgGroup">
-                        <label id="mainImgLabel">Görsel Seç</label>
-                        <input type="file" id="newItemImage" class="form-control" accept="image/*">
+                    <div class="form-group" id="mainImgGroup" style="display:none;">
+                        <small id="mainImgLabel" style="color:var(--text-muted);">Görsel GitHub'daki item isminden otomatik çekilir.</small>
                     </div>
                     <button type="button" onclick="uploadNewRecord()" id="uploadBtn" class="btn-gold" style="width: 100%; margin-top: 5px;">
                         <i class="fa-solid fa-cloud-arrow-up"></i> Seçilen Alana Ekle
@@ -6501,7 +6500,7 @@
             document.getElementById('specsGroup').style.display = isEquipment ? 'flex' : 'none';
             const serverGroup = document.getElementById('marketServerGroup');
             if (serverGroup) serverGroup.style.display = isMarketItem ? 'flex' : 'none';
-            document.getElementById('mainImgGroup').style.display = 'flex';
+            document.getElementById('mainImgGroup').style.display = 'none';
             const upgradeGroup = document.getElementById('newItemUpgradeGroup');
             if (upgradeGroup) {
                 upgradeGroup.style.display = isMarketItem ? 'flex' : 'none';
@@ -6511,7 +6510,7 @@
                 }
             }
             document.getElementById('mainImgLabel').innerText = isMarketItem
-                ? "Eşya Görseli Seç (Boş bırakılırsa seçilen itemin ikonu otomatik kullanılır)"
+                ? "Görsel GitHub'daki item isminden otomatik çekilir."
                 : "Görsel Seç";
         }
 
@@ -7074,6 +7073,28 @@
 
         let editingMarketItemId = null;
 
+        function resolveGithubItemImageUrl(title, upgrade = '') {
+            const raw = `${title || ''} ${upgrade || ''}`.trim();
+            if (!raw) return "https://raw.githubusercontent.com/Musaruzgar07980/Musa-R-ZGAR/main/Goldbar.png";
+            const cleaned = raw
+                .replace(/\s*\([^)]*\)\s*/g, ' ')
+                .replace(/\s*\+\d+(?:\s*Rev)?\s*$/i, '')
+                .trim();
+            const normalized = cleaned
+                .toLowerCase()
+                .replace(/ı/g, 'i')
+                .replace(/İ/g, 'i')
+                .replace(/ğ/g, 'g')
+                .replace(/ü/g, 'u')
+                .replace(/ş/g, 's')
+                .replace(/ö/g, 'o')
+                .replace(/ç/g, 'c')
+                .replace(/[^a-z0-9]+/g, '_')
+                .replace(/^_+|_+$/g, '');
+            const fileName = normalized ? `${normalized}.png` : 'Goldbar.png';
+            return `https://raw.githubusercontent.com/Musaruzgar07980/Musa-R-ZGAR/main/${fileName}`;
+        }
+
         async function uploadNewRecord() {
             if (!isAdminLoggedIn) return;
             const game = document.getElementById('targetGame').value;
@@ -7085,14 +7106,13 @@
             const stock = document.getElementById('newItemStock').value.trim();
             const server = document.getElementById('newItemServer')?.value || 'Zero';
             const specs = document.getElementById('newEqSpecs').value.trim();
-            const imgFile = document.getElementById('newItemImage').files[0];
 
             const isEquipment = (cat === 'computer' || cat === 'tablet' || cat === 'equipment');
             const isMarketItem = (cat === 'own' || cat === 'consignment');
             const existingItem = editingMarketItemId ? globalItemsData.find(x => x.id === editingMarketItemId) : null;
 
-            if (!title || !price || (!isEquipment && !imgFile && !existingItem)) {
-                showCustomAlert("İsim, fiyat ve görsel alanlarını kontrol edin.", "UYARI");
+            if (!title || !price) {
+                showCustomAlert("İsim ve fiyat alanlarını kontrol edin.", "UYARI");
                 return;
             }
             if (isMarketItem) recordKoItemUsage(title);
@@ -7102,10 +7122,9 @@
             btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Yükleniyor...';
 
             try {
-                let imageUrl = existingItem ? (existingItem.imageUrl || "https://i.hizliresim.com/9tiys4o.png") : "https://i.hizliresim.com/9tiys4o.png";
-                if (imgFile) {
-                    imageUrl = await compressImageToBase64(imgFile, 360, 360, 0.72);
-                }
+                let imageUrl = isMarketItem
+                    ? resolveGithubItemImageUrl(title, upgrade)
+                    : (existingItem ? (existingItem.imageUrl || resolveGithubItemImageUrl(title, upgrade)) : resolveGithubItemImageUrl(title, upgrade));
 
                 if (isEquipment) {
                     await db.collection("equipments").add({
@@ -7147,7 +7166,6 @@
                 document.getElementById('newItemPrice').value = "";
                 document.getElementById('newItemStock').value = "";
                 document.getElementById('newEqSpecs').value = "";
-                document.getElementById('newItemImage').value = "";
                 if (typeof updatePickerIconPreview === 'function') updatePickerIconPreview('newItemTitle');
                 showCustomAlert("İlan başarıyla kaydedildi!", "BAŞARILI");
             } catch (e) {
