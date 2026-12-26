@@ -2501,6 +2501,12 @@
                         </select>
                         <small style="display:block;color:var(--text-muted);margin-top:5px;">Örn: Opal Earring +3</small>
                     </div>
+                    <div class="form-group" id="marketServerGroup">
+                        <label>Pazar Serveri</label>
+                        <select id="newItemServer" class="form-control">
+                            <option value="Zero">Zero</option><option value="Destan">Destan</option><option value="Oreads">Oreads</option><option value="Minark">Minark</option><option value="Dryads">Dryads</option><option value="Atlas">Atlas</option><option value="Oracle">Oracle</option><option value="Luna">Luna</option><option value="Carnac">Carnac</option><option value="Zion">Zion</option>
+                        </select>
+                    </div>
                     <div class="form-group" id="priceGroup">
                         <label>Fiyat (TL)</label>
                         <input type="text" id="newItemPrice" class="form-control" placeholder="Örn: 4.799 TL (Kargo Dahil)">
@@ -2604,6 +2610,10 @@
             </div>
 
             <div class="filter-container">
+                <select id="marketServerFilter" class="form-control" style="max-width:210px; min-width:170px;" onchange="filterAndSortAll()" title="Server seçimi">
+                    <option value="all">Tüm Serverler</option>
+                    <option value="Zero">Zero</option><option value="Destan">Destan</option><option value="Oreads">Oreads</option><option value="Minark">Minark</option><option value="Dryads">Dryads</option><option value="Atlas">Atlas</option><option value="Oracle">Oracle</option><option value="Luna">Luna</option><option value="Carnac">Carnac</option><option value="Zion">Zion</option>
+                </select>
                 <div class="mr-item-picker-wrap" data-picker-target="searchInput">
                     <div class="mr-item-input-row">
                         <span id="previewIcon_searchInput" class="mr-mini-item-icon" style="width:36px; height:36px; min-width:36px;" title="Aranan item ikonu"><i class="fa-solid fa-magnifying-glass"></i></span>
@@ -2946,21 +2956,26 @@
                             </div>
 
                             <div class="farm-row-input">
+                                <span>Satış Adedi:</span>
+                                <input type="number" id="fEntryItemSatisAdet" class="form-control" min="1" step="1" value="1" style="width:100px; text-align:center;" oninput="farmSatisOnizleme()">
+                                <span id="fLblSatisKalanAdet" style="color:#94a3b8; font-size:.8rem;"></span>
+                            </div>
+                            <div class="farm-row-input">
                                 <span>Satış Tarihi:</span>
                                 <input type="date" id="fEntryItemSatisTarih" class="form-control" style="width:185px;" onchange="farmSatisOnizleme()">
                             </div>
 
                             <div id="pazarSatisGbFields" style="display:flex; flex-direction:column; gap:8px;">
                                 <div class="farm-row-input">
-                                    <span>Satış Fiyatı (GB):</span>
-                                    <input type="text" id="fEntryItemSatisGb" class="form-control" style="width:185px;" oninput="farmSatisOnizleme()" placeholder="Örn: 15">
+                                    <span>Satış Toplamı (GB):</span>
+                                    <input type="text" id="fEntryItemSatisGb" class="form-control" style="width:185px;" oninput="farmSatisOnizleme()" placeholder="Girilen adetlerin toplam satış fiyatı">
                                 </div>
                             </div>
 
                             <div id="pazarSatisTlFields" style="display:none; flex-direction:column; gap:8px;">
                                 <div class="farm-row-input">
-                                    <span>Satış Fiyatı (TL):</span>
-                                    <input type="text" id="fEntryItemSatisTlInput" class="form-control" style="width:185px;" oninput="farmSatisOnizleme()" placeholder="Örn: 4350">
+                                    <span>Satış Toplamı (TL):</span>
+                                    <input type="text" id="fEntryItemSatisTlInput" class="form-control" style="width:185px;" oninput="farmSatisOnizleme()" placeholder="Girilen adetlerin toplam satış fiyatı">
                                 </div>
                             </div>
 
@@ -5144,12 +5159,18 @@
                 return;
             }
 
-            const alisTl = Number(item.alis_tl || 0);
-            const alisGb = Number(item.alis_gb || 0);
+            const stokAdet = Math.max(1, Number(item.adet || 1));
+            const satisAdetRaw = parseInt(document.getElementById('fEntryItemSatisAdet')?.value, 10);
+            const satisAdet = (!isNaN(satisAdetRaw) && satisAdetRaw > 0) ? satisAdetRaw : 1;
+            const oran = Math.min(satisAdet, stokAdet) / stokAdet;
+            const alisTl = Number(item.alis_tl || 0) * oran;
+            const alisGb = Number(item.alis_gb || 0) * oran;
             const karTl = satisTl - alisTl;
             const karGb = satisGb - alisGb;
             const gbSign = karGb > 0 ? "+" : "";
-            lbl.innerText = `Tahmini Kâr: ${formatFarmTl(karTl, true)} (${gbSign}${karGb.toFixed(2).replace('.', ',')} GB)`;
+            const kalanEl = document.getElementById('fLblSatisKalanAdet');
+            if (kalanEl) kalanEl.innerText = `Stok: ${stokAdet}x • Satış sonrası: ${Math.max(0, stokAdet - satisAdet)}x`;
+            lbl.innerText = `Tahmini Kâr (${Math.min(satisAdet, stokAdet)}x): ${formatFarmTl(karTl, true)} (${gbSign}${karGb.toFixed(2).replace('.', ',')} GB)`;
         }
 
         function farmItemAlisEkle() {
@@ -5214,9 +5235,16 @@
             const hedef = farmSecimMap[key];
             const tarihIso = document.getElementById('fEntryItemSatisTarih')?.value || getTodayIsoDate();
             const { satisGb, sKur, satisTl } = readPazarSatisValues(hedef);
+            const adetRaw = parseInt(document.getElementById('fEntryItemSatisAdet')?.value, 10);
+            const satisAdet = (!isNaN(adetRaw) && adetRaw > 0) ? adetRaw : 1;
 
             if (!hedef) {
                 showCustomAlert("Lütfen satış yapılacak eşyayı listeden seçin.", "UYARI");
+                return;
+            }
+            const stokAdet = Math.max(1, Number(hedef.adet || 1));
+            if (satisAdet > stokAdet) {
+                showCustomAlert(`Stokta yalnızca ${stokAdet} adet var.`, "UYARI");
                 return;
             }
             if (isNaN(satisGb) || satisGb <= 0 || isNaN(satisTl) || satisTl <= 0 || isNaN(sKur) || sKur <= 0) {
@@ -5224,17 +5252,35 @@
                 return;
             }
 
-            const alisTl = Number(hedef.alis_tl || 0);
-            const alisGb = Number(hedef.alis_gb || 0);
+            // Alış maliyetini satılan adet oranında stoktan ayır.
+            const oran = satisAdet / stokAdet;
+            const alisTl = Number(hedef.alis_tl || 0) * oran;
+            const alisGb = Number(hedef.alis_gb || 0) * oran;
+            const kalanAdet = stokAdet - satisAdet;
+            const stokIdx = farmState.stok_itemler.findIndex(x => x.uid === hedef.uid);
+            if (stokIdx >= 0) {
+                if (kalanAdet > 0) {
+                    farmState.stok_itemler[stokIdx] = {
+                        ...farmState.stok_itemler[stokIdx],
+                        adet: kalanAdet,
+                        alis_tl: Number(hedef.alis_tl || 0) - alisTl,
+                        alis_gb: Number(hedef.alis_gb || 0) - alisGb,
+                        etiket: `${hedef.ad || hedef.etiket} x${kalanAdet}`
+                    };
+                } else {
+                    farmState.stok_itemler.splice(stokIdx, 1);
+                }
+            }
+
             const karTl = satisTl - alisTl;
             const karGb = satisGb - alisGb;
-
-            farmState.stok_itemler = farmState.stok_itemler.filter(x => x.uid !== hedef.uid);
             farmState.satis_gecmisi.push({
-                uid: hedef.uid,
+                uid: `${hedef.uid}_sale_${Date.now()}`,
+                stock_uid: hedef.uid,
                 ad: hedef.ad,
-                adet: Number(hedef.adet || 1),
-                etiket: hedef.etiket,
+                adet: satisAdet,
+                etiket: `${hedef.ad || hedef.etiket} x${satisAdet}`,
+                stok_etiket: hedef.etiket,
                 alis_gb: alisGb,
                 gb_kur: Number(hedef.gb_kur || 0),
                 alis_tl: alisTl,
@@ -5251,6 +5297,7 @@
             if (document.getElementById('fEntryItemSatisGb')) document.getElementById('fEntryItemSatisGb').value = "";
             if (document.getElementById('fEntryItemSatisTlInput')) document.getElementById('fEntryItemSatisTlInput').value = "";
             if (document.getElementById('fEntryItemSatisKur')) document.getElementById('fEntryItemSatisKur').value = "";
+            if (document.getElementById('fEntryItemSatisAdet')) document.getElementById('fEntryItemSatisAdet').value = "1";
             farmSatisOnizleme();
             farmPazariYenidenHesapla();
             saveMemberFarmData();
@@ -5263,18 +5310,27 @@
                 return;
             }
             const son = farmState.satis_gecmisi.pop();
-            farmState.stok_itemler.push({
-                uid: son.uid || `geri_${Date.now()}`,
-                ad: son.ad || son.etiket || "Eşya",
-                adet: Number(son.adet || 1),
-                etiket: son.etiket || "Eşya",
-                alis_gb: Number(son.alis_gb || 0),
-                gb_kur: Number(son.gb_kur || 0),
-                alis_tl: Number(son.alis_tl || 0),
-                tarih_iso: son.tarih_iso || getTodayIsoDate(),
-                tarih: son.tarih || formatIsoToTrDate(son.tarih_iso)
-            });
-            farmPazariYenidenHesapla(son.etiket);
+            const stockUid = son.stock_uid || son.uid;
+            const mevcut = farmState.stok_itemler.find(x => x.uid === stockUid);
+            if (mevcut) {
+                mevcut.adet = Number(mevcut.adet || 0) + Number(son.adet || 1);
+                mevcut.alis_tl = Number(mevcut.alis_tl || 0) + Number(son.alis_tl || 0);
+                mevcut.alis_gb = Number(mevcut.alis_gb || 0) + Number(son.alis_gb || 0);
+                mevcut.etiket = `${mevcut.ad || son.ad || 'Eşya'} x${mevcut.adet}`;
+            } else {
+                farmState.stok_itemler.push({
+                    uid: stockUid || `geri_${Date.now()}`,
+                    ad: son.ad || son.stok_etiket || son.etiket || "Eşya",
+                    adet: Number(son.adet || 1),
+                    etiket: son.stok_etiket || son.etiket || "Eşya",
+                    alis_gb: Number(son.alis_gb || 0),
+                    gb_kur: Number(son.gb_kur || 0),
+                    alis_tl: Number(son.alis_tl || 0),
+                    tarih_iso: son.tarih_iso || getTodayIsoDate(),
+                    tarih: son.tarih || formatIsoToTrDate(son.tarih_iso)
+                });
+            }
+            farmPazariYenidenHesapla();
             saveMemberFarmData();
         }
 
@@ -5330,6 +5386,23 @@
         function farmSatisSil(idx) {
             if (!requireMemberForWrite()) return;
             if (idx < 0 || idx >= farmState.satis_gecmisi.length) return;
+            const silinen = farmState.satis_gecmisi[idx];
+            const stockUid = silinen.stock_uid || silinen.uid;
+            const mevcut = farmState.stok_itemler.find(x => x.uid === stockUid);
+            if (mevcut) {
+                mevcut.adet = Number(mevcut.adet || 0) + Number(silinen.adet || 1);
+                mevcut.alis_tl = Number(mevcut.alis_tl || 0) + Number(silinen.alis_tl || 0);
+                mevcut.alis_gb = Number(mevcut.alis_gb || 0) + Number(silinen.alis_gb || 0);
+                mevcut.etiket = `${mevcut.ad || silinen.ad || 'Eşya'} x${mevcut.adet}`;
+            } else {
+                farmState.stok_itemler.push({
+                    uid: stockUid || `restore_${Date.now()}`, ad: silinen.ad || silinen.etiket || 'Eşya',
+                    adet: Number(silinen.adet || 1), etiket: silinen.stok_etiket || silinen.etiket || 'Eşya',
+                    alis_gb: Number(silinen.alis_gb || 0), gb_kur: Number(silinen.gb_kur || 0),
+                    alis_tl: Number(silinen.alis_tl || 0), tarih_iso: silinen.tarih_iso || getTodayIsoDate(),
+                    tarih: silinen.tarih || formatIsoToTrDate(silinen.tarih_iso)
+                });
+            }
             farmState.satis_gecmisi.splice(idx, 1);
             farmPazariYenidenHesapla();
             saveMemberFarmData();
@@ -5418,7 +5491,7 @@
 
                 const opt = document.createElement('option');
                 opt.value = listeAdi;
-                opt.textContent = `${listeAdi} (${aGb.toFixed(2)} GB | ${formatFarmTl(aTl)})`;
+                opt.textContent = listeAdi;
                 combo.appendChild(opt);
 
                 const iconHtml = typeof getKoItemIconHtml === 'function' ? getKoItemIconHtml(kayit.ad || kayit.etiket || '') : '';
@@ -5431,7 +5504,7 @@
                     farmPazariYenidenHesapla(listeAdi);
                 };
                 tr.innerHTML = `
-                    <td style="text-align:left;"><span class="mr-inline-item-badge">${iconHtml}<span>${escapeHtml(kayit.etiket)}</span></span></td>
+                    <td style="text-align:left;"><span class="mr-inline-item-badge">${iconHtml}<span>${escapeHtml(kayit.ad || kayit.etiket)} <b style="color:#fbbf24;">${Number(kayit.adet || 1)}x</b></span></span></td>
                     <td>${escapeHtml(kayit.tarih || '-')}</td>
                     <td>${aGb.toFixed(2).replace('.', ',')} GB</td>
                     <td>${formatFarmTl(kur)}</td>
@@ -5508,7 +5581,7 @@
                 ? Number(sonKayit.kar_gb !== undefined ? sonKayit.kar_gb : (Number(sonKayit.satis_gb || 0) - Number(sonKayit.alis_gb || 0)))
                 : 0;
 
-            document.getElementById('fLblPazarStokAdet').innerText = `${farmState.stok_itemler.length} Adet`;
+            document.getElementById('fLblPazarStokAdet').innerText = `${farmState.stok_itemler.reduce((sum, x) => sum + Number(x.adet || 1), 0)} Adet`;
             document.getElementById('fLblPazarStokDeger').innerText = `${toplamStokGb.toFixed(2).replace('.', ',')} GB | ${formatFarmTl(toplamStokTl)}`;
 
             const sonEl = document.getElementById('fLblPazarSonKar');
@@ -6426,6 +6499,8 @@
             document.getElementById('priceGroup').style.display = 'flex';
             document.getElementById('stockGroup').style.display = isEquipment ? 'flex' : 'none';
             document.getElementById('specsGroup').style.display = isEquipment ? 'flex' : 'none';
+            const serverGroup = document.getElementById('marketServerGroup');
+            if (serverGroup) serverGroup.style.display = isMarketItem ? 'flex' : 'none';
             document.getElementById('mainImgGroup').style.display = 'flex';
             const upgradeGroup = document.getElementById('newItemUpgradeGroup');
             if (upgradeGroup) {
@@ -6853,10 +6928,12 @@
         function filterAndSortAll() {
             const q = (document.getElementById('searchInput').value || "").trim().toLowerCase();
             const sortPrice = document.getElementById('sortPriceCheck').checked;
+            const selectedServer = document.getElementById('marketServerFilter')?.value || 'all';
 
             let filtered = globalItemsData.filter(item => {
                 const gameMatch = item.game === currentSelectedGame || item.game === 'both' || !item.game;
                 if (!gameMatch) return false;
+                if (selectedServer !== 'all' && String(item.server || '') !== selectedServer) return false;
                 if (!q) return true;
                 const displayTitle = getMarketDisplayTitle(item).toLowerCase();
                 return (
@@ -6902,6 +6979,7 @@
                         ${imgContentHtml}
                     </div>
                     <div class="item-title">${escapeHtml(displayTitle)}</div>
+                    ${item.server ? `<div style="font-size:.72rem;color:#93c5fd;font-weight:800;margin:-1px 0 4px;">${escapeHtml(item.server)}</div>` : ''}
                     <div class="item-price">${escapeHtml(item.price || "")}</div>
                     <div class="item-actions">
                         <a href="https://wa.me/905393112169?text=${wpMsg}" target="_blank" rel="noopener" class="action-btn btn-wa">
@@ -7005,6 +7083,7 @@
             const upgrade = upgradeEl ? upgradeEl.value.trim() : '';
             const price = document.getElementById('newItemPrice').value.trim();
             const stock = document.getElementById('newItemStock').value.trim();
+            const server = document.getElementById('newItemServer')?.value || 'Zero';
             const specs = document.getElementById('newEqSpecs').value.trim();
             const imgFile = document.getElementById('newItemImage').files[0];
 
@@ -7045,6 +7124,7 @@
                         category: cat,
                         title,
                         upgrade: isMarketItem ? upgrade : '',
+                        server: isMarketItem ? server : '',
                         price,
                         imageUrl
                     });
@@ -7054,6 +7134,7 @@
                         category: cat,
                         title,
                         upgrade: isMarketItem ? upgrade : '',
+                        server: isMarketItem ? server : '',
                         price,
                         imageUrl,
                         createdAt: firebase.firestore.FieldValue.serverTimestamp()
@@ -7096,6 +7177,7 @@
             const upgradeEl = document.getElementById('newItemUpgrade');
             if (upgradeEl) upgradeEl.value = item.upgrade || '';
             document.getElementById('newItemPrice').value = item.price || '';
+            if (document.getElementById('newItemServer')) document.getElementById('newItemServer').value = item.server || 'Zero';
             document.getElementById('newItemImage').value = '';
             if (typeof updatePickerIconPreview === 'function') updatePickerIconPreview('newItemTitle');
             panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
